@@ -1,14 +1,12 @@
 import Link from "next/link";
-import { Disclaimer, Logo } from "@/components/ui";
+import { Disclaimer, Logo, PrototypeNotice } from "@/components/ui";
 
 const navLink = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
 
 export default function PublicLayout({ children }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <p className="bg-navy px-4 py-2 text-center text-sm text-white">
-        <strong>Student prototype.</strong> All records, scores and disputes are fictional.
-      </p>
+      <PrototypeNotice />
       <header className="border-b border-grey/70 bg-white">
         <div className="mx-auto flex max-w-[79rem] items-center justify-between gap-3 px-4 py-3 sm:px-8">
           <div className="flex items-center gap-8">

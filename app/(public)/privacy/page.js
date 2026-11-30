@@ -13,7 +13,7 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-xl font-bold">Please don&apos;t enter real information</h2>
           <p className="mt-2">
-            This is a demo. Use made-up names, business details and files. You don&apos;t need a password.
+            This is a student prototype, so use made-up names, business details and files. You don&apos;t need a password.
           </p>
         </section>
         <section>
@@ -28,13 +28,13 @@ export default function PrivacyPage() {
           <h2 className="text-xl font-bold">How consent would work</h2>
           <p className="mt-2">
             In the full system, an institution would need a business&apos;s consent to see its profile. Consent would last
-            two years. The demo shows this with made-up businesses.
+            two years. This site shows how that works using made-up businesses.
           </p>
         </section>
         <section>
           <h2 className="text-xl font-bold">The Data Privacy Act of 2012</h2>
           <p className="mt-2">
-            Republic Act No. 10173 protects personal information in the Philippines. This notice covers only the demo. A
+            Republic Act No. 10173 protects personal information in the Philippines. This notice covers only this student prototype. A
             real service would need its own complete notice and a legal review.
           </p>
         </section>

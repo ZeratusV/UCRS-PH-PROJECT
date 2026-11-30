@@ -11,7 +11,7 @@ export default function InstitutionLayout({ children }) {
   return (
     <AppShell
       nav={nav}
-      user={{ name: "JuanHand (demo)", detail: "Digital lender" }}
+      user={{ name: "JuanHand", detail: "Digital lender" }}
       switchTo={{ href: "/msme", label: "Switch to MSME" }}
     >
       {children}

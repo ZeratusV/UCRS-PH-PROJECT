@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { AS_OF } from "@/lib/sample-data";
 import { formatDate } from "@/lib/format";
 import { useDemo } from "./demo-state";
-import { Disclaimer, Logo } from "./ui";
+import { Disclaimer, Logo, PrototypeNotice } from "./ui";
 
 export function AppShell({ nav, user, switchTo, children }) {
   const pathname = usePathname();
@@ -19,6 +19,7 @@ export function AppShell({ nav, user, switchTo, children }) {
       >
         Skip to main content
       </a>
+      <PrototypeNotice />
       <aside className="on-dark bg-navy text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col lg:overflow-y-auto">
         <div className="flex items-center justify-between gap-4 p-4 lg:block lg:p-6">
           <Link href="/" aria-label="PH-UCRS home" className="inline-block">

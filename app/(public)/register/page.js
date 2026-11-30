@@ -12,15 +12,16 @@ export default function RegisterPage() {
     <div className="mx-auto max-w-xl px-4 py-12 sm:px-8">
       <title>Register | PH-UCRS</title>
       <PageTitle title="Register">
-        Try the registration form with made-up details. Nothing you enter is saved or sent.
+        Registration isn&apos;t open yet. You can look through the form, but please don&apos;t enter real details.
+        Nothing is saved or sent.
       </PageTitle>
       <div role="status">
         {done && (
           <div className="panel p-6">
-            <h2 className="text-xl font-bold">You reached the end of the demo form</h2>
-            <p className="mt-2 mb-5">No account was created. Choose a demo account to keep exploring.</p>
+            <h2 className="text-xl font-bold">Registration isn&apos;t open yet</h2>
+            <p className="mt-2 mb-5">No account was created, and nothing was saved. You can still explore with an existing account.</p>
             <Link href="/login" className="btn-gold">
-              Choose a demo account
+              Choose an account
             </Link>
           </div>
         )}
@@ -70,7 +71,7 @@ export default function RegisterPage() {
             </label>
           </div>
           <button type="submit" className="btn-gold">
-            Finish demo form
+            Continue
           </button>
         </form>
       )}

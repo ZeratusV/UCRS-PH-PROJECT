@@ -38,7 +38,7 @@ function ScoreCard({ msme }) {
         />
       </div>
       <p className="mt-3 text-sm text-white/85">
-        {msme.previousScore ? `Up from ${msme.previousScore} after a record was corrected.` : "Sample score for this demo."}
+        {msme.previousScore ? `Up from ${msme.previousScore} after a record was corrected.` : "Sample score."}
       </p>
     </section>
   );

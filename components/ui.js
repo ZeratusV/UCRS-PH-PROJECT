@@ -14,6 +14,15 @@ export function Logo({ className = "text-white" }) {
   );
 }
 
+// Stays at the top of every page because the site uses real institution names.
+export function PrototypeNotice() {
+  return (
+    <p className="border-b border-white/20 bg-navy px-4 py-2 text-center text-sm text-white">
+      <strong>Student prototype.</strong> Not affiliated with any institution shown. All records are fictional.
+    </p>
+  );
+}
+
 export function Disclaimer({ className = "" }) {
   return (
     <div className={`space-y-1 text-sm ${className}`}>

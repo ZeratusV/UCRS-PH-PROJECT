@@ -13,7 +13,7 @@ const accounts = [
   },
   {
     href: "/institution",
-    name: "JuanHand (demo)",
+    name: "JuanHand",
     role: "Institution",
     text: "See businesses that gave consent, then review disputes.",
     action: "Continue as the institution",
@@ -23,8 +23,8 @@ const accounts = [
 export default function LoginPage() {
   return (
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-8">
-      <PageTitle title="Choose a demo account">
-        This prototype doesn&apos;t use passwords. Pick an account to see its side of the system.
+      <PageTitle title="Choose an account">
+        Choose whether to continue as an MSME or an institution. You don&apos;t need a password.
       </PageTitle>
       <div className="grid gap-5 md:grid-cols-2">
         {accounts.map(({ href, name, role, text, action }) => (

@@ -83,13 +83,13 @@ export default function HomePage() {
         <div className="frame">
           <div className="grid lg:min-h-[42rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             <div className="flex flex-col justify-center px-4 pt-14 pb-8 sm:px-8 lg:py-20 lg:pr-6 lg:pl-16">
-              <h1 className="text-4xl leading-[1.12] tracking-tight sm:text-5xl">One credit record for every MSME.</h1>
-              <p className="mt-3 text-xl leading-snug text-balance text-muted sm:mt-1 sm:text-4xl sm:leading-[1.2] sm:tracking-tight">
+              <h1 className="text-4xl leading-[1.12] tracking-tight sm:text-5xl">Credit records for Philippine MSMEs</h1>
+              <p className="mt-5 max-w-[40ch] text-lg text-muted sm:text-xl">
                 Bring income, expenses and debts together, so lenders see the whole business.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/login" className="btn-gold">
-                  Open the demo
+                  Explore PH-UCRS
                 </Link>
                 <Link href="/register" className="btn-plain">
                   Register
@@ -103,10 +103,7 @@ export default function HomePage() {
 
       <section id="features" className="scroll-mt-4">
         <div className="frame px-4 py-16 sm:px-8 lg:py-24">
-          <h2 className="max-w-3xl text-3xl leading-tight tracking-tight">
-            One profile, two sides.{" "}
-            <span className="text-muted sm:block">MSMEs follow their finances. Institutions see the businesses that gave consent.</span>
-          </h2>
+          <h2 className="text-3xl leading-tight tracking-tight">What you can do with PH-UCRS</h2>
           <div className="mt-10 grid gap-4 lg:grid-cols-6">
             {features.map(({ title, text, label, visual, className, wash }) => (
               <article key={title} className={`reveal flex min-w-0 flex-col overflow-hidden rounded-md border border-grey/70 bg-white ${className}`}>
@@ -130,7 +127,7 @@ export default function HomePage() {
                   Institutions see scores only until consent ends.
                 </p>
                 <Link href="/institution" className="text-link mt-5 inline-flex min-h-11 items-center">
-                  See the institution demo
+                  View the institution dashboard
                 </Link>
               </div>
               <div
@@ -161,9 +158,7 @@ export default function HomePage() {
 
       <section id="how-it-works" className="on-dark scroll-mt-4 bg-navy text-white">
         <div className="mx-auto max-w-[79rem] px-4 py-16 sm:px-8 lg:py-24">
-          <h2 className="max-w-3xl text-3xl leading-tight tracking-tight">
-            How PH-UCRS works. <span className="text-white/75 sm:block">From separate records to one clear view.</span>
-          </h2>
+          <h2 className="text-3xl leading-tight tracking-tight">How PH-UCRS works</h2>
           <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/25">
             {steps.map(({ title, text, icon }) => (
               <li key={title} className="md:px-8 md:first:pl-0">
@@ -190,8 +185,8 @@ export default function HomePage() {
       <section className="bg-white">
         <div className="frame grid md:grid-cols-2 md:divide-x md:divide-grey/70">
           {[
-            ["Try it as an MSME", "Check the score, then dispute a missed payment.", "/msme", "Open the MSME demo"],
-            ["Try it as an institution", "See connected businesses and review a dispute.", "/institution", "Open the institution demo"],
+            ["For MSMEs", "Check the score, then dispute a missed payment.", "/msme", "Open the MSME dashboard"],
+            ["For institutions", "See connected businesses and review a dispute.", "/institution", "Open the institution dashboard"],
           ].map(([title, text, href, action]) => (
             <div key={href} className="px-4 py-12 sm:px-8 lg:py-16">
               <h2 className="text-3xl tracking-tight">{title}</h2>
