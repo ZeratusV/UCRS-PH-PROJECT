@@ -109,7 +109,7 @@ export default function HomePage() {
           </h2>
           <div className="mt-10 grid gap-4 lg:grid-cols-6">
             {features.map(({ title, text, label, visual, className, wash }) => (
-              <article key={title} className={`flex min-w-0 flex-col overflow-hidden rounded-md border border-grey/70 bg-white ${className}`}>
+              <article key={title} className={`reveal flex min-w-0 flex-col overflow-hidden rounded-md border border-grey/70 bg-white ${className}`}>
                 <div className="p-6 pb-2">
                   <h3 className="text-2xl leading-snug tracking-tight">{title}</h3>
                   <p className="mt-2 text-muted">{text}</p>
@@ -123,7 +123,7 @@ export default function HomePage() {
                 </div>
               </article>
             ))}
-            <article className="grid min-w-0 overflow-hidden rounded-md border border-grey/70 bg-white lg:col-span-6 lg:grid-cols-[2fr_3fr]">
+            <article className="reveal grid min-w-0 overflow-hidden rounded-md border border-grey/70 bg-white lg:col-span-6 lg:grid-cols-[2fr_3fr]">
               <div className="p-6 lg:py-10">
                 <h3 className="text-2xl leading-snug tracking-tight">Review businesses and disputes</h3>
                 <p className="mt-2 text-muted">

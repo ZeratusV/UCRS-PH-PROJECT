@@ -33,7 +33,7 @@ export default function PublicLayout({ children }) {
             </Link>
             <Link
               href="/login"
-              className="inline-flex min-h-11 items-center rounded-md bg-navy px-3 font-semibold whitespace-nowrap text-white hover:bg-navy/85 active:translate-y-px sm:px-4"
+              className="inline-flex min-h-11 items-center rounded-md bg-navy px-3 font-semibold whitespace-nowrap text-white transition-[background-color,translate] duration-100 hover:bg-navy/85 active:translate-y-px sm:px-4"
             >
               Log in
             </Link>

@@ -24,7 +24,7 @@ function ModalButton({ label, hint, title, children }) {
       <dialog
         ref={dialog}
         aria-labelledby={titleId}
-        className="m-auto w-[min(34rem,calc(100%-2rem))] rounded-lg p-6 text-left text-base whitespace-normal text-navy backdrop:bg-navy/60"
+        className="pop-up m-auto w-[min(34rem,calc(100%-2rem))] rounded-lg p-6 text-left text-base whitespace-normal text-navy backdrop:bg-navy/60"
       >
         <h2 id={titleId} className="mb-4 text-xl font-bold">
           {title}

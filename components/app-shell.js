@@ -62,7 +62,7 @@ export function AppShell({ nav, user, switchTo, children }) {
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-8">
         <div role="status">
           {notice && (
-            <div className="mb-6 flex items-center justify-between gap-4 rounded-lg border-l-4 border-periwinkle bg-white px-4 py-3 shadow-sm">
+            <div className="notice mb-6 flex items-center justify-between gap-4 rounded-lg border-l-4 border-periwinkle bg-white px-4 py-3 shadow-sm">
               <p>{notice}</p>
               <button type="button" onClick={clearNotice} className="text-link min-h-11 px-2">
                 Dismiss

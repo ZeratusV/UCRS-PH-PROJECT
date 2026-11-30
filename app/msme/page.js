@@ -32,7 +32,10 @@ function ScoreCard({ msme }) {
         </p>
       </div>
       <div className="mt-4 h-2 overflow-hidden rounded-full bg-white/20" aria-hidden="true">
-        <div className="h-full rounded-full bg-gold transition-[width] duration-700" style={{ width: `${value}%` }} />
+        <div
+          className="score-fill h-full origin-left bg-gold"
+          style={{ "--from": (msme.previousScore ?? 0) / 100, "--to": value / 100 }}
+        />
       </div>
       <p className="mt-3 text-sm text-white/85">
         {msme.previousScore ? `Up from ${msme.previousScore} after a record was corrected.` : "Sample score for this demo."}

@@ -46,10 +46,10 @@
 
 @layer components {
   .btn-gold {
-    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-gold px-5 py-2 font-semibold text-navy whitespace-nowrap hover:bg-gold-light active:translate-y-px;
+    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-gold px-5 py-2 font-semibold text-navy whitespace-nowrap hover:bg-gold-light transition-[background-color,border-color,translate] duration-100 active:translate-y-px;
   }
   .btn-plain {
-    @apply inline-flex min-h-11 items-center justify-center rounded-md border border-grey bg-white px-5 py-2 font-semibold whitespace-nowrap text-navy hover:border-navy active:translate-y-px;
+    @apply inline-flex min-h-11 items-center justify-center rounded-md border border-grey bg-white px-5 py-2 font-semibold whitespace-nowrap text-navy hover:border-navy transition-[background-color,border-color,translate] duration-100 active:translate-y-px;
   }
   .panel {
     @apply rounded-lg border border-grey bg-white;
@@ -81,6 +81,78 @@
     stroke-dasharray: 1;
     animation: draw-thread 1.4s ease-out;
   }
+  /* Scale is smoother than changing the width. It starts after the page transition. */
+  .score-fill {
+    transform: scaleX(var(--to));
+    animation: fill-score 900ms cubic-bezier(0.16, 1, 0.3, 1) 300ms backwards;
+  }
+  .notice {
+    animation: page-in 220ms ease-out;
+  }
+  /* Opening only: the content can change as a pop-up closes. */
+  .pop-up {
+    transition:
+      opacity 180ms ease-out,
+      transform 180ms ease-out;
+  }
+  @starting-style {
+    .pop-up[open] {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+  /* Cards stay visible in browsers without scroll animations. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: page-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes page-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes fill-score {
+  from {
+    transform: scaleX(var(--from));
+  }
+}
+
+/* Let people click while a page is changing. */
+::view-transition {
+  pointer-events: none;
+}
+/* Headers and sidebars switch at once, so their old and new versions never overlap. */
+::view-transition-group(root),
+::view-transition-new(root) {
+  animation: none;
+}
+::view-transition-old(root) {
+  display: none;
+}
+::view-transition-old(.page) {
+  animation: page-out 120ms ease-in both;
+}
+::view-transition-new(.page) {
+  animation: page-in 260ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
 }
 
 @keyframes draw-thread {
@@ -93,5 +165,15 @@
   * {
     transition: none !important;
     animation: none !important;
+  }
+  /* The rule above misses page transitions, so these keep a short fade with no movement. */
+  ::view-transition-group(*) {
+    animation: none;
+  }
+  ::view-transition-old(.page) {
+    animation: page-out 100ms ease-in both;
+  }
+  ::view-transition-new(.page) {
+    animation: page-fade 150ms ease-out both;
   }
 }
