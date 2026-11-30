@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { formatDate, peso } from "@/lib/format";
 import { institutions } from "@/lib/sample-data";
-import { ItemAction } from "./account-forms";
 import { MsmeDisputeAction } from "./dispute-actions";
+import { RecordAction } from "./record-forms";
 import { Badge, InstitutionName } from "./ui";
 
 const kinds = { income: "Income", expense: "Expenses", loan: "Loan receipts", repayment: "Debt repayment" };
@@ -20,16 +20,20 @@ function Amount({ record }) {
   );
 }
 
+// Saved records have a sourceName. Sample records use a sample institution.
+const sourceOf = (record) => record.sourceName || institutions[record.institutionId]?.name || "Own record";
+
 // Installments that are not due yet are on the Debts and loans page, not in the history.
 // deleteAction is only for a business's own saved records.
 export function RecordsTable({ records, limit, deleteAction }) {
   const [kind, setKind] = useState("all");
   const [search, setSearch] = useState("");
+  const usedKinds = Object.entries(kinds).filter(([value]) => records.some((r) => r.kind === value));
   const term = search.trim().toLowerCase();
 
   const matches = records.filter((r) => {
     if (r.payment === "Upcoming" || (kind !== "all" && r.kind !== kind)) return false;
-    const text = `${r.description} ${r.category} ${institutions[r.institutionId]?.name ?? "Own record"} ${r.verification}`;
+    const text = `${r.description} ${r.category} ${sourceOf(r)} ${r.verification}`;
     return text.toLowerCase().includes(term);
   });
 
@@ -37,7 +41,7 @@ export function RecordsTable({ records, limit, deleteAction }) {
     <>
       <div className="flex flex-wrap items-center justify-between gap-3 px-4 pb-4">
         <div role="group" aria-label="Filter by type" className="flex flex-wrap gap-2">
-          {[["all", "All transactions"], ...Object.entries(kinds)].map(([value, label]) => (
+          {[["all", "All transactions"], ...usedKinds].map(([value, label]) => (
             <button
               key={value}
               type="button"
@@ -76,15 +80,17 @@ export function RecordsTable({ records, limit, deleteAction }) {
             {matches.slice(0, limit).map((record) => (
               <tr key={record.id}>
                 <td className="whitespace-nowrap">{formatDate(record.date)}</td>
-                <td>
+                <td className="min-w-36 wrap-anywhere">
                   {record.description}
                   <div>
                     <MsmeDisputeAction record={record} />
                   </div>
-                  {deleteAction && (
-                    <ItemAction
+                  {record.loanLender && <span className="block text-sm text-muted">Related loan: {record.loanLender}</span>}
+                  {record.referenceNo && <span className="block text-sm break-all text-muted">Reference: {record.referenceNo}</span>}
+                  {deleteAction && record.source === "self" && (
+                    <RecordAction
                       action={deleteAction}
-                      id={record.id}
+                      hidden={{ id: record.id }}
                       label="Delete"
                       about={`${record.description}, ${formatDate(record.date)}`}
                       confirm={`Delete "${record.description}"? You can't undo this.`}
@@ -92,8 +98,8 @@ export function RecordsTable({ records, limit, deleteAction }) {
                     />
                   )}
                 </td>
-                <td>
-                  <InstitutionName id={record.institutionId} />
+                <td className="min-w-28 wrap-anywhere">
+                  {record.sourceName || <InstitutionName id={record.institutionId} />}
                 </td>
                 <td>{record.category}</td>
                 <td className="text-right font-semibold whitespace-nowrap tabular-nums">

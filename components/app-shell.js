@@ -26,14 +26,14 @@ export function AppShell({ nav, user, switchTo, children }) {
   );
 
   return (
-    <div className="lg:pl-64">
+    <div className="lg:pl-64 print:pl-0">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2"
       >
         Skip to main content
       </a>
-      <aside className="on-dark bg-navy text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col lg:overflow-y-auto">
+      <aside className="on-dark print:hidden bg-navy text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col lg:overflow-y-auto">
         <div className="flex items-center justify-between gap-4 p-4 lg:block lg:p-6">
           <Link href="/" aria-label="PH-UCRS home" className="inline-block">
             <Logo />
@@ -69,7 +69,7 @@ export function AppShell({ nav, user, switchTo, children }) {
         </div>
       </aside>
 
-      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-8">
+      <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-8 print:p-0">
         <div role="status">
           {notice && (
             <div className="notice mb-6 flex items-center justify-between gap-4 rounded-lg border-l-4 border-periwinkle bg-white px-4 py-3 shadow-sm">
@@ -83,9 +83,9 @@ export function AppShell({ nav, user, switchTo, children }) {
         <main id="main" tabIndex={-1} className="outline-none">
           {children}
         </main>
-        <footer className="mt-10 border-t border-grey pt-5 text-muted">
-          <Disclaimer />
-          <p className="mt-2 text-sm">
+        <footer className="mt-10 border-t border-grey pt-5 text-muted print:mt-3 print:pt-2">
+          <Disclaimer className="print:text-xs" />
+          <p className="mt-2 text-sm print:hidden">
             {switchTo
               ? `Sample data as of ${formatDate(AS_OF)}. Changes reset when you reload the page.`
               : "Your information is saved to your account."}{" "}

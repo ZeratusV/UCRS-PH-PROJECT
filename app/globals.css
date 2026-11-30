@@ -167,6 +167,43 @@
   }
 }
 
+/* Prints colors and leaves out anything that only works on screen. */
+@media print {
+  @page {
+    size: A4;
+    margin: 14mm;
+  }
+  * {
+    print-color-adjust: exact;
+  }
+  body {
+    background: white;
+  }
+  .score-fill {
+    animation: none;
+  }
+  /* Keeps a typical credit report on one page. Longer reports continue on another. */
+  .report {
+    zoom: 0.7;
+  }
+  .report .panel:not(.overflow-hidden),
+  .report .bg-navy {
+    padding: 0.75rem;
+  }
+  .report .panel > h2 {
+    margin-bottom: 0.25rem;
+  }
+  .report .panel.overflow-hidden > h2 {
+    padding: 0.5rem 0.75rem 0;
+  }
+  .report .data-table :is(th, td) {
+    padding-block: 0.2rem;
+  }
+  .report .space-y-5 > * {
+    margin-block: 0 0.6rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;

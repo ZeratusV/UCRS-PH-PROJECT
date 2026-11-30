@@ -7,11 +7,15 @@ const nav = {
   msme: [
     { href: "/account", label: "Dashboard" },
     { href: "/account/records", label: "Records" },
+    { href: "/account/loans", label: "Loans" },
+    { href: "/account/review", label: "Review" },
+    { href: "/account/profile", label: "Profile" },
     { href: "/account/access", label: "Access" },
     { href: "/account/settings", label: "Settings" },
   ],
   institution: [
     { href: "/account", label: "Businesses" },
+    { href: "/account/disputes", label: "Disputes" },
     { href: "/account/settings", label: "Settings" },
   ],
 };

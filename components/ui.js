@@ -35,6 +35,9 @@ const badgeStyles = {
   Missed: "bg-red/10 text-red",
   Active: "bg-periwinkle/15 text-navy",
   "Expiring soon": "bg-gold/30 text-navy",
+  "Paid late": "bg-gold/30 text-navy",
+  Open: "bg-gold/30 text-navy",
+  Draft: "bg-gold text-navy",
 };
 
 export function Badge({ children }) {

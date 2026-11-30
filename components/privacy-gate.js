@@ -3,8 +3,8 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
-// Change this date when the privacy notice changes, so everyone is asked to agree again.
-const VERSION = "2026-11-30";
+// Change this when the privacy notice changes, so everyone is asked to agree again.
+const VERSION = "2026-11-30-records";
 const KEY = "ph-ucrs-privacy-agreed";
 
 function hasAgreed() {

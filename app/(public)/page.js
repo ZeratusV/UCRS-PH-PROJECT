@@ -20,7 +20,7 @@ const features = [
   },
   {
     title: "Understand the score",
-    text: "One number and a grade from A to D.",
+    text: "Draft scores range from 0 to 100.",
     label: "Sample Financial Reliability Score",
     visual: <ScorePreview />,
     className: "lg:col-span-2",
@@ -35,16 +35,16 @@ const features = [
     wash: "bg-linear-to-b from-white to-grey/40",
   },
   {
-    title: "Dispute a missed payment",
-    text: "The lender reviews its record.",
+    title: "Dispute a record",
+    text: "The institution reviews it.",
     label: "Sample payment changing from missed to paid after a review",
     visual: <DisputePreview />,
     className: "lg:col-span-2",
     wash: "bg-linear-to-b from-white to-periwinkle/15",
   },
   {
-    title: "Keep a list of your proof",
-    text: "Receipts and registration papers.",
+    title: "Keep a list of documents",
+    text: "Available in the sample account.",
     label: "Sample list of documents",
     visual: <DocumentsPreview />,
     className: "lg:col-span-2",
@@ -72,7 +72,7 @@ const steps = [
 
 const facts = [
   ["2 years", "How long each consent lasts"],
-  ["0 to 100", "The score range, with grades from A to D"],
+  ["0 to 100", "The draft score range, with grades from A to D"],
   ["4 statuses", "Self-reported, institution-reported, disputed or verified"],
 ];
 

@@ -35,15 +35,22 @@ export default async function PrivacyPage() {
           <ul className="list-disc space-y-2 pl-5">
             <li>
               <strong>MSMEs:</strong> business name, owner name, DTI registration or business permit number, industry,
-              business size, years in business, and the income and expense records you add.
+              business size, years in business, and the income, expenses, loans and payments you add, including any notes,
+              reference numbers and lender names.
             </li>
             <li>
-              <strong>Institutions:</strong> institution name, type and registration number.
+              <strong>Institutions:</strong> institution name, type and registration number, and the transactions, loans,
+              installments and payment results you submit for MSMEs.
             </li>
             <li>
               <strong>All accounts:</strong> email address, when you agreed to this notice, and when you created your
               account. We save your password only as a hash, a scrambled form that isn&apos;t meant to be turned back into
               your password.
+            </li>
+            <li>
+              <strong>Matching and disputes:</strong> matching results, record statuses, dispute reasons, decisions and notes. For
+              corrections, payment changes and some details of deleted records, we also save the old and new values, who made the change
+              and when.
             </li>
             <li>
               <strong>Access:</strong> access requests, your answers, when access ends or is cancelled, and when an
@@ -63,16 +70,37 @@ export default async function PrivacyPage() {
         <Section title="Why we use it">
           <p>
             We use your information, with your agreement, to run and protect your account, show your records, handle
-            access requests and test this student project. The site doesn&apos;t use it for advertising.
+            access requests, match records, resolve disputes and test this student project. The site doesn&apos;t use it for
+            advertising.
+          </p>
+          <p>
+            The site also uses an MSME&apos;s records to calculate a draft Financial Reliability Score, its breakdown and a data
+            reliability rating. It calculates them each time they&apos;re shown and doesn&apos;t save the results. The score
+            hasn&apos;t been approved or tested for lending. Don&apos;t use it to make real credit decisions. MSMEs can see how it
+            was calculated and dispute institutions&apos; records.
           </p>
         </Section>
 
         <Section title="Who can see it">
           <ul className="list-disc space-y-2 pl-5">
             <li>
-              An institution can see an MSME&apos;s profile and records only while the MSME&apos;s approval is active. This
-              includes the owner name and the registration or permit number. Approval lasts two years, and the MSME can
-              cancel it at any time.
+              An institution can see an MSME&apos;s profile and submit records for it only while the MSME&apos;s approval is
+              active. Approval lasts two years, and the MSME can cancel it at any time.
+            </li>
+            <li>
+              <strong>An approved institution can see the MSME&apos;s full profile.</strong> This includes its business
+              details, owner name, registration or permit number, income, expenses, loans, repayments, score, and records
+              from <strong>all its other lenders and institutions</strong>. The institution can print it or save it as a PDF.
+            </li>
+            <li>
+              MSMEs can see the records institutions submit about them. If the two sides&apos; records don&apos;t match, the
+              site can open a dispute and show the institution some details the MSME entered, such as the type, amount and
+              date. The institution can also see the MSME&apos;s reason for a dispute. Both sides can see the decision, any note, and
+              changes to the institution&apos;s record.
+            </li>
+            <li>
+              After approval ends, the institution can still see and resolve disputes about records it submitted. It sees
+              the registration or permit number instead of the business name.
             </li>
             <li>
               <strong>Institutions are not verified.</strong> Anyone can register as one. MSMEs should approve only people
@@ -88,7 +116,7 @@ export default async function PrivacyPage() {
             </li>
             <li>Project members who manage the site or its database can see saved information, but not your actual password.</li>
             <li>
-              Vercel hosts the site, and TiDB Cloud hosts its MySQL-compatible database. They process information for us
+              Vercel hosts the site, and Supabase hosts its database. They process information for us
               and may store it outside the Philippines.
             </li>
           </ul>
@@ -107,7 +135,18 @@ export default async function PrivacyPage() {
             We keep your account information until you delete your account or ask us to delete it. You can delete your
             account in Settings. Your account information, records and access requests are deleted from the live database
             right away, but the host&apos;s backups may keep them for a limited time. If you delete an institution account,
-            MSMEs will still see its name and when it viewed their profiles.
+            the records it submitted stay with each MSME, along with the institution&apos;s name, disputes and change history.
+            Institutions that MSME approves can still see those records. Open disputes are closed without changing the records. MSMEs
+            will also still see when the institution viewed their profiles.
+          </p>
+          <p>
+            If you delete an MSME account, its records are deleted too, including those submitted by institutions, its
+            disputes and its change history. This doesn&apos;t remove anything an institution printed, saved or copied.
+          </p>
+          <p>
+            If you delete one of your own records, we keep its main details in your change history until you delete your
+            account. For income and expenses, these are the type, amount and date. For loans, they are the lender, amount
+            and release date. Any saved payment changes also stay in your history. Institutions can&apos;t see this history.
           </p>
           <p>Security hashes more than one day old are deleted the next time the site checks for repeated attempts.</p>
         </Section>

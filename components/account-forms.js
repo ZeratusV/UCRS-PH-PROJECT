@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useActionState } from "react";
-import { addRecord, deleteAccount, logIn, register, requestAccess } from "@/app/actions";
+import { deleteAccount, logIn, register, requestAccess } from "@/app/actions";
 import { idTypes, industries, institutionTypes, recordTypes, sizes } from "@/lib/options";
 
 // These forms use server actions, so passwords never end up in the page address, even before the page finishes loading.
 
-function Field({ label, hint, ...props }) {
+export function Field({ label, hint, ...props }) {
   return (
     <label className="block font-semibold">
       {label}
@@ -17,15 +17,15 @@ function Field({ label, hint, ...props }) {
   );
 }
 
-// The key makes the menu keep its choice if there's an error.
-function Choice({ label, hint, name, value = "", children }) {
+// The key makes the menu keep its choice if there's an error. "none" makes it optional and names the empty choice.
+export function Choice({ label, hint, name, value = "", none, children }) {
   return (
     <label className="block font-semibold">
       {label}
       {hint && <span className="block text-sm font-normal text-muted">{hint}</span>}
-      <select key={value} name={name} required defaultValue={value} className="field min-h-12 font-normal">
-        <option value="" disabled>
-          Choose one
+      <select key={value} name={name} required={!none} defaultValue={value} className="field min-h-12 font-normal">
+        <option value="" disabled={!none}>
+          {none ?? "Choose one"}
         </option>
         {children}
       </select>
@@ -40,10 +40,10 @@ const options = (list) =>
     </option>
   ));
 
-const recordOptions = (kind) =>
+export const recordOptions = (kind) =>
   options(Object.fromEntries(Object.entries(recordTypes).flatMap(([value, type]) => (type.kind === kind ? [[value, type.label]] : []))));
 
-function FormError({ children }) {
+export function FormError({ children }) {
   return (
     <p role="alert" className="font-semibold text-red">
       {children}
@@ -51,7 +51,7 @@ function FormError({ children }) {
   );
 }
 
-function Saved({ show, children }) {
+export function Saved({ show, children }) {
   return (
     <p role="status" className="font-semibold text-green">
       {show ? children : ""}
@@ -59,7 +59,7 @@ function Saved({ show, children }) {
   );
 }
 
-function SubmitButton({ pending, children, className = "btn-gold" }) {
+export function SubmitButton({ pending, children, className = "btn-gold" }) {
   return (
     <button type="submit" disabled={pending} className={`${className} disabled:cursor-wait disabled:opacity-60`}>
       {pending ? "Please wait" : children}
@@ -175,52 +175,6 @@ export function LoginForm() {
       <Field label="Password" name="password" type="password" maxLength={128} autoComplete="current-password" />
       <FormError>{state.error}</FormError>
       <SubmitButton pending={pending}>Log in</SubmitButton>
-    </form>
-  );
-}
-
-export function AddRecordForm({ today }) {
-  const [state, action, pending] = useActionState(addRecord, {});
-  const fields = state.fields ?? {};
-  return (
-    <form action={action} className="grid items-end gap-5 sm:grid-cols-2">
-      <Choice label="Type" hint="Where the money came from or went." name="type" value={fields.type}>
-        <optgroup label="Income">{recordOptions("income")}</optgroup>
-        <optgroup label="Expenses">{recordOptions("expense")}</optgroup>
-      </Choice>
-      <Field
-        label="Amount (₱)"
-        hint="The amount received or paid."
-        name="amount"
-        type="number"
-        inputMode="decimal"
-        min="0.01"
-        max="9999999999.99"
-        step="0.01"
-        defaultValue={fields.amount}
-      />
-      <Field
-        label="Date"
-        hint="The day the money was received or paid."
-        name="date"
-        type="date"
-        min="2000-01-01"
-        max={today}
-        defaultValue={fields.date ?? today}
-      />
-      <Field
-        label="Reason or note (optional)"
-        hint="For example, morning sales."
-        name="note"
-        required={false}
-        maxLength={255}
-        defaultValue={fields.note}
-      />
-      <div className="space-y-3 sm:col-span-2">
-        <FormError>{state.error}</FormError>
-        <Saved show={state.saved && !pending}>Record saved.</Saved>
-        <SubmitButton pending={pending}>Save record</SubmitButton>
-      </div>
     </form>
   );
 }

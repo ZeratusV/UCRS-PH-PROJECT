@@ -37,7 +37,11 @@ This table summarizes the group's concept paper.
 **With your own MSME account**
 
 - Register with a DTI registration number or local business permit number
-- Add or delete income and expense records, and see monthly cash flow
+- Add income, expenses, loans and loan payments, and see monthly cash flow
+- Delete your own records if they haven't been matched
+- Match your records with those from connected institutions
+- Confirm or dispute records from institutions, then follow decisions and change history
+- See your full profile, draft score, score breakdown and ways to improve. Businesses without loans can also get a score
 - Approve or decline institutions' access requests. Approval lasts two years and can be cancelled at any time
 - See which institutions viewed your profile
 - Delete your account and its data
@@ -46,7 +50,11 @@ This table summarizes the group's concept paper.
 
 - Register as a fintech or e-wallet, digital lender, bank, GOCC or other institution
 - Request access using an MSME's registration or permit number
-- View an MSME's profile and records only while its consent is active
+- Submit transactions, loans and installment results only while consent is active
+- Correct disputed records, or keep them and explain why
+- View an MSME's full profile only while its consent is active. This includes its score, cash flow, debts, and repayment history across lenders
+- Print a credit report or save it as a PDF
+- Delete your account. Records you submitted stay with each business under your institution's name
 
 **With the sample MSME account**
 
@@ -75,16 +83,45 @@ Use one browser tab and the site's own links. Reloading the page resets changes 
 
 - **No outside connections:** the site doesn't connect to any bank, e-wallet or lender.
 - **Sample accounts:** changes aren't saved. Only registered accounts use the database.
-- **Fixed scores:** sample scores are examples. There is no scoring formula yet, so new accounts don't have a score.
+- **Draft scores:** the group hasn't approved the points and rules for registered accounts, and the score hasn't been tested for lending. Sample account scores are fixed examples.
 - **Basic accounts:** details, email addresses and institutions aren't verified. Forgotten passwords can't be reset.
-- **Limited disputes:** only the sample missed payment can be disputed.
-- **Not built yet for registered accounts:** loans and repayments, institution-submitted records, matching, disputes, scores, proof uploads, credit reports, CSV uploads, the mock API, and the admin and regulator pages.
+- **Limited loan details:** installments are monthly, with the same amount each time. They can only be paid in full or missed. A dispute can't change a loan's due dates or installment amounts, or remove a record.
+- **Limited sample disputes:** in the sample accounts, only the missed payment can be disputed.
+- **Not built yet:** proof uploads, CSV uploads, the mock API, the admin and regulator pages, and the full set of sample data.
+
+## How records and scores work
+
+**Matching**
+
+- Transactions match if they have the same institution and type, their dates are within 3 days, and their amounts are within 5%. Different reference numbers never match.
+- Loans match by institution and reference number. If the release dates are more than 3 days apart, or the amounts differ by more than 5%, the site opens a dispute.
+- A payment recorded by the MSME is compared with the lender's result for that installment.
+- Matching records become **Verified**. If records have the same reference number or installment but different details, they become **Disputed**. Each pair counts once, using the institution's version.
+
+**Disputes**
+
+Only the institution that submitted a record can correct it. A correction marks the record as **Verified** and updates the score. If the institution keeps the record, it must explain why, and the record stays **Disputed**. Opening a dispute doesn't change the score. The history shows the old and new values, who made the change and when.
+
+**Draft score**
+
+| Factor | Points |
+| --- | ---: |
+| Repayment of loans | 20 |
+| Late payments | 10 |
+| Missed payments | 15 |
+| Monthly cash flow | 15 |
+| Total outstanding debt | 15 |
+| Business activity | 10 |
+| Steady sales | 10 |
+| Matching records | 5 |
+
+Grades are **A** (80 to 100), **B** (65 to 79), **C** (50 to 64) and **D** (below 50). A score needs records from at least 3 completed months and uses up to the last 12. Factors that can't be measured are left out, and the rest are scaled to 100. The three repayment factors use only installments reported by institutions. Loans the MSME reports still count as debt. If no paid or missed installments have been reported in the last 12 months, the score shows **Limited credit history**. The points and rules are in `lib/score.js`.
 
 ## Built with
 
 - [Next.js](https://nextjs.org) and [React](https://react.dev), using JavaScript
 - [Tailwind CSS](https://tailwindcss.com)
-- MySQL for registered accounts, using [MySQL2](https://sidorares.github.io/node-mysql2/docs)
+- [Supabase](https://supabase.com) Postgres for registered accounts, using [node-postgres](https://node-postgres.com)
 - [Vercel](https://vercel.com) for hosting
 
 ## Run it on your computer
@@ -100,12 +137,20 @@ npm run dev
 
 Open the address shown in the terminal, usually http://localhost:3000. The sample accounts work without a database.
 
-To use registration, copy `.env.example` to `.env.local`. Set `DATABASE_URL` to your MySQL connection address and `PRIVACY_CONTACT_EMAIL` to the public privacy contact. Registration stays closed until both are set. Never commit `.env.local`. The site creates its tables the first time it uses the database.
+To use registration, copy `.env.example` to `.env.local`. Set `POSTGRES_URL` to your Supabase or local Postgres connection address and `PRIVACY_CONTACT_EMAIL` to the public privacy contact. Registration stays closed until both are set. Never commit `.env.local`.
+
+### Set up the database
+
+The site runs [`supabase/schema.sql`](supabase/schema.sql) automatically the first time it uses an empty database. You can also open **SQL Editor** in Supabase, paste in the whole file and choose **Run**. It's safe to run again because it doesn't change or delete saved data.
+
+The tables are in a private area called `ph_ucrs`, with row-level security turned on. Don't add `ph_ucrs` to Supabase's **Exposed schemas**. The site doesn't use Supabase's Data API, so you can turn it off.
+
+On Vercel, connect Supabase to the project and check that `POSTGRES_URL` is set for **Production**. Add `PRIVACY_CONTACT_EMAIL`, then redeploy.
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the site for development |
-| `npm test` | Tests the record, dispute, registration and password rules |
+| `npm test` | Tests the record, loan, matching, score, registration, password and database connection rules |
 | `npm run build` | Builds the site for production |
 | `npm start` | Runs the site after it is built |
 
@@ -115,13 +160,21 @@ To use registration, copy `.env.example` to `.env.local`. Set `DATABASE_URL` to 
 | --- | --- |
 | `app/` | Pages and shared styles |
 | `app/account/` | Pages for registered MSMEs and institutions |
-| `app/actions.js` | Registration, login, record, consent and account deletion actions |
+| `app/actions.js` | Registration, login, consent and account deletion actions |
+| `app/record-actions.js` | Record, loan, payment and dispute actions |
 | `components/` | Shared parts of the site, such as tables, charts and pop-ups |
 | `lib/sample-data.js` | The fictional businesses, records and scores |
-| `lib/records.js` | Dispute, cash flow, debt and consent rules |
+| `lib/records.js` | Cash flow rules, plus the sample accounts' dispute, debt and consent rules |
 | `lib/account-rules.js` | Registration, record and password rules |
 | `lib/account-data.js` | Loads records and checks consent |
-| `lib/db.js` | Database connection and tables |
+| `lib/loan-rules.js` | Loan, payment and correction rules |
+| `lib/matching.js` | Rules for matching both sides' records |
+| `lib/reconcile.js` | Saves matches, disputes and change history |
+| `lib/score.js` | Draft score points and rules |
+| `lib/profile.js` | Combines records into one financial profile |
+| `lib/db.js` | Database connection |
+| `supabase/schema.sql` | Private database tables |
+| `lib/supabase-ca.js` | Supabase's public certificates, used to check the connection |
 | `lib/session.js` | Login sessions and attempt limits |
 | `lib/*.test.mjs` | Tests for the rules |
 

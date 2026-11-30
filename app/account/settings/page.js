@@ -33,8 +33,10 @@ export default async function AccountSettings() {
       <section className="panel p-6">
         <h2 className="text-xl font-bold">Delete your account</h2>
         <p className="mt-2 mb-5 text-muted">
-          This deletes your account and its data. You can&apos;t undo this.
-          {account.role === "institution" && " Businesses will still see when you viewed their profiles."}
+          You can&apos;t undo this.
+          {account.role === "institution"
+            ? " Records you submitted will stay with each business under your institution's name, and your open disputes will be closed. Businesses will still see when you viewed their profiles."
+            : " This includes records institutions submitted about your business."}
         </p>
         <DeleteAccountForm />
       </section>

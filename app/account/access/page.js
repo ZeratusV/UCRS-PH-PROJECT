@@ -36,8 +36,8 @@ export default async function AccountAccess() {
   return (
     <>
       <PageTitle title="Access">
-        Choose which institutions can see your business profile and records. Approved access lasts two years, and you can
-        cancel it at any time.
+        Choose which institutions can see your full profile and submit records about your business. They&apos;ll also see
+        records from your other lenders. Approved access lasts two years, and you can cancel it at any time.
       </PageTitle>
 
       <section className="panel mb-5 p-6">
@@ -59,7 +59,7 @@ export default async function AccountAccess() {
                     label="Approve"
                     about={c.name}
                     className="btn-gold"
-                    confirm={`Let ${c.name} see your business profile and records for two years? This institution has not been verified.`}
+                    confirm={`Let ${c.name} see your full profile, including records from your other lenders, and submit records about your business for two years? This institution has not been verified.`}
                   />
                   <ItemAction action={declineAccess} id={c.id} label="Decline" about={c.name} />
                 </div>
@@ -83,7 +83,7 @@ export default async function AccountAccess() {
                     id={c.id}
                     label="Cancel access"
                     about={c.name}
-                    confirm={`Stop ${c.name} from seeing your business profile and records?`}
+                    confirm={`Stop ${c.name} from seeing your profile and submitting records? It can still resolve disputes about records it already submitted.`}
                   />
                 )}
               </Institution>

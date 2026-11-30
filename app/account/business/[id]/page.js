@@ -1,5 +1,7 @@
 import Link from "next/link";
 import { CashFlowChart } from "@/components/cash-flow-chart";
+import { NoAccess } from "@/components/no-access";
+import { LoanTable, RepaymentHistory, ScoreBreakdown, Sources, SummaryCards } from "@/components/profile";
 import { RecordsTable } from "@/components/records-table";
 import { Details, PageTitle } from "@/components/ui";
 import { viewBusiness } from "@/lib/account-data";
@@ -15,18 +17,7 @@ export default async function BusinessProfile({ params }) {
   const { id } = await params;
   const business = await viewBusiness(account.id, id.slice(0, 36));
 
-  if (!business) {
-    return (
-      <>
-        <PageTitle title="You don't have access to this business">
-          It may not have approved your request, or its consent may have ended or been cancelled.
-        </PageTitle>
-        <Link href="/account" className="btn-plain">
-          Back to businesses
-        </Link>
-      </>
-    );
-  }
+  if (!business) return <NoAccess />;
 
   const months = monthlyCashFlow(business.records);
   return (
@@ -35,6 +26,15 @@ export default async function BusinessProfile({ params }) {
         You can see this profile until {formatTime(business.expiresAt)}, unless the business cancels your access sooner. Each
         time you open it, the business sees that you viewed it.
       </PageTitle>
+      {/* Opening the report records another view, so it must not load before someone chooses it. */}
+      <div className="mb-5 flex flex-wrap gap-3">
+        <Link href={`/account/business/${id}/report`} prefetch={false} className="btn-gold">
+          Open credit report
+        </Link>
+        <Link href={`/account/business/${id}/submit`} className="btn-plain">
+          Submit records
+        </Link>
+      </div>
       <section className="panel mb-5 p-6">
         <h2 className="mb-4 text-xl font-bold">Business details</h2>
         <Details
@@ -47,15 +47,22 @@ export default async function BusinessProfile({ params }) {
           ]}
         />
       </section>
-      {months.length > 0 && (
-        <section className="panel mb-5 p-5">
-          <CashFlowChart months={months.slice(-6)} />
-        </section>
-      )}
+      <div className="mb-5 space-y-5">
+        <SummaryCards profile={business} />
+        <ScoreBreakdown score={business.score} />
+        {months.length > 0 && (
+          <section className="panel p-5">
+            <CashFlowChart months={months.slice(-12)} />
+          </section>
+        )}
+        <RepaymentHistory lenders={business.lenders} />
+        <LoanTable loans={business.loans} />
+        <Sources sources={business.sources} />
+      </div>
       <section className="panel overflow-hidden">
-        <h2 className="p-4 text-lg font-bold">Records</h2>
+        <h2 className="p-4 text-lg font-bold">Income and expenses</h2>
         {business.records.length === 0 ? (
-          <p className="px-4 pb-8 text-muted">This business hasn&apos;t added any records yet.</p>
+          <p className="px-4 pb-8 text-muted">No records have been added.</p>
         ) : (
           <RecordsTable records={business.records} />
         )}
