@@ -22,6 +22,10 @@
   h3 {
     text-wrap: balance;
   }
+  p,
+  dt {
+    text-wrap: pretty;
+  }
   :focus-visible {
     outline: 3px solid var(--color-periwinkle);
     outline-offset: 2px;
@@ -62,9 +66,20 @@
   .data-table tbody tr:last-child td {
     @apply border-b-0;
   }
-  /* Faint ledger lines behind the landing page headline. */
-  .ledger {
-    background-image: repeating-linear-gradient(to bottom, transparent 0 39px, rgb(255 255 255 / 0.14) 39px 40px);
+  /* Landing page column with thin guide lines on wide screens. */
+  .frame {
+    @apply mx-auto w-full max-w-[79rem] border-grey/70 xl:border-x;
+  }
+  /* The landing page threads draw themselves in once. */
+  .thread {
+    stroke-dasharray: 1;
+    animation: draw-thread 1.4s ease-out;
+  }
+}
+
+@keyframes draw-thread {
+  from {
+    stroke-dashoffset: 1;
   }
 }
 

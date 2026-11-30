@@ -1,15 +1,15 @@
 import { institutions } from "@/lib/sample-data";
 
 // Two records that match: the lender's behind, the MSME's in front.
-export function Logo() {
+export function Logo({ className = "text-white" }) {
   return (
-    <span className="flex items-center gap-3">
+    <span className={`flex items-center gap-3 ${className}`}>
       <svg viewBox="0 0 36 36" className="size-9 shrink-0" aria-hidden="true">
         <rect x="3" y="3" width="20" height="25" rx="3" fill="#5a64bf" stroke="#fff" strokeWidth="1.5" />
-        <rect x="13" y="9" width="20" height="24" rx="3" fill="#fff" />
+        <rect x="13" y="9" width="20" height="24" rx="3" fill="#fff" stroke="#5a64bf" strokeWidth="1.5" />
         <path d="m18 21 4 4 7-8" fill="none" stroke="#971c1c" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="text-xl font-bold tracking-tight text-white">PH-UCRS</span>
+      <span className="text-xl font-bold tracking-tight">PH-UCRS</span>
     </span>
   );
 }
