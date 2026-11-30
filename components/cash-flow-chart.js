@@ -31,7 +31,7 @@ export function CashFlowChart({ months }) {
   }
 
   return (
-    <div>
+    <div className="min-w-0">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
         <h3 className="font-semibold">Cash flow trend</h3>
         <ul className="flex gap-4 text-sm">
@@ -127,26 +127,28 @@ export function CashFlowChart({ months }) {
 
       <details className="mt-3 text-sm">
         <summary className="text-link cursor-pointer">Show as a table</summary>
-        <table className="data-table mt-2 tabular-nums">
-          <thead>
-            <tr>
-              <th>Month</th>
-              <th>Income</th>
-              <th>Expenses</th>
-              <th>Net</th>
-            </tr>
-          </thead>
-          <tbody>
-            {months.map((m) => (
-              <tr key={m.month}>
-                <td>{formatMonth(m.month)}</td>
-                <td>{pesoWhole(m.income)}</td>
-                <td>{pesoWhole(m.expenses)}</td>
-                <td>{pesoWhole(m.net)}</td>
+        <div className="relative mt-2 overflow-x-auto" tabIndex={0} role="region" aria-label="Monthly cash flow">
+          <table className="data-table tabular-nums">
+            <thead>
+              <tr>
+                <th>Month</th>
+                <th>Income</th>
+                <th>Expenses</th>
+                <th>Net</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {months.map((m) => (
+                <tr key={m.month}>
+                  <td>{formatMonth(m.month)}</td>
+                  <td>{pesoWhole(m.income)}</td>
+                  <td>{pesoWhole(m.expenses)}</td>
+                  <td>{pesoWhole(m.net)}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </details>
     </div>
   );

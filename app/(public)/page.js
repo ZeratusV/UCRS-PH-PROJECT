@@ -8,17 +8,15 @@ import {
   InstitutionPreview,
   ScorePreview,
 } from "@/components/landing-visuals";
-import { InstitutionName } from "@/components/ui";
-import { institutions } from "@/lib/sample-data";
 
 const features = [
   {
     title: "See cash flow month by month",
-    text: "Compare income and expenses without counting loans as income.",
+    text: "Loans don't count as income.",
     label: "Sample chart of monthly income and expenses",
     visual: <CashFlowPreview />,
     className: "lg:col-span-4",
-    wash: "to-periwinkle/30",
+    wash: "bg-linear-to-b from-white to-periwinkle/15",
   },
   {
     title: "Understand the score",
@@ -26,31 +24,31 @@ const features = [
     label: "Sample Financial Reliability Score",
     visual: <ScorePreview />,
     className: "lg:col-span-2",
-    wash: "to-gold/35",
+    wash: "mt-4 justify-center bg-navy text-white",
   },
   {
     title: "Know who has access",
-    text: "See each institution and when its consent ends.",
+    text: "And when their consent ends.",
     label: "Sample list of institutions and consent end dates",
     visual: <ConsentPreview />,
     className: "lg:col-span-2",
-    wash: "to-grey/60",
+    wash: "bg-linear-to-b from-white to-grey/40",
   },
   {
     title: "Dispute a missed payment",
-    text: "Already paid? Ask the lender to review its record.",
+    text: "The lender reviews its record.",
     label: "Sample payment changing from missed to paid after a review",
     visual: <DisputePreview />,
     className: "lg:col-span-2",
-    wash: "to-periwinkle/30",
+    wash: "bg-linear-to-b from-white to-periwinkle/15",
   },
   {
     title: "Keep a list of your proof",
-    text: "Keep track of receipts and registration papers.",
+    text: "Receipts and registration papers.",
     label: "Sample list of documents",
     visual: <DocumentsPreview />,
     className: "lg:col-span-2",
-    wash: "to-gold/35",
+    wash: "",
   },
 ];
 
@@ -83,11 +81,11 @@ export default function HomePage() {
     <>
       <section className="border-b border-grey/70 bg-white">
         <div className="frame">
-          <div className="grid lg:min-h-[38rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+          <div className="grid lg:min-h-[42rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             <div className="flex flex-col justify-center px-4 pt-14 pb-8 sm:px-8 lg:py-20 lg:pr-6 lg:pl-16">
               <h1 className="text-4xl leading-[1.12] tracking-tight sm:text-5xl">One credit record for every MSME.</h1>
               <p className="mt-3 text-xl leading-snug text-balance text-muted sm:mt-1 sm:text-4xl sm:leading-[1.2] sm:tracking-tight">
-                Bring income, expenses and debts together, so lenders can see the whole business.
+                Bring income, expenses and debts together, so lenders see the whole business.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/login" className="btn-gold">
@@ -99,18 +97,6 @@ export default function HomePage() {
               </div>
             </div>
             <HeroArt />
-          </div>
-          <div className="border-t border-grey/70 px-4 py-6 sm:px-8">
-            <p className="text-sm text-muted">
-              Institution names used in the demo. <strong className="text-navy">Not partners.</strong>
-            </p>
-            <ul className="mt-4 flex flex-wrap gap-x-10 gap-y-4 font-semibold lg:justify-between">
-              {Object.keys(institutions).map((id) => (
-                <li key={id}>
-                  <InstitutionName id={id} />
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>
@@ -131,7 +117,7 @@ export default function HomePage() {
                 <div
                   role="img"
                   aria-label={label}
-                  className={`flex flex-1 flex-col justify-center bg-linear-to-b from-white p-6 pb-10 ${wash}`}
+                  className={`flex flex-1 flex-col p-6 pb-10 ${wash}`}
                 >
                   {visual}
                 </div>
@@ -141,7 +127,7 @@ export default function HomePage() {
               <div className="p-6 lg:py-10">
                 <h3 className="text-2xl leading-snug tracking-tight">Review businesses and disputes</h3>
                 <p className="mt-2 text-muted">
-                  Institutions can see each score while consent is active, and review disputes about their own records.
+                  Institutions see scores only until consent ends.
                 </p>
                 <Link href="/institution" className="text-link mt-5 inline-flex min-h-11 items-center">
                   See the institution demo
@@ -150,7 +136,7 @@ export default function HomePage() {
               <div
                 role="img"
                 aria-label="Sample list of businesses with their consent status and score"
-                className="bg-linear-to-br from-white to-periwinkle/40 p-6 lg:p-10"
+                className="bg-linear-to-br from-white to-periwinkle/15 p-6 lg:p-10"
               >
                 <InstitutionPreview />
               </div>

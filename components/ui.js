@@ -9,7 +9,7 @@ export function Logo({ className = "text-white" }) {
         <rect x="13" y="9" width="20" height="24" rx="3" fill="#fff" stroke="#5a64bf" strokeWidth="1.5" />
         <path d="m18 21 4 4 7-8" fill="none" stroke="#971c1c" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="text-xl font-bold tracking-tight">PH-UCRS</span>
+      <span className="text-xl font-bold tracking-tight whitespace-nowrap">PH-UCRS</span>
     </span>
   );
 }

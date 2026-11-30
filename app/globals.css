@@ -10,10 +10,16 @@
   --color-green: #1f6b45;
   --color-canvas: #f8f9fc;
   --color-muted: #4a5468;
+  --color-gold-light: #d8c75a;
+  --color-field: #7b8394;
   --font-sans: var(--font-libre-franklin), system-ui, sans-serif;
 }
 
 @layer base {
+  html,
+  body {
+    overflow-x: clip;
+  }
   body {
     @apply bg-canvas text-navy antialiased;
   }
@@ -40,10 +46,10 @@
 
 @layer components {
   .btn-gold {
-    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-gold px-5 py-2 font-semibold text-navy hover:bg-[#d8c75a];
+    @apply inline-flex min-h-11 items-center justify-center rounded-md bg-gold px-5 py-2 font-semibold text-navy whitespace-nowrap hover:bg-gold-light active:translate-y-px;
   }
   .btn-plain {
-    @apply inline-flex min-h-11 items-center justify-center rounded-md border border-grey bg-white px-5 py-2 font-semibold text-navy hover:border-navy;
+    @apply inline-flex min-h-11 items-center justify-center rounded-md border border-grey bg-white px-5 py-2 font-semibold whitespace-nowrap text-navy hover:border-navy active:translate-y-px;
   }
   .panel {
     @apply rounded-lg border border-grey bg-white;
@@ -52,7 +58,7 @@
     @apply font-semibold whitespace-nowrap text-periwinkle underline-offset-4 hover:underline;
   }
   .field {
-    @apply mt-1 block w-full rounded-md border border-[#7b8394] bg-white px-3 py-2.5 text-navy;
+    @apply mt-1 block w-full rounded-md border border-field bg-white px-3 py-2.5 text-navy;
   }
   .data-table {
     @apply w-full text-left text-sm;

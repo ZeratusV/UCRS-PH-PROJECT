@@ -26,12 +26,12 @@ export function HeroArt() {
       aria-label={`Threads from many sources join into one sample profile for ${msme.name}, with a score of ${msme.score.value}`}
       className="relative h-96 overflow-hidden lg:h-auto"
     >
-      <svg viewBox="0 0 600 640" preserveAspectRatio="xMidYMin slice" className="absolute inset-0 size-full" fill="none">
+      <svg viewBox="0 0 600 640" preserveAspectRatio="none" className="absolute inset-0 size-full" fill="none">
         {threads.map(({ d, color }) => (
           <path key={d} d={d} pathLength="1" stroke={color} strokeWidth="2" className="thread" />
         ))}
       </svg>
-      <div className="absolute inset-x-4 bottom-8 mx-auto max-w-xs rounded-md border border-grey/70 bg-white p-5 shadow-xl shadow-navy/15 lg:bottom-20">
+      <div className="absolute inset-x-4 bottom-8 mx-auto max-w-xs rounded-md bg-white p-5 shadow-xl shadow-navy/15 lg:bottom-20">
         <p className="text-sm text-muted">Sample profile</p>
         <p className="font-semibold">{msme.name}</p>
         <dl className="mt-4 space-y-2 border-t border-grey/70 pt-4 text-sm">
@@ -51,14 +51,10 @@ export function HeroArt() {
   );
 }
 
-const Preview = ({ className = "", children }) => (
-  <div className={`rounded-md border border-grey/70 bg-white p-5 shadow-lg shadow-navy/10 ${className}`}>{children}</div>
-);
-
 export function CashFlowPreview() {
   const top = Math.max(...months.map((m) => m.income));
   return (
-    <Preview>
+    <div>
       <div className="flex flex-wrap items-end justify-between gap-3">
         <div>
           <p className="text-sm text-muted">Net cash flow this month</p>
@@ -84,13 +80,13 @@ export function CashFlowPreview() {
           </div>
         ))}
       </div>
-    </Preview>
+    </div>
   );
 }
 
 export function ScorePreview() {
   return (
-    <div className="rounded-md bg-navy p-6 text-white shadow-lg shadow-navy/20">
+    <div>
       <p className="text-sm text-white/85">Financial Reliability Score</p>
       <p className="mt-4">
         <span className="text-6xl tracking-tight">{msme.score.value}</span> <span className="text-white/75">/100</span>
@@ -108,28 +104,27 @@ export function ScorePreview() {
 
 export function ConsentPreview() {
   return (
-    <Preview>
+    <div>
       <ul className="divide-y divide-grey/70 text-sm">
         {consents
           .filter((c) => c.msmeId === DEMO_MSME)
           .slice(0, 3)
           .map((c) => (
             <li key={c.institutionId} className="py-3 first:pt-0 last:pb-0">
-              <div className="flex items-center justify-between gap-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
                 <InstitutionName id={c.institutionId} />
-                <Badge>{consentStatus(c.expires, AS_OF)}</Badge>
+                <span className="text-muted">Ends {formatDate(c.expires)}</span>
               </div>
-              <p className="mt-1 text-xs text-muted">Consent ends {formatDate(c.expires)}</p>
             </li>
           ))}
       </ul>
-    </Preview>
+    </div>
   );
 }
 
-function RecordSlip({ from, payment, status, className = "" }) {
+function RecordSlip({ from, payment, status }) {
   return (
-    <Preview className={`p-4 ${className}`}>
+    <div>
       <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <p className="font-semibold">{from}</p>
         <Badge>{status}</Badge>
@@ -138,7 +133,7 @@ function RecordSlip({ from, payment, status, className = "" }) {
         <span>₱5,000</span>
         <strong>{payment}</strong>
       </p>
-    </Preview>
+    </div>
   );
 }
 
@@ -146,7 +141,7 @@ export function DisputePreview() {
   return (
     <div>
       <RecordSlip from="Lender's record" payment="Missed" status="Disputed" />
-      <div className="mx-auto h-6 w-0.5 bg-gold" />
+      <div className="my-4 ml-4 h-8 w-0.5 bg-gold" />
       <RecordSlip from="After review" payment="Paid" status="Verified" />
     </div>
   );
@@ -154,27 +149,27 @@ export function DisputePreview() {
 
 export function DocumentsPreview() {
   return (
-    <Preview>
+    <div>
       <ul className="divide-y divide-grey/70 text-sm">
         {initialState.documents.map(({ name, added }) => (
           <li key={name} className="py-3 first:pt-0 last:pb-0">
             <p className="font-semibold break-all">{name}</p>
-            <p className="text-xs text-muted">Added {formatDate(added)}</p>
+            <p className="text-muted">Added {formatDate(added)}</p>
           </li>
         ))}
       </ul>
-    </Preview>
+    </div>
   );
 }
 
 export function InstitutionPreview() {
   return (
-    <Preview>
+    <div>
       <p className="mb-2 font-semibold">Connected MSMEs</p>
       <ul className="divide-y divide-grey/70 text-sm">
         {consents
           .filter((c) => c.institutionId === DEMO_INSTITUTION)
-          .slice(0, 4)
+          .slice(0, 3)
           .map((c) => {
             const business = initialState.msmes.find((m) => m.id === c.msmeId);
             return (
@@ -188,6 +183,6 @@ export function InstitutionPreview() {
             );
           })}
       </ul>
-    </Preview>
+    </div>
   );
 }

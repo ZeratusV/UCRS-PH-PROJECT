@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Disclaimer, Logo } from "@/components/ui";
 
-const navLink = "hidden min-h-11 items-center underline-offset-4 hover:underline md:inline-flex";
+const navLink = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
 
 export default function PublicLayout({ children }) {
   return (
@@ -15,7 +15,7 @@ export default function PublicLayout({ children }) {
             <Link href="/" aria-label="PH-UCRS home">
               <Logo className="text-navy" />
             </Link>
-            <nav aria-label="Main" className="flex gap-6">
+            <nav aria-label="Main" className="hidden gap-6 md:flex">
               <Link href="/#features" className={navLink}>
                 Features
               </Link>
@@ -27,13 +27,13 @@ export default function PublicLayout({ children }) {
               </Link>
             </nav>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 text-sm sm:gap-3 sm:text-base">
             <Link href="/register" className="inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline">
               Register
             </Link>
             <Link
               href="/login"
-              className="inline-flex min-h-11 items-center rounded-md bg-navy px-4 font-semibold text-white hover:bg-navy/85"
+              className="inline-flex min-h-11 items-center rounded-md bg-navy px-3 font-semibold whitespace-nowrap text-white hover:bg-navy/85 active:translate-y-px sm:px-4"
             >
               Log in
             </Link>
