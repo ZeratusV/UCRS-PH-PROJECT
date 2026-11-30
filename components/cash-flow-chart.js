@@ -2,19 +2,21 @@
 
 import { useState } from "react";
 import { formatMonth, pesoWhole } from "@/lib/format";
+import { chartStep } from "@/lib/records";
 
-const TOP = 200_000; // shortcut: fixed scale for the sample data, calculate it when real records are loaded
-const TICKS = [200, 150, 100, 50, 0];
+const compact = new Intl.NumberFormat("en", { notation: "compact" });
 const SERIES = [
   { key: "income", label: "Income", color: "var(--color-periwinkle)" },
   { key: "expenses", label: "Expenses", color: "var(--color-red)" },
 ];
-const y = (value) => 100 - (value / TOP) * 100;
 
 // The lines stretch with the page. Text and dots are HTML, so they keep their size on phones.
 export function CashFlowChart({ months }) {
   const [active, setActive] = useState(null);
-  const x = (i) => (i / (months.length - 1)) * 100;
+  const step = chartStep(Math.max(...months.flatMap((m) => [m.income, m.expenses])));
+  const ticks = [4, 3, 2, 1, 0].map((n) => n * step);
+  const x = (i) => (i / (months.length - 1 || 1)) * 100;
+  const y = (value) => 100 - (value / (4 * step)) * 100;
   const shown = months[active];
 
   function followPointer(event) {
@@ -46,9 +48,9 @@ export function CashFlowChart({ months }) {
 
       <div className="flex gap-3">
         <div className="relative h-48 w-9 text-right text-xs text-muted tabular-nums" aria-hidden="true">
-          {TICKS.map((tick) => (
-            <span key={tick} className="absolute right-0 -translate-y-1/2" style={{ top: `${y(tick * 1000)}%` }}>
-              {tick ? `${tick}K` : 0}
+          {ticks.map((tick) => (
+            <span key={tick} className="absolute right-0 -translate-y-1/2" style={{ top: `${y(tick)}%` }}>
+              {compact.format(tick)}
             </span>
           ))}
         </div>
@@ -66,8 +68,8 @@ export function CashFlowChart({ months }) {
             onKeyDown={handleKey}
           >
             <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 size-full overflow-visible">
-              {TICKS.map((tick) => (
-                <path key={tick} d={`M0 ${y(tick * 1000)}H100`} stroke="#e4e6ec" vectorEffect="non-scaling-stroke" />
+              {ticks.map((tick) => (
+                <path key={tick} d={`M0 ${y(tick)}H100`} stroke="#e4e6ec" vectorEffect="non-scaling-stroke" />
               ))}
               {shown && <path d={`M${x(active)} 0V100`} stroke="#4a5468" vectorEffect="non-scaling-stroke" />}
               {SERIES.map(({ key, color }) => (

@@ -1,0 +1,43 @@
+import { DeleteAccountForm } from "@/components/account-forms";
+import { Details, PageTitle } from "@/components/ui";
+import { idTypes, industries, institutionTypes, sizes } from "@/lib/options";
+import { requireAccount } from "@/lib/session";
+
+export const metadata = { title: "Settings" };
+
+export default async function AccountSettings() {
+  const account = await requireAccount();
+  const details =
+    account.role === "msme"
+      ? [
+          ["Business", account.name],
+          ["Owner", account.ownerName],
+          [idTypes[account.idType], account.idNumber],
+          ["Industry", industries[account.industry]],
+          ["Size", sizes[account.size]],
+          ["Years in business", account.yearsOperating],
+        ]
+      : [
+          ["Institution", account.name],
+          ["Type", institutionTypes[account.institutionType]],
+          ["Registration number", account.registrationNo],
+        ];
+
+  return (
+    <>
+      <PageTitle title="Settings">Your account details. To correct them, use the contact in the privacy notice.</PageTitle>
+      <section className="panel mb-5 p-6">
+        <h2 className="mb-4 text-xl font-bold">Account details</h2>
+        <Details items={[...details, ["Email", account.email]]} />
+      </section>
+      <section className="panel p-6">
+        <h2 className="text-xl font-bold">Delete your account</h2>
+        <p className="mt-2 mb-5 text-muted">
+          This deletes your account and its data. You can&apos;t undo this.
+          {account.role === "institution" && " Businesses will still see when you viewed their profiles."}
+        </p>
+        <DeleteAccountForm />
+      </section>
+    </>
+  );
+}

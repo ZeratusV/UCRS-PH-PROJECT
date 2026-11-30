@@ -14,21 +14,13 @@ export function Logo({ className = "text-white" }) {
   );
 }
 
-// Stays at the top of every page because the site uses real institution names.
-export function PrototypeNotice() {
-  return (
-    <p className="border-b border-white/20 bg-navy px-4 py-2 text-center text-sm text-white">
-      <strong>Student prototype.</strong> Not affiliated with any institution shown. All records are fictional.
-    </p>
-  );
-}
-
 export function Disclaimer({ className = "" }) {
   return (
     <div className={`space-y-1 text-sm ${className}`}>
       <p>
-        <strong>Student prototype.</strong> Not affiliated with any institution shown. Institution names are real, but
-        all businesses, people, records, scores and disputes are fictional. This is not a government website.
+        <strong>Student prototype.</strong> Not affiliated with any institution shown. Sample accounts use
+        real institution names, but their businesses, people, records, scores and disputes are fictional. This is not a
+        government website.
       </p>
       <p>A project by Czarina Castor and group.</p>
     </div>
@@ -69,6 +61,20 @@ export function InstitutionName({ id }) {
       </span>
       {institution.name}
     </span>
+  );
+}
+
+// A list of labels and values. Each item is [label, value].
+export function Details({ items }) {
+  return (
+    <dl className="grid gap-4 sm:grid-cols-3">
+      {items.map(([label, value]) => (
+        <div key={label} className="min-w-0">
+          <dt className="text-sm text-muted">{label}</dt>
+          <dd className="font-semibold break-words">{value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 

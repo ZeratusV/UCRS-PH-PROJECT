@@ -5,7 +5,7 @@ PH-UCRS stands for **Philippine Universal Credit Record System**. It is a studen
 **Website:** https://ucrs-ph.vercel.app
 
 > [!IMPORTANT]
-> This is a student project, not a real credit service or a government website. It is not affiliated with any institution shown. Institution names are real, but all businesses, people, records, scores and disputes are fictional. Please don't enter real personal or business information.
+> This is a student project, not a real credit service or a government website. It is not affiliated with any institution shown. Sample accounts use real institution names, but their businesses, people, records, scores and disputes are fictional. Anyone can register as an institution, and institutions are **not verified**. Read the [privacy notice](https://ucrs-ph.vercel.app/privacy) before registering.
 
 ## The problem
 
@@ -34,7 +34,21 @@ This table summarizes the group's concept paper.
 
 ## What you can do on the site
 
-**As an MSME**
+**With your own MSME account**
+
+- Register with a DTI registration number or local business permit number
+- Add or delete income and expense records, and see monthly cash flow
+- Approve or decline institutions' access requests. Approval lasts two years and can be cancelled at any time
+- See which institutions viewed your profile
+- Delete your account and its data
+
+**With your own institution account**
+
+- Register as a fintech or e-wallet, digital lender, bank, GOCC or other institution
+- Request access using an MSME's registration or permit number
+- View an MSME's profile and records only while its consent is active
+
+**With the sample MSME account**
 
 - See a sample score, cash flow, debts and recent activity
 - Search and filter transactions
@@ -42,7 +56,7 @@ This table summarizes the group's concept paper.
 - Dispute a missed payment and read the institution's decision
 - Keep a list of document names (files are not uploaded)
 
-**As an institution**
+**With the sample institution account**
 
 - See connected businesses and their consent status
 - See each business's sample score until its consent expires
@@ -55,20 +69,22 @@ This table summarizes the group's concept paper.
 3. Choose **Switch to institution**, then **Review disputes**. Open the Dela Cruz dispute and mark the payment as paid.
 4. Choose **Switch to MSME**. The sample score changes from 76 to 82, and the outstanding debt drops from ₱47,000 to ₱42,000.
 
-Use one browser tab and the site's own links. Reloading the page resets all changes.
+Use one browser tab and the site's own links. Reloading the page resets changes in the sample accounts.
 
 ## Current limits
 
-- **Sample data only:** there is no database, and the site doesn't connect to any bank, e-wallet or lender.
-- **Fixed scores:** scores are examples. There is no scoring formula yet.
-- **No real accounts:** registration isn't open, and the form doesn't save or send anything.
+- **No outside connections:** the site doesn't connect to any bank, e-wallet or lender.
+- **Sample accounts:** changes aren't saved. Only registered accounts use the database.
+- **Fixed scores:** sample scores are examples. There is no scoring formula yet, so new accounts don't have a score.
+- **Basic accounts:** details, email addresses and institutions aren't verified. Forgotten passwords can't be reset.
 - **Limited disputes:** only the sample missed payment can be disputed.
-- **Not built yet:** adding records, requesting or canceling consent, uploading files and creating lender reports.
+- **Not built yet for registered accounts:** loans and repayments, institution-submitted records, matching, disputes, scores, proof uploads, credit reports, CSV uploads, the mock API, and the admin and regulator pages.
 
 ## Built with
 
 - [Next.js](https://nextjs.org) and [React](https://react.dev), using JavaScript
 - [Tailwind CSS](https://tailwindcss.com)
+- MySQL for registered accounts, using [MySQL2](https://sidorares.github.io/node-mysql2/docs)
 - [Vercel](https://vercel.com) for hosting
 
 ## Run it on your computer
@@ -82,12 +98,14 @@ npm install
 npm run dev
 ```
 
-Open the address shown in the terminal, usually http://localhost:3000. You don't need a database or any environment variables.
+Open the address shown in the terminal, usually http://localhost:3000. The sample accounts work without a database.
+
+To use registration, copy `.env.example` to `.env.local`. Set `DATABASE_URL` to your MySQL connection address and `PRIVACY_CONTACT_EMAIL` to the public privacy contact. Registration stays closed until both are set. Never commit `.env.local`. The site creates its tables the first time it uses the database.
 
 | Command | What it does |
 | --- | --- |
 | `npm run dev` | Starts the site for development |
-| `npm test` | Tests the dispute, cash flow, debt and consent rules |
+| `npm test` | Tests the record, dispute, registration and password rules |
 | `npm run build` | Builds the site for production |
 | `npm start` | Runs the site after it is built |
 
@@ -96,10 +114,16 @@ Open the address shown in the terminal, usually http://localhost:3000. You don't
 | Location | What's inside |
 | --- | --- |
 | `app/` | Pages and shared styles |
+| `app/account/` | Pages for registered MSMEs and institutions |
+| `app/actions.js` | Registration, login, record, consent and account deletion actions |
 | `components/` | Shared parts of the site, such as tables, charts and pop-ups |
 | `lib/sample-data.js` | The fictional businesses, records and scores |
 | `lib/records.js` | Dispute, cash flow, debt and consent rules |
-| `lib/records.test.mjs` | Tests for those rules |
+| `lib/account-rules.js` | Registration, record and password rules |
+| `lib/account-data.js` | Loads records and checks consent |
+| `lib/db.js` | Database connection and tables |
+| `lib/session.js` | Login sessions and attempt limits |
+| `lib/*.test.mjs` | Tests for the rules |
 
 ## Credits
 

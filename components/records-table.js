@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { formatDate, peso } from "@/lib/format";
 import { institutions } from "@/lib/sample-data";
+import { ItemAction } from "./account-forms";
 import { MsmeDisputeAction } from "./dispute-actions";
 import { Badge, InstitutionName } from "./ui";
 
@@ -20,7 +21,8 @@ function Amount({ record }) {
 }
 
 // Installments that are not due yet are on the Debts and loans page, not in the history.
-export function RecordsTable({ records, limit }) {
+// deleteAction is only for a business's own saved records.
+export function RecordsTable({ records, limit, deleteAction }) {
   const [kind, setKind] = useState("all");
   const [search, setSearch] = useState("");
   const term = search.trim().toLowerCase();
@@ -79,6 +81,16 @@ export function RecordsTable({ records, limit }) {
                   <div>
                     <MsmeDisputeAction record={record} />
                   </div>
+                  {deleteAction && (
+                    <ItemAction
+                      action={deleteAction}
+                      id={record.id}
+                      label="Delete"
+                      about={`${record.description}, ${formatDate(record.date)}`}
+                      confirm={`Delete "${record.description}"? You can't undo this.`}
+                      className="text-link min-h-9"
+                    />
+                  )}
                 </td>
                 <td>
                   <InstitutionName id={record.institutionId} />

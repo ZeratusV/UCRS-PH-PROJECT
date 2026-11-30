@@ -1,15 +1,29 @@
 "use client";
 
 import Link from "next/link";
+import { logOut } from "@/app/actions";
 import { usePathname } from "next/navigation";
 import { AS_OF } from "@/lib/sample-data";
 import { formatDate } from "@/lib/format";
 import { useDemo } from "./demo-state";
-import { Disclaimer, Logo, PrototypeNotice } from "./ui";
+import { Disclaimer, Logo } from "./ui";
 
+// Sample accounts pass switchTo. Registered accounts leave it out and get a Log out button.
 export function AppShell({ nav, user, switchTo, children }) {
   const pathname = usePathname();
   const { notice, clearNotice } = useDemo();
+
+  const accountAction = switchTo ? (
+    <Link href={switchTo.href} onClick={clearNotice} className="text-sm font-semibold underline underline-offset-4">
+      {switchTo.label}
+    </Link>
+  ) : (
+    <form action={logOut}>
+      <button type="submit" className="min-h-9 text-sm font-semibold underline underline-offset-4">
+        Log out
+      </button>
+    </form>
+  );
 
   return (
     <div className="lg:pl-64">
@@ -19,16 +33,13 @@ export function AppShell({ nav, user, switchTo, children }) {
       >
         Skip to main content
       </a>
-      <PrototypeNotice />
       <aside className="on-dark bg-navy text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col lg:overflow-y-auto">
         <div className="flex items-center justify-between gap-4 p-4 lg:block lg:p-6">
           <Link href="/" aria-label="PH-UCRS home" className="inline-block">
             <Logo />
           </Link>
           <p className="mt-3 hidden text-sm text-white/75 lg:block">Philippine Universal Credit Record System</p>
-          <Link href={switchTo.href} onClick={clearNotice} className="text-sm font-semibold underline underline-offset-4 lg:hidden">
-            {switchTo.label}
-          </Link>
+          <div className="lg:hidden">{accountAction}</div>
         </div>
         <nav aria-label="Main" className="px-4 pb-3 lg:flex-1 lg:px-3">
           <ul className="flex flex-wrap gap-1 lg:flex-col">
@@ -54,9 +65,7 @@ export function AppShell({ nav, user, switchTo, children }) {
         <div className="hidden border-t border-white/20 p-6 lg:block">
           <p className="font-semibold">{user.name}</p>
           <p className="text-sm break-words text-white/75">{user.detail}</p>
-          <Link href={switchTo.href} onClick={clearNotice} className="mt-3 inline-block text-sm font-semibold underline underline-offset-4">
-            {switchTo.label}
-          </Link>
+          <div className="mt-3">{accountAction}</div>
         </div>
       </aside>
 
@@ -77,7 +86,9 @@ export function AppShell({ nav, user, switchTo, children }) {
         <footer className="mt-10 border-t border-grey pt-5 text-muted">
           <Disclaimer />
           <p className="mt-2 text-sm">
-            Sample data as of {formatDate(AS_OF)}. Changes reset when you reload the page.{" "}
+            {switchTo
+              ? `Sample data as of ${formatDate(AS_OF)}. Changes reset when you reload the page.`
+              : "Your information is saved to your account."}{" "}
             <Link href="/privacy" className="text-link">
               Privacy notice
             </Link>

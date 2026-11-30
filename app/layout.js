@@ -1,5 +1,6 @@
 import { Libre_Franklin } from "next/font/google";
 import { DemoProvider } from "@/components/demo-state";
+import { PrivacyGate } from "@/components/privacy-gate";
 import "./globals.css";
 
 const libreFranklin = Libre_Franklin({ subsets: ["latin", "latin-ext"], variable: "--font-libre-franklin" });
@@ -14,6 +15,7 @@ export default function RootLayout({ children }) {
     <html lang="en" className={libreFranklin.variable}>
       <body>
         <DemoProvider>{children}</DemoProvider>
+        <PrivacyGate />
       </body>
     </html>
   );
