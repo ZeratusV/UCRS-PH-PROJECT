@@ -47,7 +47,7 @@ export default async function AccountAccess() {
           if you know who sent it, even if you recognize the name.
         </p>
         {requests.length === 0 ? (
-          <p className="mt-4 text-muted">You don&apos;t have any requests. Institutions ask for access using your registration or permit number.</p>
+          <p className="mt-4 text-muted">No requests.</p>
         ) : (
           <ul className="mt-2 divide-y divide-grey/60">
             {requests.map((c) => (

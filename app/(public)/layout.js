@@ -8,7 +8,7 @@ const links = [
   ["/privacy", "Privacy notice"],
 ];
 
-const navLink = "inline-flex min-h-11 items-center text-muted hover:text-navy transition-colors duration-100";
+const navLink = "inline-flex min-h-11 items-center whitespace-nowrap text-muted hover:text-navy transition-colors duration-100";
 
 export default function PublicLayout({ children }) {
   return (
@@ -19,7 +19,7 @@ export default function PublicLayout({ children }) {
             <Link href="/" aria-label="PH-UCRS home">
               <Logo className="text-navy" />
             </Link>
-            <nav aria-label="Main" className="hidden gap-7 md:flex">
+            <nav aria-label="Main" className="hidden gap-7 lg:flex">
               {links.map(([href, label]) => (
                 <Link key={href} href={href} className={navLink}>
                   {label}
@@ -28,8 +28,8 @@ export default function PublicLayout({ children }) {
             </nav>
           </div>
           <div className="flex items-center gap-2">
-            <Link href="/register" className="btn-ghost hidden px-4 md:inline-flex">
-              Register
+            <Link href="/register" className="btn-ghost hidden px-4 sm:inline-flex">
+              Create an account
             </Link>
             <Link href="/login" className="btn-primary px-4">
               Log in
@@ -48,7 +48,7 @@ export default function PublicLayout({ children }) {
           </div>
           <nav aria-label="Footer" className="md:justify-self-end">
             <ul className="space-y-1">
-              {[...links, ["/login", "Log in"], ["/register", "Register"]].map(([href, label]) => (
+              {[...links, ["/login", "Log in"], ["/register", "Create an account"]].map(([href, label]) => (
                 <li key={href}>
                   <Link href={href} className="inline-flex min-h-11 items-center text-white/85 underline-offset-4 hover:text-white hover:underline">
                     {label}

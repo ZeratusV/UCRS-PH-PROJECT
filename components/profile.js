@@ -1,5 +1,5 @@
 import { formatDate, peso } from "@/lib/format";
-import { Badge, Details, SectionHeader, StatCard } from "./ui";
+import { Badge, CountUp, Details, SectionHeader, StatCard } from "./ui";
 
 // The MSME's profile, the institution's view and the printed report all use these sections.
 
@@ -22,7 +22,9 @@ export function ScoreCard({ score }) {
         <>
           <div className="mt-3 flex items-end justify-between gap-4">
             <p>
-              <span className="text-5xl font-bold">{score.value}</span> <span className="text-lg">/100</span>
+              <span className="text-5xl font-bold">
+                <CountUp value={score.value} />
+              </span> <span className="text-lg">/100</span>
             </p>
             <p className="text-right">
               <span className="block text-2xl font-bold">Grade {score.grade}</span>
@@ -43,7 +45,7 @@ export function ScoreCard({ score }) {
 export function SummaryCards({ profile }) {
   const { score, outstanding, reliability } = profile;
   return (
-    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr] print:grid-cols-[1.6fr_1fr_1fr]">
+    <div className="rise-in grid gap-5 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr] print:grid-cols-[1.6fr_1fr_1fr]">
       <div className="md:col-span-2 xl:col-span-1 print:col-span-1">
         <ScoreCard score={score} />
       </div>
@@ -70,8 +72,8 @@ export function ScoreBreakdown({ score, showTips = false }) {
         }
       />
       <ul className="mt-4 grid gap-x-8 gap-y-5 md:grid-cols-2 print:grid-cols-4">
-        {score.factors.map((factor) => (
-          <li key={factor.key} className="min-w-0 break-inside-avoid">
+        {score.factors.map((factor, i) => (
+          <li key={factor.key} className="min-w-0 break-inside-avoid" style={{ "--i": i }}>
             <div className="flex items-baseline justify-between gap-3">
               <h3 className="font-semibold">{factor.label}</h3>
               <p className="font-semibold whitespace-nowrap tabular-nums">
@@ -80,7 +82,7 @@ export function ScoreBreakdown({ score, showTips = false }) {
             </div>
             {factor.points !== null && (
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-grey" aria-hidden="true">
-                <div className="h-full bg-periwinkle" style={{ width: `${(factor.points / factor.max) * 100}%` }} />
+                <div className="grow-x h-full bg-periwinkle" style={{ width: `${(factor.points / factor.max) * 100}%` }} />
               </div>
             )}
             <p className="mt-2 text-sm break-words text-muted">{factor.explanation}</p>

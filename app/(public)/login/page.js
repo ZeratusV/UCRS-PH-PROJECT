@@ -25,7 +25,7 @@ export default function LoginPage() {
   return (
     <div className="mx-auto grid max-w-6xl gap-12 px-4 py-12 sm:px-8 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] lg:gap-16 lg:py-20">
       <div>
-        <PageTitle title="Log in">Use the email and password you registered with.</PageTitle>
+        <PageTitle title="Log in" />
         <LoginForm />
         <p className="mt-6">
           New here?{" "}
@@ -39,7 +39,9 @@ export default function LoginPage() {
         <h2 id="sample-title" className="text-2xl font-bold tracking-tight sm:text-3xl">
           Sample accounts
         </h2>
-        <p className="mt-1 mb-6 text-muted">Explore with sample records. You don&apos;t need a password.</p>
+        <p className="mt-1 mb-6 text-muted">
+          Made-up records. Changes aren&apos;t saved.
+        </p>
         <div className="grid gap-4">
           {samples.map(({ href, name, role, text, action }) => (
             <section key={href} className="panel flex flex-col items-start p-6">

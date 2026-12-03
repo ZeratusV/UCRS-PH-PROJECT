@@ -17,9 +17,7 @@ export default function AccountsPage() {
 
   return (
     <>
-      <PageTitle title="Connected accounts">
-        Choose an institution to see your transactions, debts and repayments with it. Consent lasts two years.
-      </PageTitle>
+      <PageTitle title="Connected accounts" />
       <div role="group" aria-label="Institutions" className="mb-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {myConsents.map(({ institutionId, expires }) => (
           <button

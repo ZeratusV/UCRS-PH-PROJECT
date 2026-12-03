@@ -14,7 +14,7 @@ export default async function AccountDisputes() {
   return (
     <>
       <PageTitle title="Disputes">
-        Review your disputed records. Correct each one, or keep it and explain why. You can still resolve disputes after
+        Correct each disputed record, or keep it and explain why. You can still resolve disputes after
         consent ends.
       </PageTitle>
       <section className="panel p-5">

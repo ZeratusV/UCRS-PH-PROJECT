@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CashFlowChart } from "@/components/cash-flow-chart";
 import { useMyBusiness } from "@/components/demo-state";
 import { RecordsTable } from "@/components/records-table";
-import { Badge, InstitutionName, PageTitle, SectionHeader, StatCard } from "@/components/ui";
+import { Badge, CountUp, InstitutionName, PageTitle, SectionHeader, StatCard } from "@/components/ui";
 import { formatDate, pesoWhole } from "@/lib/format";
 import { consentStatus, monthlyCashFlow, outstandingDebt } from "@/lib/records";
 import { activities, AS_OF, consents, DEMO_MSME, institutions } from "@/lib/sample-data";
@@ -24,7 +24,9 @@ function ScoreCard({ msme }) {
       </h2>
       <div className="mt-3 flex items-end justify-between gap-4">
         <p>
-          <span className="text-5xl font-bold">{value}</span> <span className="text-lg text-white/75">/100</span>
+          <span className="text-5xl font-bold">
+            <CountUp value={value} from={msme.previousScore ?? 0} />
+          </span> <span className="text-lg text-white/75">/100</span>
         </p>
         <p className="text-right">
           <span className="block text-2xl font-bold">Grade {grade}</span>
@@ -70,9 +72,9 @@ export default function MsmeDashboard() {
 
   return (
     <>
-      <PageTitle title="Good day, Juan">Here is how {msme.name} is doing as of {formatDate(AS_OF)}.</PageTitle>
+      <PageTitle title="Good day, Juan">As of {formatDate(AS_OF)}</PageTitle>
 
-      <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr]">
+      <div className="rise-in grid gap-5 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr]">
         <div className="md:col-span-2 xl:col-span-1">
           <ScoreCard msme={msme} />
         </div>
@@ -132,7 +134,6 @@ export default function MsmeDashboard() {
           <section className="panel-muted p-5">
             <SectionHeader
               title="Keep proof with your records"
-              description="Add receipts and other documents. For now, only the file name is listed."
               className="items-center"
               action={
                 <Link href="/msme/documents" className="btn-primary">
@@ -169,7 +170,7 @@ export default function MsmeDashboard() {
           </section>
 
           <section className="panel-muted p-5">
-            <SectionHeader title="Recent activity" description="Includes who viewed your profile." />
+            <SectionHeader title="Recent activity" />
             <ul className="mt-4 space-y-4 border-l-2 border-grey pl-4 text-sm">
               {[...disputeUpdates, ...activities].map((item) => (
                 <li key={item.date + item.title}>

@@ -83,11 +83,11 @@ export function CashFlowPreview() {
         </div>
       </div>
       <div className="mt-6 grid grid-cols-6 gap-2 border-t border-grey/70 pt-5">
-        {months.map((m) => (
-          <div key={m.month} className="text-center text-xs text-muted">
+        {months.map((m, i) => (
+          <div key={m.month} className="text-center text-xs text-muted" style={{ "--i": i }}>
             <div className="flex h-36 items-end justify-center gap-0.5 border-b border-grey">
-              <span className="w-full max-w-5 rounded-t bg-periwinkle" style={{ height: `${(m.income / top) * 100}%` }} />
-              <span className="w-full max-w-5 rounded-t bg-red" style={{ height: `${(m.expenses / top) * 100}%` }} />
+              <span className="bar-grow w-full max-w-5 rounded-t bg-periwinkle" style={{ height: `${(m.income / top) * 100}%` }} />
+              <span className="bar-grow w-full max-w-5 rounded-t bg-red" style={{ height: `${(m.expenses / top) * 100}%` }} />
             </div>
             <p className="mt-2">{formatMonth(m.month)}</p>
           </div>

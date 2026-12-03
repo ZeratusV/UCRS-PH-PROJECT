@@ -79,7 +79,7 @@ export default async function AccountReview({ searchParams }) {
       <section className="panel mb-5 p-5">
         <SectionHeader title="Records to check" />
         {waiting.length === 0 ? (
-          <p className="mt-4 text-muted">You don&apos;t have any records to check. Records that institutions submit about you will show here.</p>
+          <p className="mt-4 text-muted">No records to check.</p>
         ) : (
           <RecordList items={waiting} all={all} />
         )}

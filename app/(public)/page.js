@@ -13,7 +13,7 @@ import { RevealOnScroll } from "@/components/reveal-on-scroll";
 const features = [
   {
     title: "See cash flow month by month",
-    text: "Income and expenses from every source, totalled by month. Money from a loan isn't counted as income.",
+    text: "Income and expenses from every source. Loan money isn't counted as income.",
     label: "Sample chart of monthly income and expenses",
     visual: <CashFlowPreview />,
     className: "lg:col-span-4",
@@ -29,7 +29,7 @@ const features = [
   },
   {
     title: "See which institutions have access",
-    text: "Each institution's access lasts two years. You can cancel it sooner.",
+    text: "Access lasts two years unless you cancel it sooner.",
     label: "Sample list of institutions and consent end dates",
     visual: <ConsentPreview />,
     className: "lg:col-span-2",
@@ -37,7 +37,6 @@ const features = [
   },
   {
     title: "Dispute a record",
-    text: "If a lender's record is wrong, flag it. The lender corrects it or explains why it stays.",
     label: "Sample payment changing from missed to paid after a review",
     visual: <DisputePreview />,
     className: "lg:col-span-2",
@@ -45,7 +44,7 @@ const features = [
   },
   {
     title: "Keep track of business documents",
-    text: "The sample account lists receipts and registration papers by name. File uploads aren't available yet.",
+    text: "File uploads aren't available yet.",
     label: "Sample list of documents",
     visual: <DocumentsPreview />,
     className: "lg:col-span-2",
@@ -103,20 +102,19 @@ export default function HomePage() {
       <section className="border-b border-grey">
         <div className="frame">
           <div className="grid lg:min-h-[40rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
-            <div className="flex flex-col justify-center px-4 pt-14 pb-8 sm:px-8 lg:py-20 lg:pr-6 lg:pl-16">
+            <div className="hero-in flex flex-col justify-center px-4 pt-14 pb-8 sm:px-8 lg:py-20 lg:pr-6 lg:pl-16">
               <h1 className="text-4xl leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">Credit records for Philippine MSMEs</h1>
               <p className="mt-6 max-w-[42ch] text-lg text-muted sm:text-xl">
                 Bring income, expenses and debts together, so lenders see the whole business.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-                <Link href="/login#sample-accounts" className="btn-primary">
+                <Link href="/register" className="btn-primary">
+                  Create an account
+                </Link>
+                <Link href="/login#sample-accounts" className="btn-secondary">
                   Try a sample account
                 </Link>
-                <Link href="/register" className="btn-secondary">
-                  Register
-                </Link>
               </div>
-              <p className="mt-4 text-sm text-muted">Sample accounts don&apos;t need a password.</p>
             </div>
             <HeroArt />
           </div>
@@ -131,7 +129,7 @@ export default function HomePage() {
               <article key={title} className={`panel reveal flex min-w-0 flex-col overflow-hidden ${className}`}>
                 <div className="p-6 pb-4">
                   <h3 className="text-2xl leading-snug tracking-tight">{title}</h3>
-                  <p className="mt-2 max-w-[48ch] text-muted">{text}</p>
+                  {text && <p className="mt-2 max-w-[48ch] text-muted">{text}</p>}
                 </div>
                 <div role="img" aria-label={label} className={`flex flex-1 flex-col p-6 pb-8 ${surface}`}>
                   {visual}
@@ -205,7 +203,9 @@ export default function HomePage() {
           <h2 id="samples-title" className="reveal text-3xl leading-tight tracking-tight sm:text-4xl">
             Try the sample accounts
           </h2>
-          <p className="reveal mt-3 text-muted">Changes you make in a sample account reset when you reload the page.</p>
+          <p className="reveal mt-3 text-muted">
+            Made-up records. Changes aren&apos;t saved.
+          </p>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {samples.map(({ href, role, name, text, action, button }) => (
               <article key={href} className="panel reveal flex flex-col items-start p-6 lg:p-8">

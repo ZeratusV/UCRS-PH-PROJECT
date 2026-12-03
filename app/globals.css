@@ -24,6 +24,13 @@
 /* Corners: badges rounded-sm, controls (buttons, fields, nav items) rounded-md,
    cards, panels and dialogs rounded-lg, avatars and pills rounded-full. */
 
+/* Lets the score count up in CSS. */
+@property --n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
 @layer base {
   html,
   body {
@@ -59,13 +66,13 @@
   .btn-secondary,
   .btn-danger,
   .btn-ghost {
-    @apply inline-flex min-h-11 items-center justify-center rounded-md border px-5 py-2 font-semibold whitespace-nowrap transition-[background-color,border-color,color,translate] duration-100 active:translate-y-px;
+    @apply inline-flex min-h-11 items-center justify-center rounded-md border px-5 py-2 font-semibold whitespace-nowrap transition-[background-color,border-color,color,translate,box-shadow] duration-150 active:translate-y-px;
   }
   .btn-primary {
-    @apply border-gold bg-gold text-navy hover:border-gold-light hover:bg-gold-light;
+    @apply border-gold bg-gold text-navy hover:border-gold-light hover:bg-gold-light hover:shadow-card;
   }
   .btn-secondary {
-    @apply border-periwinkle bg-white text-periwinkle hover:bg-periwinkle/10;
+    @apply border-periwinkle bg-white text-periwinkle hover:bg-periwinkle/10 hover:shadow-card;
   }
   .btn-danger {
     @apply border-red bg-red text-white hover:bg-red/90;
@@ -98,6 +105,9 @@
   }
   .data-table tbody tr:last-child td {
     @apply border-b-0;
+  }
+  .data-table tbody tr {
+    @apply transition-colors duration-150 hover:bg-canvas/70;
   }
   @media (width < 40rem) {
     /* Wide tables scroll sideways on phones. The first column stays put so you know which row you're on. */
@@ -156,20 +166,65 @@
      after the page transition, and slides if the score later changes. */
   .score-fill {
     transform: scaleX(var(--to));
-    animation: fill-score 900ms cubic-bezier(0.16, 1, 0.3, 1) 300ms backwards;
+    animation: fill-score 1200ms cubic-bezier(0.16, 1, 0.3, 1) 300ms backwards;
     transition: transform 700ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  /* The score counts up with the bar. See CountUp. */
+  .count-up {
+    --n: var(--to);
+    counter-reset: n var(--n);
+    animation: count-score 1200ms cubic-bezier(0.16, 1, 0.3, 1) 300ms backwards;
+  }
+  .count-up::after {
+    content: counter(n);
+  }
+  /* Landing chart bars grow from the axis, one month after another. */
+  .bar-grow {
+    transform-origin: bottom;
+    animation: grow-y 800ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 70ms + 200ms) backwards;
+  }
+  /* Score factor bars fill from the left, one after another. */
+  .grow-x {
+    transform-origin: left;
+    animation: grow-x 900ms cubic-bezier(0.22, 1, 0.36, 1) calc(var(--i, 0) * 60ms + 250ms) backwards;
+  }
+  /* Dashboard chart lines draw in from the left, then the end points appear. */
+  .chart-draw {
+    animation: draw-in 1000ms cubic-bezier(0.45, 0, 0.2, 1) 200ms backwards;
+  }
+  .chart-dot {
+    animation: fade-in 300ms ease-out 1100ms backwards;
+  }
+  /* Groups that rise in one after another: dashboard summary cards and the landing hero. */
+  .rise-in > *,
+  .hero-in > * {
+    animation: rise 600ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
+  :is(.rise-in, .hero-in) > :nth-child(2) {
+    animation-delay: 80ms;
+  }
+  :is(.rise-in, .hero-in) > :nth-child(3) {
+    animation-delay: 160ms;
+  }
+  :is(.rise-in, .hero-in) > :nth-child(n + 4) {
+    animation-delay: 240ms;
+  }
+  /* Errors and "saved" messages slide in when they change. */
+  .feedback-in {
+    --rise: 6px;
+    animation: rise 260ms ease-out;
   }
   /* Opening only: the content can change as a pop-up closes. */
   .pop-up,
   .pop-up::backdrop {
     transition:
-      opacity 180ms ease-out,
-      transform 180ms ease-out;
+      opacity 240ms ease-out,
+      transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   @starting-style {
     .pop-up[open] {
       opacity: 0;
-      transform: translateY(8px);
+      transform: translateY(16px) scale(0.97);
     }
     .pop-up[open]::backdrop {
       opacity: 0;
@@ -177,7 +232,8 @@
   }
   /* Folded sections such as "Add a loan" ease open. */
   details[open] > :not(summary) {
-    animation: page-in 180ms ease-out;
+    --rise: 12px;
+    animation: rise 260ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   /* The public header gains its shadow once the page scrolls. Without support, it keeps a plain border. */
   @supports (animation-timeline: scroll()) {
@@ -190,9 +246,9 @@
   /* Set by RevealOnScroll on landing page elements that start below the fold, until they scroll into view. */
   [data-reveal="pending"] {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(36px);
   }
-  [data-reveal="pending"] .score-fill {
+  [data-reveal="pending"] :is(.score-fill, .count-up, .bar-grow) {
     animation-play-state: paused;
   }
 }
@@ -215,7 +271,48 @@
 @keyframes page-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    transform: translateY(16px);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--rise, 18px));
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes count-score {
+  from {
+    --n: var(--from);
+  }
+}
+
+@keyframes grow-y {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes grow-x {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The negative insets keep line ends and caps visible. */
+@keyframes draw-in {
+  from {
+    clip-path: inset(-10px 100% -10px -10px);
+  }
+  to {
+    clip-path: inset(-10px -10px -10px -10px);
   }
 }
 
@@ -247,7 +344,7 @@
   animation: page-out 120ms ease-in both;
 }
 ::view-transition-new(.page) {
-  animation: page-in 220ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+  animation: page-in 300ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
 }
 
 @keyframes draw-thread {
@@ -268,7 +365,8 @@
   body {
     background: white;
   }
-  .score-fill {
+  .score-fill,
+  .count-up {
     animation: none;
   }
   [data-reveal] {

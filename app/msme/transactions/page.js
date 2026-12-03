@@ -8,9 +8,7 @@ export default function TransactionsPage() {
   const { records } = useMyBusiness();
   return (
     <>
-      <PageTitle title="Transaction history">
-        Your own records and the ones institutions reported.
-      </PageTitle>
+      <PageTitle title="Transaction history" />
       <section className="panel overflow-hidden pt-4">
         <RecordsTable records={records} />
       </section>

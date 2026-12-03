@@ -29,7 +29,7 @@ export default function DocumentsPage() {
   return (
     <>
       <PageTitle title="Documents">
-        Keep receipts and other proof here. For now, only the file name is listed and nothing is uploaded.
+        Only file names are listed. Nothing is uploaded yet.
       </PageTitle>
       <section className="panel mb-6 p-5">
         <label className="block font-semibold">

@@ -14,6 +14,17 @@ export function Logo({ className = "text-white" }) {
   );
 }
 
+// A whole number that counts up from "from" when it first shows, in step with the score bar. CSS draws the digits,
+// so screen readers get the number from the hidden copy. Browsers without @property show the number without counting.
+export function CountUp({ value, from = 0 }) {
+  return (
+    <>
+      <span aria-hidden="true" className="count-up tabular-nums" style={{ "--from": from, "--to": value }} />
+      <span className="sr-only">{value}</span>
+    </>
+  );
+}
+
 export function Disclaimer({ className = "" }) {
   return (
     <div className={`space-y-1 text-sm ${className}`}>
@@ -87,7 +98,7 @@ export function PageTitle({ title, children }) {
   return (
     <div className="mb-6">
       <h1 className="text-2xl font-bold tracking-tight sm:text-3xl">{title}</h1>
-      <p className="mt-1 max-w-[70ch] text-muted">{children}</p>
+      {children && <p className="mt-1 max-w-[70ch] text-muted">{children}</p>}
     </div>
   );
 }
@@ -134,14 +145,14 @@ export function Callout({ title, action, tone = "gold" }) {
 // Stripe-style filter cards. Each option is [label, count].
 export function FilterCards({ label, options, value, onChange }) {
   return (
-    <div role="group" aria-label={label} className="mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <div role="group" aria-label={label} className="rise-in mb-5 grid grid-cols-2 gap-3 lg:grid-cols-4">
       {options.map(([option, count]) => (
         <button
           key={option}
           type="button"
           aria-pressed={value === option}
           onClick={() => onChange(option)}
-          className={`rounded-lg border bg-white px-4 py-3 text-left shadow-card transition-[border-color] duration-100 ${
+          className={`rounded-lg border bg-white px-4 py-3 text-left shadow-card transition-[border-color,box-shadow,translate] duration-150 hover:-translate-y-0.5 hover:shadow-raised ${
             value === option ? "border-periwinkle ring-1 ring-periwinkle" : "border-grey hover:border-navy"
           }`}
         >

@@ -25,7 +25,7 @@ export default async function AccountSettings() {
 
   return (
     <>
-      <PageTitle title="Settings">Your account details. To correct them, use the contact in the privacy notice.</PageTitle>
+      <PageTitle title="Settings">To correct your details, use the contact in the privacy notice.</PageTitle>
       <section className="panel mb-5 p-5">
         <SectionHeader title="Account details" className="mb-4" />
         <Details items={[...details, ["Email", account.email]]} />

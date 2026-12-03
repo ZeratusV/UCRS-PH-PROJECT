@@ -10,6 +10,11 @@ import { formatDate } from "@/lib/format";
 import { useDemo } from "./demo-state";
 import { Disclaimer, Logo } from "./ui";
 
+// Marks the sample dashboards, so nobody mistakes them for a real account.
+function SampleTag({ className = "", children = "Sample account" }) {
+  return <span className={`rounded-sm bg-gold px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-navy ${className}`}>{children}</span>;
+}
+
 // Sample accounts pass switchTo. Registered accounts leave it out and get a Log out button.
 export function AppShell({ nav, user, switchTo, children }) {
   const pathname = usePathname();
@@ -24,7 +29,7 @@ export function AppShell({ nav, user, switchTo, children }) {
   }, [pathname]);
 
   const accountAction = switchTo ? (
-    <Link href={switchTo.href} onClick={clearNotice} className="text-sm font-semibold underline underline-offset-4">
+    <Link href={switchTo.href} onClick={clearNotice} className="text-sm font-semibold whitespace-nowrap underline underline-offset-4">
       {switchTo.label}
     </Link>
   ) : (
@@ -44,10 +49,13 @@ export function AppShell({ nav, user, switchTo, children }) {
         Skip to main content
       </a>
       <aside className="on-dark print:hidden bg-navy text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-56 lg:flex-col lg:overflow-y-auto">
-        <div className="flex items-center justify-between gap-4 px-4 pt-3 pb-2 lg:block lg:p-5">
-          <Link href="/" aria-label="PH-UCRS home" className="inline-block">
-            <Logo />
-          </Link>
+        <div className="flex items-center justify-between gap-3 px-4 pt-3 pb-2 lg:block lg:p-5">
+          <div className="flex items-center gap-3">
+            <Link href="/" aria-label="PH-UCRS home" className="inline-block">
+              <Logo />
+            </Link>
+            {switchTo && <SampleTag className="hidden min-[380px]:inline-block lg:hidden">Sample</SampleTag>}
+          </div>
           <p className="mt-3 hidden text-sm text-white/75 lg:block">Philippine Universal Credit Record System</p>
           <div className="lg:hidden">{accountAction}</div>
         </div>
@@ -82,6 +90,7 @@ export function AppShell({ nav, user, switchTo, children }) {
           </ul>
         </nav>
         <div className="hidden border-t border-white/10 bg-navy-light p-5 lg:block">
+          {switchTo && <SampleTag className="mb-2 inline-block" />}
           <p className="font-semibold">{user.name}</p>
           <p className="text-sm break-words text-white/75">{user.detail}</p>
           <div className="mt-3">{accountAction}</div>
@@ -94,10 +103,10 @@ export function AppShell({ nav, user, switchTo, children }) {
             {notice && (
               <motion.div
                 key={notice}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, transition: { duration: 0.12 } }}
-                transition={{ duration: 0.22, ease: "easeOut" }}
+                initial={{ opacity: 0, y: -14, scale: 0.98 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -8, transition: { duration: 0.16, ease: "easeIn" } }}
+                transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
                 className="mb-6 flex items-center justify-between gap-4 rounded-lg border-l-4 border-periwinkle bg-white px-4 py-3 shadow-card"
               >
                 <p>{notice}</p>
@@ -116,7 +125,7 @@ export function AppShell({ nav, user, switchTo, children }) {
           <p className="mt-2 text-sm print:hidden">
             {switchTo
               ? `Sample data as of ${formatDate(AS_OF)}. Changes reset when you reload the page.`
-              : "Your information is saved to your account."}{" "}
+              : null}{" "}
             <Link href="/privacy" className="text-link">
               Privacy notice
             </Link>

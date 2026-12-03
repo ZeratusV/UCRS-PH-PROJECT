@@ -33,7 +33,7 @@ export default function InstitutionDashboard() {
   return (
     <>
       <PageTitle title="Connected MSMEs">
-        Businesses that gave you consent. You can&apos;t see a score after consent expires.
+        You can&apos;t see a score after consent expires.
       </PageTitle>
 
       {openDisputes > 0 && (
@@ -106,7 +106,7 @@ export default function InstitutionDashboard() {
           </table>
         </div>
         {shown.length === 0 && (
-          <p className="px-4 py-8 text-center text-muted">No MSMEs match. Try another filter or name.</p>
+          <p className="px-4 py-8 text-center text-muted">No MSMEs match.</p>
         )}
       </section>
     </>

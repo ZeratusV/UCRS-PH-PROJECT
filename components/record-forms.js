@@ -72,7 +72,7 @@ function TextBox({ label, hint, ...props }) {
 }
 
 const TypeChoice = ({ value }) => (
-  <Choice label="Type" hint="Where the money came from or went." name="type" value={value}>
+  <Choice label="Type" name="type" value={value}>
     <optgroup label="Income">{recordOptions("income")}</optgroup>
     <optgroup label="Expenses">{recordOptions("expense")}</optgroup>
   </Choice>
@@ -85,11 +85,10 @@ export function RecordForm({ action, today, businessId, institutions = [], loans
       {(fields) => (
         <>
           <TypeChoice value={fields.type} />
-          <Money label="Amount (₱)" hint="The amount received or paid." name="amount" defaultValue={fields.amount} />
+          <Money label="Amount (₱)" name="amount" defaultValue={fields.amount} />
           <PastDate
             today={today}
             label="Date"
-            hint="The day the money was received or paid."
             name="date"
             defaultValue={fields.date ?? today}
           />
@@ -104,7 +103,7 @@ export function RecordForm({ action, today, businessId, institutions = [], loans
           {institutions.length > 0 && (
             <Choice
               label="Institution (optional)"
-              hint="If the money went through one, choose it so both sides' records can be matched."
+              hint="Lets both sides' records be matched."
               name="institutionId"
               value={fields.institutionId}
               none="None"
@@ -158,7 +157,7 @@ export function LoanForm({ action, today, businessId, institutions = [] }) {
               {institutions.length > 0 && (
                 <Choice
                   label="Connected institution"
-                  hint="Choose your lender if it's listed. Its record will be matched with yours."
+                  hint="Its record will be matched with yours."
                   name="institutionId"
                   value={fields.institutionId}
                   none="My lender isn't listed"

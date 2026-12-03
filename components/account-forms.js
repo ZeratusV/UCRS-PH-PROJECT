@@ -43,9 +43,10 @@ const options = (list) =>
 export const recordOptions = (kind) =>
   options(Object.fromEntries(Object.entries(recordTypes).flatMap(([value, type]) => (type.kind === kind ? [[value, type.label]] : []))));
 
+// The key starts the slide-in again each time the message changes.
 export function FormError({ children }) {
   return (
-    <p role="alert" className="font-semibold text-red">
+    <p key={String(children)} role="alert" className={`font-semibold text-red ${children ? "feedback-in" : ""}`}>
       {children}
     </p>
   );
@@ -53,7 +54,7 @@ export function FormError({ children }) {
 
 export function Saved({ show, children }) {
   return (
-    <p role="status" className="font-semibold text-green">
+    <p key={show ? "shown" : "hidden"} role="status" className={`font-semibold text-green ${show ? "feedback-in" : ""}`}>
       {show ? children : ""}
     </p>
   );
@@ -79,7 +80,7 @@ export function RegisterForm({ role }) {
           <Field label="Owner name" name="ownerName" maxLength={80} autoComplete="name" defaultValue={fields.ownerName} />
           <Choice
             label="Business ID"
-            hint="Use your DTI registration. If you don't have one, use your local business (mayor's) permit."
+            hint="Use your business permit if you don't have a DTI registration."
             name="idType"
             value={fields.idType}
           >
@@ -87,7 +88,7 @@ export function RegisterForm({ role }) {
           </Choice>
           <Field
             label="Registration or permit number"
-            hint="Institutions use this number to request access to your records."
+            hint="Institutions use it to request access."
             name="idNumber"
             maxLength={60}
             autoComplete="off"
@@ -135,7 +136,7 @@ export function RegisterForm({ role }) {
       )}
       <Field
         label="Email address"
-        hint={role === "msme" ? "You'll use this to log in." : "You'll use this to log in. Businesses will see it when you request access."}
+        hint={role === "institution" && "Businesses will see it when you request access."}
         name="email"
         type="email"
         maxLength={254}
@@ -144,7 +145,7 @@ export function RegisterForm({ role }) {
       />
       <Field
         label="Password"
-        hint="Use at least 10 characters. Don't reuse a password from another site."
+        hint="At least 10 characters."
         name="password"
         type="password"
         minLength={10}
@@ -185,7 +186,6 @@ export function RequestAccessForm() {
     <form action={action} className="max-w-xl space-y-3">
       <Field
         label="DTI registration or business permit number"
-        hint="Ask the business for this number. You can see its records only after it approves your request."
         name="idNumber"
         maxLength={60}
         autoComplete="off"
@@ -221,7 +221,6 @@ export function DeleteAccountForm() {
     <form action={action} className="max-w-md space-y-5">
       <Field
         label="Password"
-        hint="Enter your password to confirm."
         name="password"
         type="password"
         maxLength={128}

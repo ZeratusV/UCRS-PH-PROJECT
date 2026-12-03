@@ -115,7 +115,7 @@ export function RecordsTable({ records, limit, deleteAction }) {
         </table>
       </div>
       {matches.length === 0 && (
-        <p className="px-4 py-8 text-center text-muted">No transactions match. Try another type or search word.</p>
+        <p className="px-4 py-8 text-center text-muted">No transactions match.</p>
       )}
     </>
   );

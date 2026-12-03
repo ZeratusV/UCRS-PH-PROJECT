@@ -72,6 +72,9 @@ export function CashFlowChart({ months }) {
                 <path key={tick} d={`M0 ${y(tick)}H100`} stroke="#e4e6ec" vectorEffect="non-scaling-stroke" />
               ))}
               {shown && <path d={`M${x(active)} 0V100`} stroke="#4a5468" vectorEffect="non-scaling-stroke" />}
+            </svg>
+            {/* The lines draw in from the left, on top of the grid. */}
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="chart-draw absolute inset-0 size-full overflow-visible">
               {SERIES.map(({ key, color }) => (
                 <polyline
                   key={key}
@@ -90,7 +93,7 @@ export function CashFlowChart({ months }) {
               return (
                 <span
                   key={key}
-                  className="absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white"
+                  className="chart-dot absolute size-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white transition-[left,top] duration-150 ease-out"
                   style={{ left: `${x(i)}%`, top: `${y(months[i][key])}%`, backgroundColor: color }}
                 />
               );

@@ -12,7 +12,7 @@ export default function DebtsPage() {
   return (
     <>
       <PageTitle title="Debts and loans">
-        Check every installment. If a payment you made is marked as missed, dispute the record.
+        If a payment you made is marked as missed, dispute it.
       </PageTitle>
       <div className="space-y-6">
         {loans

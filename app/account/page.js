@@ -57,11 +57,9 @@ async function MsmeDashboard({ account }) {
   return (
     <>
       {records.length === 0 ? (
-        <PageTitle title={`Welcome, ${account.ownerName}`}>
-          {account.name} is registered. Add your first income or expense to start building its records.
-        </PageTitle>
+        <PageTitle title={`Welcome, ${account.ownerName}`} />
       ) : (
-        <PageTitle title={`Good day, ${account.ownerName}`}>Here are the records for {account.name}.</PageTitle>
+        <PageTitle title={`Good day, ${account.ownerName}`} />
       )}
 
       {requests > 0 && (
@@ -150,7 +148,7 @@ async function InstitutionDashboard({ account }) {
 
   return (
     <>
-      <PageTitle title="Businesses">
+      <PageTitle title={businesses.length === 0 ? `Welcome, ${account.name}` : "Businesses"}>
         Request access with a business&apos;s registration or permit number. If it approves, access lasts up to two years.
       </PageTitle>
       {openDisputes.length > 0 && (

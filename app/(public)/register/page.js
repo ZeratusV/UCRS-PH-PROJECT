@@ -4,7 +4,7 @@ import { RegisterForm } from "@/components/account-forms";
 import { PageTitle } from "@/components/ui";
 import { registrationIsOpen } from "@/lib/db";
 
-export const metadata = { title: "Register" };
+export const metadata = { title: "Create an account" };
 
 const roles = [
   ["msme", "MSME"],
@@ -17,7 +17,7 @@ export default async function RegisterPage({ searchParams }) {
 
   return (
     <div className="mx-auto max-w-xl px-4 py-12 sm:px-8">
-      <PageTitle title="Register">Create an account for your business or institution.</PageTitle>
+      <PageTitle title="Create your PH-UCRS account" />
       {registrationIsOpen() ? (
         <>
           <nav aria-label="Account type" className="mb-5 grid grid-cols-2 gap-3">
@@ -49,6 +49,12 @@ export default async function RegisterPage({ searchParams }) {
         Already have an account?{" "}
         <Link href="/login" className="text-link">
           Log in
+        </Link>
+      </p>
+      <p className="mt-2 text-muted">
+        Just looking around?{" "}
+        <Link href="/login#sample-accounts" className="text-link">
+          Try a sample account
         </Link>
       </p>
     </div>
