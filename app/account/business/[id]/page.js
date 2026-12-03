@@ -3,7 +3,7 @@ import { CashFlowChart } from "@/components/cash-flow-chart";
 import { NoAccess } from "@/components/no-access";
 import { LoanTable, RepaymentHistory, ScoreBreakdown, Sources, SummaryCards } from "@/components/profile";
 import { RecordsTable } from "@/components/records-table";
-import { Details, PageTitle } from "@/components/ui";
+import { Details, PageTitle, SectionHeader } from "@/components/ui";
 import { viewBusiness } from "@/lib/account-data";
 import { formatTime } from "@/lib/format";
 import { idTypes, industries, sizes } from "@/lib/options";
@@ -28,15 +28,15 @@ export default async function BusinessProfile({ params }) {
       </PageTitle>
       {/* Opening the report records another view, so it must not load before someone chooses it. */}
       <div className="mb-5 flex flex-wrap gap-3">
-        <Link href={`/account/business/${id}/report`} prefetch={false} className="btn-gold">
+        <Link href={`/account/business/${id}/report`} prefetch={false} className="btn-primary">
           Open credit report
         </Link>
-        <Link href={`/account/business/${id}/submit`} className="btn-plain">
+        <Link href={`/account/business/${id}/submit`} className="btn-secondary">
           Submit records
         </Link>
       </div>
-      <section className="panel mb-5 p-6">
-        <h2 className="mb-4 text-xl font-bold">Business details</h2>
+      <section className="panel mb-5 p-5">
+        <SectionHeader title="Business details" className="mb-4" />
         <Details
           items={[
             ["Owner", business.ownerName],
@@ -60,7 +60,7 @@ export default async function BusinessProfile({ params }) {
         <Sources sources={business.sources} />
       </div>
       <section className="panel overflow-hidden">
-        <h2 className="p-4 text-lg font-bold">Income and expenses</h2>
+        <SectionHeader title="Income and expenses" className="p-4" />
         {business.records.length === 0 ? (
           <p className="px-4 pb-8 text-muted">No records have been added.</p>
         ) : (

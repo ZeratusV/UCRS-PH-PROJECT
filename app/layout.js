@@ -1,5 +1,6 @@
 import { Libre_Franklin } from "next/font/google";
 import { DemoProvider } from "@/components/demo-state";
+import { MotionProvider } from "@/components/motion-provider";
 import { PrivacyGate } from "@/components/privacy-gate";
 import "./globals.css";
 
@@ -14,8 +15,10 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={libreFranklin.variable}>
       <body>
-        <DemoProvider>{children}</DemoProvider>
-        <PrivacyGate />
+        <MotionProvider>
+          <DemoProvider>{children}</DemoProvider>
+          <PrivacyGate />
+        </MotionProvider>
       </body>
     </html>
   );

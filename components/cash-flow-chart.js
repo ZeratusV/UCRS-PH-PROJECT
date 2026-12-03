@@ -97,7 +97,7 @@ export function CashFlowChart({ months }) {
             })}
             {shown && (
               <div
-                className={`pointer-events-none absolute top-1/4 z-10 w-40 rounded-md border border-grey bg-white p-3 text-sm shadow-md ${
+                className={`pointer-events-none absolute top-1/4 z-10 w-40 rounded-md border border-grey bg-white p-3 text-sm shadow-raised ${
                   active < months.length / 2 ? "ml-3" : "-ml-3 -translate-x-full"
                 }`}
                 style={{ left: `${x(active)}%` }}

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { CashFlowChart } from "@/components/cash-flow-chart";
 import { useMyBusiness } from "@/components/demo-state";
 import { RecordsTable } from "@/components/records-table";
-import { Badge, InstitutionName, PageTitle } from "@/components/ui";
+import { Badge, InstitutionName, PageTitle, SectionHeader, StatCard } from "@/components/ui";
 import { formatDate, pesoWhole } from "@/lib/format";
 import { consentStatus, monthlyCashFlow, outstandingDebt } from "@/lib/records";
 import { activities, AS_OF, consents, DEMO_MSME, institutions } from "@/lib/sample-data";
@@ -76,27 +76,28 @@ export default function MsmeDashboard() {
         <div className="md:col-span-2 xl:col-span-1">
           <ScoreCard msme={msme} />
         </div>
-        <section className="panel p-6">
-          <h2 className="font-semibold">Monthly net cash flow</h2>
-          <p className="mt-3 text-3xl font-bold">{pesoWhole(thisMonth.net)}</p>
+        <StatCard label="Net cash flow this month" value={pesoWhole(thisMonth.net)}>
           <Change now={thisMonth.net} before={lastMonth.net} />
-        </section>
-        <section className="panel p-6">
-          <h2 className="font-semibold">Total outstanding debt</h2>
-          <p className="mt-3 text-3xl font-bold">{pesoWhole(debt.total)}</p>
-          <p className="text-sm text-muted">Across {debt.institutions} institutions</p>
-          <Link href="/msme/debts" className="text-link mt-3 inline-block">
-            View debts
-          </Link>
-        </section>
+        </StatCard>
+        <StatCard
+          label="Total outstanding debt"
+          value={pesoWhole(debt.total)}
+          action={
+            <Link href="/msme/debts" className="text-link">
+              View debts
+            </Link>
+          }
+        >
+          Across {debt.institutions} institutions
+        </StatCard>
       </div>
 
       <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1fr)_20.5rem]">
         <div className="min-w-0 space-y-5">
           <section className="panel p-5">
-            <h2 className="text-lg font-bold">Financial overview</h2>
-            <div className="mt-4 grid gap-8 lg:grid-cols-[11rem_minmax(0,1fr)]">
-              <dl className="grid grid-cols-1 gap-4 sm:grid-cols-3 lg:grid-cols-1">
+            <SectionHeader title="Financial overview" />
+            <div className="mt-4 grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
+              <dl className="grid grid-cols-1 gap-4 self-start rounded-md bg-canvas p-4 sm:grid-cols-3 lg:grid-cols-1">
                 {[
                   ["Income this month", "income"],
                   ["Expenses this month", "expenses"],
@@ -105,7 +106,7 @@ export default function MsmeDashboard() {
                   <div key={key}>
                     <dt className="text-sm text-muted">{label}</dt>
                     <dd>
-                      <span className="text-xl font-bold">{pesoWhole(thisMonth[key])}</span>
+                      <span className="text-xl font-bold tabular-nums">{pesoWhole(thisMonth[key])}</span>
                       <Change now={thisMonth[key]} before={lastMonth[key]} />
                     </dd>
                   </div>
@@ -116,34 +117,42 @@ export default function MsmeDashboard() {
           </section>
 
           <section className="panel overflow-hidden">
-            <div className="flex items-center justify-between gap-4 p-4">
-              <h2 className="text-lg font-bold">Transaction history</h2>
-              <Link href="/msme/transactions" className="text-link">
-                View all
-              </Link>
-            </div>
+            <SectionHeader
+              title="Transaction history"
+              className="p-4"
+              action={
+                <Link href="/msme/transactions" className="text-link">
+                  View all
+                </Link>
+              }
+            />
             <RecordsTable records={records} limit={7} />
           </section>
 
-          <section className="panel flex flex-wrap items-center justify-between gap-4 p-5">
-            <div>
-              <h2 className="text-lg font-bold">Build a stronger financial profile</h2>
-              <p className="text-muted">Keep receipts and other proof together with your records.</p>
-            </div>
-            <Link href="/msme/documents" className="btn-gold">
-              Add a document
-            </Link>
+          <section className="panel-muted p-5">
+            <SectionHeader
+              title="Keep proof with your records"
+              description="Add receipts and other documents. For now, only the file name is listed."
+              className="items-center"
+              action={
+                <Link href="/msme/documents" className="btn-primary">
+                  Add a document
+                </Link>
+              }
+            />
           </section>
         </div>
 
         <div className="space-y-5">
           <section className="panel p-5">
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="text-lg font-bold">Connected institutions</h2>
-              <Link href="/msme/accounts" className="text-link">
-                View all
-              </Link>
-            </div>
+            <SectionHeader
+              title="Connected institutions"
+              action={
+                <Link href="/msme/accounts" className="text-link">
+                  View all
+                </Link>
+              }
+            />
             <ul className="mt-3 divide-y divide-grey/60">
               {consents
                 .filter((c) => c.msmeId === DEMO_MSME)
@@ -159,9 +168,8 @@ export default function MsmeDashboard() {
             </ul>
           </section>
 
-          <section className="panel p-5">
-            <h2 className="text-lg font-bold">Recent activity</h2>
-            <p className="text-sm text-muted">Includes who viewed your profile.</p>
+          <section className="panel-muted p-5">
+            <SectionHeader title="Recent activity" description="Includes who viewed your profile." />
             <ul className="mt-4 space-y-4 border-l-2 border-grey pl-4 text-sm">
               {[...disputeUpdates, ...activities].map((item) => (
                 <li key={item.date + item.title}>

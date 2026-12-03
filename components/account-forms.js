@@ -59,7 +59,7 @@ export function Saved({ show, children }) {
   );
 }
 
-export function SubmitButton({ pending, children, className = "btn-gold" }) {
+export function SubmitButton({ pending, children, className = "btn-primary" }) {
   return (
     <button type="submit" disabled={pending} className={`${className} disabled:cursor-wait disabled:opacity-60`}>
       {pending ? "Please wait" : children}
@@ -199,7 +199,7 @@ export function RequestAccessForm() {
 }
 
 // A one-button form for a single item. If there's a confirm message, it asks first.
-export function ItemAction({ action, id, label, about, confirm, className = "btn-plain" }) {
+export function ItemAction({ action, id, label, about, confirm, className = "btn-secondary" }) {
   return (
     <form
       action={action}
@@ -228,7 +228,7 @@ export function DeleteAccountForm() {
         autoComplete="current-password"
       />
       <FormError>{state.error}</FormError>
-      <SubmitButton pending={pending} className="inline-flex min-h-11 items-center rounded-md bg-red px-5 py-2 font-semibold text-white">
+      <SubmitButton pending={pending} className="btn-danger">
         Delete account
       </SubmitButton>
     </form>

@@ -77,7 +77,7 @@ export function PrivacyGate() {
         <label className="flex items-start gap-3 font-semibold">
           <input type="checkbox" required className="mt-1 size-5 shrink-0 accent-periwinkle" />I have read and agree
         </label>
-        <button type="submit" className="btn-gold">
+        <button type="submit" className="btn-primary">
           Continue
         </button>
       </form>

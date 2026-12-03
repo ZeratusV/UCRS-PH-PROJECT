@@ -17,7 +17,7 @@ export default async function AccountDisputes() {
         Review your disputed records. Correct each one, or keep it and explain why. You can still resolve disputes after
         consent ends.
       </PageTitle>
-      <section className="panel p-6">
+      <section className="panel p-5">
         {disputes.length === 0 ? (
           <p className="text-muted">You don&apos;t have any disputes.</p>
         ) : (

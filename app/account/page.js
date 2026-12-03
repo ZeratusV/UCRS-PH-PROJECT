@@ -5,7 +5,7 @@ import { CashFlowChart } from "@/components/cash-flow-chart";
 import { ScoreBreakdown, SummaryCards } from "@/components/profile";
 import { RecordForm } from "@/components/record-forms";
 import { RecordsTable } from "@/components/records-table";
-import { Badge, PageTitle } from "@/components/ui";
+import { Badge, Callout, PageTitle, SectionHeader, StatCard } from "@/components/ui";
 import {
   getConsentsForInstitution,
   getConsentsForMsme,
@@ -28,12 +28,14 @@ export default async function AccountPage() {
 
 function Notice({ title, href, action }) {
   return (
-    <section className="mb-5 flex flex-wrap items-center justify-between gap-4 rounded-lg border-l-4 border-gold bg-white p-5">
-      <h2 className="font-semibold">{title}</h2>
-      <Link href={href} className="btn-plain">
-        {action}
-      </Link>
-    </section>
+    <Callout
+      title={title}
+      action={
+        <Link href={href} className="btn-secondary">
+          {action}
+        </Link>
+      }
+    />
   );
 }
 
@@ -88,13 +90,11 @@ async function MsmeDashboard({ account }) {
         <SummaryCards profile={profile} />
         <ScoreBreakdown score={profile.score} showTips />
         <div className="grid gap-5 md:grid-cols-2">
-          <section className="panel p-6">
-            <h2 className="font-semibold">Net cash flow this month</h2>
-            <p className="mt-3 text-2xl font-bold break-words">{peso(thisMonth?.net ?? 0)}</p>
-            <p className="mt-1 text-sm text-muted">Income minus expenses</p>
-          </section>
-          <section className="panel p-6">
-            <h2 className="font-semibold">Recent profile views</h2>
+          <StatCard label="Net cash flow this month" value={peso(thisMonth?.net ?? 0)}>
+            Income minus expenses
+          </StatCard>
+          <section className="panel p-5">
+            <SectionHeader title="Recent profile views" />
             {views.length === 0 ? (
               <p className="mt-3 text-muted">Nobody has viewed your profile yet.</p>
             ) : (
@@ -111,8 +111,8 @@ async function MsmeDashboard({ account }) {
       </div>
 
       {records.length === 0 ? (
-        <section className="panel mt-5 p-6">
-          <h2 className="mb-5 text-xl font-bold">Add your first record</h2>
+        <section className="panel mt-5 p-5">
+          <SectionHeader title="Add your first record" className="mb-5" />
           <RecordForm
             action={addRecord}
             today={today}
@@ -126,12 +126,15 @@ async function MsmeDashboard({ account }) {
             <CashFlowChart months={months.slice(-6)} />
           </section>
           <section className="panel mt-5 overflow-hidden">
-            <div className="flex flex-wrap items-center justify-between gap-3 p-4">
-              <h2 className="text-lg font-bold">Recent records</h2>
-              <Link href="/account/records" className="btn-gold">
-                Add a record
-              </Link>
-            </div>
+            <SectionHeader
+              title="Recent records"
+              className="items-center p-4"
+              action={
+                <Link href="/account/records" className="btn-primary">
+                  Add a record
+                </Link>
+              }
+            />
             <RecordsTable records={records} limit={7} />
           </section>
         </>
@@ -157,12 +160,12 @@ async function InstitutionDashboard({ account }) {
           action="Review disputes"
         />
       )}
-      <section className="panel mb-5 p-6">
-        <h2 className="mb-5 text-xl font-bold">Request access</h2>
+      <section className="panel mb-5 p-5">
+        <SectionHeader title="Request access" className="mb-5" />
         <RequestAccessForm />
       </section>
       <section className="panel overflow-hidden">
-        <h2 className="p-4 text-lg font-bold">Your requests</h2>
+        <SectionHeader title="Your requests" className="p-4" />
         {businesses.length === 0 ? (
           <p className="px-4 pb-8 text-muted">You haven&apos;t requested access to any businesses yet.</p>
         ) : (

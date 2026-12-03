@@ -7,7 +7,7 @@ export function NoAccess() {
       <PageTitle title="You don't have access to this business">
         It may not have approved your request, or its consent may have ended or been cancelled.
       </PageTitle>
-      <Link href="/account" className="btn-plain">
+      <Link href="/account" className="btn-secondary">
         Back to businesses
       </Link>
     </>

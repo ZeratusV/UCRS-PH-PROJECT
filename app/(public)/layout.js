@@ -1,50 +1,62 @@
 import Link from "next/link";
+import { PublicMenu } from "@/components/public-menu";
 import { Disclaimer, Logo } from "@/components/ui";
 
-const navLink = "inline-flex min-h-11 items-center underline-offset-4 hover:underline";
+const links = [
+  ["/#features", "Features"],
+  ["/#how-it-works", "How it works"],
+  ["/privacy", "Privacy notice"],
+];
+
+const navLink = "inline-flex min-h-11 items-center text-muted hover:text-navy transition-colors duration-100";
 
 export default function PublicLayout({ children }) {
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="border-b border-grey/70 bg-white">
-        <div className="mx-auto flex max-w-[79rem] items-center justify-between gap-3 px-4 py-3 sm:px-8">
-          <div className="flex items-center gap-8">
+      <header className="site-header sticky top-0 z-40 border-b border-grey bg-canvas/85 backdrop-blur-md print:static">
+        <div className="relative mx-auto flex max-w-[79rem] items-center justify-between gap-3 px-4 py-2.5 sm:px-8">
+          <div className="flex items-center gap-10">
             <Link href="/" aria-label="PH-UCRS home">
               <Logo className="text-navy" />
             </Link>
-            <nav aria-label="Main" className="hidden gap-6 md:flex">
-              <Link href="/#features" className={navLink}>
-                Features
-              </Link>
-              <Link href="/#how-it-works" className={navLink}>
-                How it works
-              </Link>
-              <Link href="/privacy" className={navLink}>
-                Privacy notice
-              </Link>
+            <nav aria-label="Main" className="hidden gap-7 md:flex">
+              {links.map(([href, label]) => (
+                <Link key={href} href={href} className={navLink}>
+                  {label}
+                </Link>
+              ))}
             </nav>
           </div>
-          <div className="flex items-center gap-2 text-sm sm:gap-3 sm:text-base">
-            <Link href="/register" className="inline-flex min-h-11 items-center font-semibold underline-offset-4 hover:underline">
+          <div className="flex items-center gap-2">
+            <Link href="/register" className="btn-ghost hidden px-4 md:inline-flex">
               Register
             </Link>
-            <Link
-              href="/login"
-              className="inline-flex min-h-11 items-center rounded-md bg-navy px-3 font-semibold whitespace-nowrap text-white transition-[background-color,translate] duration-100 hover:bg-navy/85 active:translate-y-px sm:px-4"
-            >
+            <Link href="/login" className="btn-primary px-4">
               Log in
             </Link>
+            <PublicMenu links={links} />
           </div>
         </div>
       </header>
       <main className="flex-1">{children}</main>
       <footer className="on-dark bg-navy text-white">
-        <div className="mx-auto max-w-[79rem] px-4 py-10 sm:px-8">
-          <p className="mb-3 text-lg font-semibold">Philippine Universal Credit Record System</p>
-          <Disclaimer className="text-white/85" />
-          <Link href="/privacy" className="mt-3 inline-flex min-h-11 items-center underline underline-offset-4">
-            Privacy notice
-          </Link>
+        <div className="mx-auto grid max-w-[79rem] gap-8 px-4 py-12 sm:px-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
+          <div>
+            <Logo />
+            <p className="mt-3 mb-4 text-white/75">Philippine Universal Credit Record System</p>
+            <Disclaimer className="max-w-[72ch] text-white/85" />
+          </div>
+          <nav aria-label="Footer" className="md:justify-self-end">
+            <ul className="space-y-1">
+              {[...links, ["/login", "Log in"], ["/register", "Register"]].map(([href, label]) => (
+                <li key={href}>
+                  <Link href={href} className="inline-flex min-h-11 items-center text-white/85 underline-offset-4 hover:text-white hover:underline">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
       </footer>
     </div>

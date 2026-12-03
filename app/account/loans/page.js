@@ -21,13 +21,13 @@ export default async function AccountLoans() {
         Add your loans and record your payments. A loan from a connected institution is matched with its record using the
         reference number.
       </PageTitle>
-      <details className="panel mb-5 p-6" open={loans.length === 0}>
+      <details className="panel mb-5 p-5" open={loans.length === 0}>
         <summary className="cursor-pointer text-xl font-bold">Add a loan</summary>
         <div className="mt-5">
           <LoanForm action={addLoan} today={today} institutions={consents.filter((c) => c.status === "granted")} />
         </div>
       </details>
-      {loans.length === 0 && <p className="text-muted">You don&apos;t have any loans here yet.</p>}
+      {loans.length === 0 && <p className="text-muted">You don&apos;t have any loans yet. Use Add a loan above to add one.</p>}
       <LoanList
         loans={loans}
         today={today}

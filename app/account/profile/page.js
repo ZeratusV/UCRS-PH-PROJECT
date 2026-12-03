@@ -1,7 +1,7 @@
 import { CashFlowChart } from "@/components/cash-flow-chart";
 import { LoanTable, RepaymentHistory, ScoreBreakdown, Sources, SummaryCards } from "@/components/profile";
 import { RecordsTable } from "@/components/records-table";
-import { PageTitle } from "@/components/ui";
+import { PageTitle, SectionHeader } from "@/components/ui";
 import { getProfile } from "@/lib/account-data";
 import { monthlyCashFlow } from "@/lib/records";
 import { requireRole } from "@/lib/session";
@@ -31,7 +31,7 @@ export default async function AccountProfile() {
         <LoanTable loans={profile.loans} />
         <Sources sources={profile.sources} />
         <section className="panel overflow-hidden">
-          <h2 className="p-4 text-lg font-bold">Income and expenses</h2>
+          <SectionHeader title="Income and expenses" className="p-4" />
           {profile.records.length === 0 ? (
             <p className="px-4 pb-8 text-muted">No records have been added.</p>
           ) : (

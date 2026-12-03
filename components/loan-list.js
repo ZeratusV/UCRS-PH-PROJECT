@@ -5,9 +5,9 @@ import { Badge, Details } from "./ui";
 // "renderActions" adds the MSME's or institution's form to an installment. "footer" goes below the loan.
 export function LoanList({ loans, today, renderActions, footer }) {
   return loans.map((loan) => (
-    <section key={loan.id} className="panel mb-5 p-6">
+    <section key={loan.id} className="panel mb-5 p-5">
       <div className="mb-4 flex flex-wrap items-center gap-2">
-        <h2 className="min-w-0 text-xl font-bold break-words">{loan.lender}</h2>
+        <h2 className="min-w-0 text-lg font-bold tracking-tight break-words">{loan.lender}</h2>
         <Badge>{loan.verification}</Badge>
       </div>
       <Details

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useDemo } from "@/components/demo-state";
-import { Badge, FilterCards, PageTitle } from "@/components/ui";
+import { Badge, Callout, FilterCards, PageTitle } from "@/components/ui";
 import { formatDate, pesoWhole } from "@/lib/format";
 import { consentStatus, outstandingDebt } from "@/lib/records";
 import { AS_OF, consents, DEMO_INSTITUTION } from "@/lib/sample-data";
@@ -37,14 +37,15 @@ export default function InstitutionDashboard() {
       </PageTitle>
 
       {openDisputes > 0 && (
-        <section className="mb-6 flex flex-wrap items-center justify-between gap-4 rounded-lg border-l-4 border-red bg-white p-5">
-          <h2 className="font-semibold">
-            {openDisputes} {openDisputes === 1 ? "dispute needs" : "disputes need"} your review
-          </h2>
-          <Link href="/institution/records" className="btn-gold">
-            Review disputes
-          </Link>
-        </section>
+        <Callout
+          tone="red"
+          title={`${openDisputes} ${openDisputes === 1 ? "dispute needs" : "disputes need"} your review`}
+          action={
+            <Link href="/institution/records" className="btn-primary">
+              Review disputes
+            </Link>
+          }
+        />
       )}
 
       <FilterCards

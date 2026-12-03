@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ChangeHistory, describeRecord, Dispute } from "@/components/disputes";
 import { ReviewForms } from "@/components/record-forms";
-import { Badge, PageTitle } from "@/components/ui";
+import { Badge, PageTitle, SectionHeader } from "@/components/ui";
 import { getChangesForMsme, getDisputesForMsme, getLoans, getRecords } from "@/lib/account-data";
 import { recordsToReview } from "@/lib/profile";
 import { requireRole } from "@/lib/session";
 
-export const metadata = { title: "Review" };
+export const metadata = { title: "Check records" };
 
 const SHOWN = 25;
 
@@ -71,22 +71,22 @@ export default async function AccountReview({ searchParams }) {
 
   return (
     <>
-      <PageTitle title="Review">
+      <PageTitle title="Check records">
         Confirm records from institutions if they&apos;re right, or dispute them if they&apos;re wrong. A dispute doesn&apos;t
         change your score unless the institution corrects the record.
       </PageTitle>
 
-      <section className="panel mb-5 p-6">
-        <h2 className="text-xl font-bold">Records to check</h2>
+      <section className="panel mb-5 p-5">
+        <SectionHeader title="Records to check" />
         {waiting.length === 0 ? (
-          <p className="mt-4 text-muted">You don&apos;t have any records to check.</p>
+          <p className="mt-4 text-muted">You don&apos;t have any records to check. Records that institutions submit about you will show here.</p>
         ) : (
           <RecordList items={waiting} all={all} />
         )}
       </section>
 
-      <section className="panel mb-5 p-6">
-        <h2 className="text-xl font-bold">Disputes</h2>
+      <section className="panel mb-5 p-5">
+        <SectionHeader title="Disputes" />
         {disputes.length === 0 ? (
           <p className="mt-4 text-muted">You don&apos;t have any disputes.</p>
         ) : (
@@ -104,14 +104,14 @@ export default async function AccountReview({ searchParams }) {
       </section>
 
       {verified.length > 0 && (
-        <details className="panel mb-5 p-6" open={all}>
+        <details className="panel mb-5 p-5" open={all}>
           <summary className="cursor-pointer text-xl font-bold">Verified records from institutions</summary>
           <RecordList items={verified} all={all} />
         </details>
       )}
 
       {changes.length > 0 && (
-        <details className="panel p-6" open={all}>
+        <details className="panel p-5" open={all}>
           <summary className="cursor-pointer text-xl font-bold">All changes</summary>
           <div className="mt-2">
             <ChangeHistory changes={changes.slice(0, all ? undefined : SHOWN)} />

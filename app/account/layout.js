@@ -8,7 +8,7 @@ const nav = {
     { href: "/account", label: "Dashboard" },
     { href: "/account/records", label: "Records" },
     { href: "/account/loans", label: "Loans" },
-    { href: "/account/review", label: "Review" },
+    { href: "/account/review", label: "Check records" },
     { href: "/account/profile", label: "Profile" },
     { href: "/account/access", label: "Access" },
     { href: "/account/settings", label: "Settings" },

@@ -24,25 +24,38 @@ export function HeroArt() {
     <div
       role="img"
       aria-label={`Threads from many sources join into one sample profile for ${msme.name}, with a score of ${msme.score.value}`}
-      className="relative h-96 overflow-hidden lg:h-auto"
+      className="relative h-[27rem] overflow-hidden lg:h-auto"
     >
       <svg viewBox="0 0 600 640" preserveAspectRatio="none" className="absolute inset-0 size-full" fill="none">
         {threads.map(({ d, color }) => (
           <path key={d} d={d} pathLength="1" stroke={color} strokeWidth="2" className="thread" />
         ))}
       </svg>
-      <div className="absolute inset-x-4 bottom-8 mx-auto max-w-xs rounded-md bg-white p-5 shadow-xl shadow-navy/15 lg:bottom-20">
+      {/* Tilted on wide screens, like a page lifted off the pile of threads. */}
+      <div className="absolute inset-x-4 bottom-8 mx-auto max-w-sm rounded-lg border border-grey/70 bg-white p-5 shadow-raised lg:bottom-16 lg:[transform:perspective(1400px)_rotateX(4deg)_rotateY(-8deg)]">
         <p className="text-sm text-muted">Sample profile</p>
         <p className="font-semibold">{msme.name}</p>
-        <dl className="mt-4 space-y-2 border-t border-grey/70 pt-4 text-sm">
+        <div className="mt-4 rounded-md bg-navy p-4 text-white">
+          <p className="text-xs text-white/75">Financial Reliability Score</p>
+          <p className="mt-1 flex items-baseline justify-between gap-3">
+            <span>
+              <span className="text-3xl font-bold tabular-nums">{msme.score.value}</span>
+              <span className="text-sm text-white/75">/100</span>
+            </span>
+            <span className="font-semibold">Grade {msme.score.grade}</span>
+          </p>
+          <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/20">
+            <div className="score-fill h-full origin-left bg-gold" style={{ "--from": 0, "--to": msme.score.value / 100 }} />
+          </div>
+        </div>
+        <dl className="mt-4 space-y-2 text-sm">
           {[
             ["Net cash flow this month", pesoWhole(latest.net)],
             ["Outstanding debt", pesoWhole(outstandingDebt(records).total)],
-            ["Score", `${msme.score.value}, grade ${msme.score.grade}`],
           ].map(([label, value]) => (
             <div key={label} className="flex justify-between gap-3">
               <dt className="text-muted">{label}</dt>
-              <dd className="font-semibold whitespace-nowrap">{value}</dd>
+              <dd className="font-semibold whitespace-nowrap tabular-nums">{value}</dd>
             </div>
           ))}
         </dl>
@@ -91,8 +104,8 @@ export function ScorePreview() {
       <p className="mt-4">
         <span className="text-6xl tracking-tight">{msme.score.value}</span> <span className="text-white/75">/100</span>
       </p>
-      <div className="mt-5 h-2 rounded-full bg-white/20">
-        <div className="h-full rounded-full bg-gold" style={{ width: `${msme.score.value}%` }} />
+      <div className="mt-5 h-2 overflow-hidden rounded-full bg-white/20">
+        <div className="score-fill h-full origin-left bg-gold" style={{ "--from": 0, "--to": msme.score.value / 100 }} />
       </div>
       <p className="mt-4 font-semibold">
         Grade {msme.score.grade}, {msme.score.label}

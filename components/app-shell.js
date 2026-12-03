@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { logOut } from "@/app/actions";
 import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { useEffect, useRef } from "react";
 import { AS_OF } from "@/lib/sample-data";
 import { formatDate } from "@/lib/format";
 import { useDemo } from "./demo-state";
@@ -12,6 +14,14 @@ import { Disclaimer, Logo } from "./ui";
 export function AppShell({ nav, user, switchTo, children }) {
   const pathname = usePathname();
   const { notice, clearNotice } = useDemo();
+  const navRef = useRef(null);
+
+  // Keep the current page's link in view when the nav row scrolls sideways.
+  useEffect(() => {
+    const nav = navRef.current;
+    const active = nav?.querySelector('[aria-current="page"]');
+    if (active && nav.scrollWidth > nav.clientWidth) nav.scrollLeft = active.offsetLeft - 16;
+  }, [pathname]);
 
   const accountAction = switchTo ? (
     <Link href={switchTo.href} onClick={clearNotice} className="text-sm font-semibold underline underline-offset-4">
@@ -26,35 +36,44 @@ export function AppShell({ nav, user, switchTo, children }) {
   );
 
   return (
-    <div className="lg:pl-64 print:pl-0">
+    <div className="lg:pl-56 print:pl-0">
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded focus:bg-white focus:px-4 focus:py-2"
       >
         Skip to main content
       </a>
-      <aside className="on-dark print:hidden bg-navy text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-64 lg:flex-col lg:overflow-y-auto">
-        <div className="flex items-center justify-between gap-4 p-4 lg:block lg:p-6">
+      <aside className="on-dark print:hidden bg-navy text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-56 lg:flex-col lg:overflow-y-auto">
+        <div className="flex items-center justify-between gap-4 px-4 pt-3 pb-2 lg:block lg:p-5">
           <Link href="/" aria-label="PH-UCRS home" className="inline-block">
             <Logo />
           </Link>
           <p className="mt-3 hidden text-sm text-white/75 lg:block">Philippine Universal Credit Record System</p>
           <div className="lg:hidden">{accountAction}</div>
         </div>
-        <nav aria-label="Main" className="px-4 pb-3 lg:flex-1 lg:px-3">
-          <ul className="flex flex-wrap gap-1 lg:flex-col">
+        {/* One row that scrolls sideways on smaller screens, so the page content starts near the top. */}
+        <nav ref={navRef} aria-label="Main" className="relative overflow-x-auto px-4 pb-3 [scrollbar-width:none] lg:flex-1 lg:overflow-visible lg:px-3">
+          <ul className="flex gap-1 lg:flex-col">
             {nav.map(({ href, label }) => {
               const active = pathname === href;
               return (
-                <li key={href}>
+                <li key={href} className="shrink-0">
                   <Link
                     href={href}
                     onClick={clearNotice}
                     aria-current={active ? "page" : undefined}
-                    className={`block rounded-md px-3 py-2.5 text-sm lg:text-base ${
-                      active ? "bg-periwinkle font-semibold text-white" : "text-white/85 hover:bg-white/10"
+                    className={`relative isolate block rounded-md px-3 py-2.5 text-sm whitespace-nowrap transition-colors duration-150 lg:text-base ${
+                      active ? "font-semibold text-white" : "text-white/85 hover:bg-white/10"
                     }`}
                   >
+                    {/* The highlight slides from the old page's link to the new one. */}
+                    {active && (
+                      <motion.span
+                        layoutId="nav-active"
+                        transition={{ type: "spring", bounce: 0, visualDuration: 0.3 }}
+                        className="absolute inset-0 -z-10 rounded-md bg-periwinkle"
+                      />
+                    )}
                     {label}
                   </Link>
                 </li>
@@ -62,7 +81,7 @@ export function AppShell({ nav, user, switchTo, children }) {
             })}
           </ul>
         </nav>
-        <div className="hidden border-t border-white/20 p-6 lg:block">
+        <div className="hidden border-t border-white/10 bg-navy-light p-5 lg:block">
           <p className="font-semibold">{user.name}</p>
           <p className="text-sm break-words text-white/75">{user.detail}</p>
           <div className="mt-3">{accountAction}</div>
@@ -71,14 +90,23 @@ export function AppShell({ nav, user, switchTo, children }) {
 
       <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-8 print:p-0">
         <div role="status">
-          {notice && (
-            <div className="notice mb-6 flex items-center justify-between gap-4 rounded-lg border-l-4 border-periwinkle bg-white px-4 py-3 shadow-sm">
-              <p>{notice}</p>
-              <button type="button" onClick={clearNotice} className="text-link min-h-11 px-2">
-                Dismiss
-              </button>
-            </div>
-          )}
+          <AnimatePresence initial={false} mode="wait">
+            {notice && (
+              <motion.div
+                key={notice}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, transition: { duration: 0.12 } }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+                className="mb-6 flex items-center justify-between gap-4 rounded-lg border-l-4 border-periwinkle bg-white px-4 py-3 shadow-card"
+              >
+                <p>{notice}</p>
+                <button type="button" onClick={clearNotice} className="text-link min-h-11 px-2">
+                  Dismiss
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
         <main id="main" tabIndex={-1} className="outline-none">
           {children}

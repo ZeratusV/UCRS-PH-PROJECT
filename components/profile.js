@@ -1,5 +1,5 @@
 import { formatDate, peso } from "@/lib/format";
-import { Badge, Details } from "./ui";
+import { Badge, Details, SectionHeader, StatCard } from "./ui";
 
 // The MSME's profile, the institution's view and the printed report all use these sections.
 
@@ -47,19 +47,13 @@ export function SummaryCards({ profile }) {
       <div className="md:col-span-2 xl:col-span-1 print:col-span-1">
         <ScoreCard score={score} />
       </div>
-      <section className="panel p-6">
-        <h2 className="font-semibold">Total outstanding debt</h2>
-        <p className="mt-3 text-2xl font-bold break-words">{peso(outstanding)}</p>
-        <p className="mt-1 text-sm text-muted">Unpaid installments on all recorded loans</p>
-      </section>
-      <section className="panel p-6">
-        <h2 className="font-semibold">Data reliability</h2>
-        <p className="mt-3 text-2xl font-bold">{reliability.label}</p>
-        <p className="mt-1 text-sm text-muted">
-          {reliability.verified} of {reliability.total} {reliability.total === 1 ? "record is" : "records are"} verified (
-          {reliability.percent}%)
-        </p>
-      </section>
+      <StatCard label="Total outstanding debt" value={peso(outstanding)}>
+        Unpaid installments on all recorded loans
+      </StatCard>
+      <StatCard label="Data reliability" value={reliability.label}>
+        {reliability.verified} of {reliability.total} {reliability.total === 1 ? "record is" : "records are"} verified (
+        {reliability.percent}%)
+      </StatCard>
     </div>
   );
 }
@@ -67,13 +61,14 @@ export function SummaryCards({ profile }) {
 export function ScoreBreakdown({ score, showTips = false }) {
   if (score.value === null) return null;
   return (
-    <section className="panel p-6">
-      <h2 className="text-xl font-bold">Score breakdown</h2>
-      {score.factors.some((f) => f.points === null) && (
-        <p className="mt-1 max-w-[70ch] text-sm text-muted">
-          Factors that can&apos;t be measured are left out, and the rest are scaled to 100.
-        </p>
-      )}
+    <section className="panel p-5">
+      <SectionHeader
+        title="Score breakdown"
+        description={
+          score.factors.some((f) => f.points === null) &&
+          "Factors that can't be measured are left out, and the rest are scaled to 100."
+        }
+      />
       <ul className="mt-4 grid gap-x-8 gap-y-5 md:grid-cols-2 print:grid-cols-4">
         {score.factors.map((factor) => (
           <li key={factor.key} className="min-w-0 break-inside-avoid">
@@ -84,7 +79,7 @@ export function ScoreBreakdown({ score, showTips = false }) {
               </p>
             </div>
             {factor.points !== null && (
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-grey/60" aria-hidden="true">
+              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-grey" aria-hidden="true">
                 <div className="h-full bg-periwinkle" style={{ width: `${(factor.points / factor.max) * 100}%` }} />
               </div>
             )}
@@ -109,7 +104,7 @@ export function ScoreBreakdown({ score, showTips = false }) {
 function Table({ title, headings, rows, empty }) {
   return (
     <section className="panel overflow-hidden">
-      <h2 className="p-4 text-lg font-bold">{title}</h2>
+      <SectionHeader title={title} className="p-4" />
       {rows.length === 0 ? (
         <p className="px-4 pb-8 text-muted">{empty}</p>
       ) : (
@@ -176,8 +171,8 @@ export function LoanTable({ loans }) {
 
 export function Sources({ sources }) {
   return (
-    <section className="panel p-6">
-      <h2 className="mb-4 text-xl font-bold">Data sources</h2>
+    <section className="panel p-5">
+      <SectionHeader title="Data sources" className="mb-4" />
       {sources.length === 0 ? (
         <p className="text-muted">No records have been added.</p>
       ) : (

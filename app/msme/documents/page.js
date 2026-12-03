@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useDemo } from "@/components/demo-state";
-import { PageTitle } from "@/components/ui";
+import { PageTitle, SectionHeader } from "@/components/ui";
 import { formatDate } from "@/lib/format";
 
 const MAX_BYTES = 4 * 1024 * 1024;
@@ -50,7 +50,7 @@ export default function DocumentsPage() {
         </p>
       </section>
       <section className="panel p-5">
-        <h2 className="text-lg font-bold">Your documents</h2>
+        <SectionHeader title="Your documents" />
         <ul className="mt-2 divide-y divide-grey/60">
           {documents.map(({ name, added }, i) => (
             <li key={documents.length - i} className="flex flex-wrap justify-between gap-2 py-3">

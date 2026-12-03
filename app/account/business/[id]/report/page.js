@@ -1,7 +1,7 @@
 import { LoanTable, RepaymentHistory, ScoreBreakdown, Sources, SummaryCards } from "@/components/profile";
 import { NoAccess } from "@/components/no-access";
 import { PrintButton } from "@/components/print-button";
-import { Details, PageTitle } from "@/components/ui";
+import { Details, PageTitle, SectionHeader } from "@/components/ui";
 import { todayInManila, viewBusiness } from "@/lib/account-data";
 import { formatDate, formatMonth, peso } from "@/lib/format";
 import { idTypes, industries, sizes } from "@/lib/options";
@@ -27,8 +27,8 @@ export default async function CreditReport({ params }) {
         official credit report. Its information has not been independently checked.
       </PageTitle>
       <div className="space-y-5">
-        <section className="panel p-6 print:[&_dl]:grid-cols-5">
-          <h2 className="mb-4 text-xl font-bold">Business details</h2>
+        <section className="panel p-5 print:[&_dl]:grid-cols-5">
+          <SectionHeader title="Business details" className="mb-4" />
           <Details
             items={[
               ["Owner", business.ownerName],
@@ -43,7 +43,7 @@ export default async function CreditReport({ params }) {
         <ScoreBreakdown score={business.score} />
         <div className="grid items-start gap-5 print:grid-cols-2 print:gap-3">
           <section className="panel min-w-0 overflow-hidden">
-            <h2 className="p-4 text-lg font-bold">Monthly cash flow</h2>
+            <SectionHeader title="Monthly cash flow" className="p-4" />
             {months.length === 0 ? (
               <p className="px-4 pb-8 text-muted">No records have been added.</p>
             ) : (

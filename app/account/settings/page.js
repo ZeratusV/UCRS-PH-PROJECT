@@ -1,5 +1,5 @@
 import { DeleteAccountForm } from "@/components/account-forms";
-import { Details, PageTitle } from "@/components/ui";
+import { Details, PageTitle, SectionHeader } from "@/components/ui";
 import { idTypes, industries, institutionTypes, sizes } from "@/lib/options";
 import { requireAccount } from "@/lib/session";
 
@@ -26,12 +26,12 @@ export default async function AccountSettings() {
   return (
     <>
       <PageTitle title="Settings">Your account details. To correct them, use the contact in the privacy notice.</PageTitle>
-      <section className="panel mb-5 p-6">
-        <h2 className="mb-4 text-xl font-bold">Account details</h2>
+      <section className="panel mb-5 p-5">
+        <SectionHeader title="Account details" className="mb-4" />
         <Details items={[...details, ["Email", account.email]]} />
       </section>
-      <section className="panel p-6">
-        <h2 className="text-xl font-bold">Delete your account</h2>
+      <section className="panel p-5">
+        <SectionHeader title="Delete your account" />
         <p className="mt-2 mb-5 text-muted">
           You can&apos;t undo this.
           {account.role === "institution"

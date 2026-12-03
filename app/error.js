@@ -10,11 +10,11 @@ export default function ErrorPage() {
         something, check whether it was saved before sending it again.
       </p>
       <div className="mt-6 flex flex-wrap gap-3">
-        <button type="button" onClick={() => window.location.reload()} className="btn-gold">
+        <button type="button" onClick={() => window.location.reload()} className="btn-primary">
           Reload the page
         </button>
         {/* A full page load clears the error. */}
-        <a href="/" className="btn-plain">
+        <a href="/" className="btn-secondary">
           Go to the home page
         </a>
       </div>

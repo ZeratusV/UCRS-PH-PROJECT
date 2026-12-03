@@ -40,7 +40,7 @@ export default async function RegisterPage({ searchParams }) {
         <section className="panel p-6">
           <h2 className="text-xl font-bold">Registration is closed for now</h2>
           <p className="mt-2 mb-5 text-muted">You can still explore the site with a sample account.</p>
-          <Link href="/login" className="btn-gold">
+          <Link href="/login#sample-accounts" className="btn-primary">
             View sample accounts
           </Link>
         </section>

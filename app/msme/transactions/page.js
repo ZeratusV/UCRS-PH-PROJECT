@@ -9,7 +9,7 @@ export default function TransactionsPage() {
   return (
     <>
       <PageTitle title="Transaction history">
-        Your records and the ones institutions reported. The status shows where each record stands.
+        Your own records and the ones institutions reported.
       </PageTitle>
       <section className="panel overflow-hidden pt-4">
         <RecordsTable records={records} />

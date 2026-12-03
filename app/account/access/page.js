@@ -1,6 +1,6 @@
 import { approveAccess, cancelAccess, declineAccess } from "@/app/actions";
 import { ItemAction } from "@/components/account-forms";
-import { Badge, PageTitle } from "@/components/ui";
+import { Badge, PageTitle, SectionHeader } from "@/components/ui";
 import { getConsentsForMsme, getProfileViews } from "@/lib/account-data";
 import { formatTime } from "@/lib/format";
 import { consentLabels, institutionTypes } from "@/lib/options";
@@ -40,14 +40,14 @@ export default async function AccountAccess() {
         records from your other lenders. Approved access lasts two years, and you can cancel it at any time.
       </PageTitle>
 
-      <section className="panel mb-5 p-6">
-        <h2 className="text-xl font-bold">Access requests</h2>
+      <section className="panel mb-5 p-5">
+        <SectionHeader title="Access requests" />
         <p className="mt-2 max-w-[70ch] border-l-4 border-red pl-4">
           <strong>Anyone can register as an institution, and their details are not checked.</strong> Approve a request only
           if you know who sent it, even if you recognize the name.
         </p>
         {requests.length === 0 ? (
-          <p className="mt-4 text-muted">You don&apos;t have any requests.</p>
+          <p className="mt-4 text-muted">You don&apos;t have any requests. Institutions ask for access using your registration or permit number.</p>
         ) : (
           <ul className="mt-2 divide-y divide-grey/60">
             {requests.map((c) => (
@@ -58,7 +58,7 @@ export default async function AccountAccess() {
                     id={c.id}
                     label="Approve"
                     about={c.name}
-                    className="btn-gold"
+                    className="btn-primary"
                     confirm={`Let ${c.name} see your full profile, including records from your other lenders, and submit records about your business for two years? This institution has not been verified.`}
                   />
                   <ItemAction action={declineAccess} id={c.id} label="Decline" about={c.name} />
@@ -69,8 +69,8 @@ export default async function AccountAccess() {
         )}
       </section>
 
-      <section className="panel mb-5 p-6">
-        <h2 className="text-xl font-bold">Institutions</h2>
+      <section className="panel mb-5 p-5">
+        <SectionHeader title="Institutions" />
         {others.length === 0 ? (
           <p className="mt-4 text-muted">You haven&apos;t approved or declined any requests yet.</p>
         ) : (
@@ -92,8 +92,8 @@ export default async function AccountAccess() {
         )}
       </section>
 
-      <section className="panel p-6">
-        <h2 className="text-xl font-bold">Who viewed your profile</h2>
+      <section className="panel p-5">
+        <SectionHeader title="Who viewed your profile" />
         {views.length === 0 ? (
           <p className="mt-4 text-muted">Nobody has viewed your profile yet.</p>
         ) : (

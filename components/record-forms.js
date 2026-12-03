@@ -26,7 +26,7 @@ function ActionForm({ action, hidden, submit, saved = "Saved.", buttonClass, chi
 }
 
 // A one-button form that can show an error. If there's a confirm message, it asks first.
-export function RecordAction({ action, hidden, label, about, confirm, className = "btn-plain" }) {
+export function RecordAction({ action, hidden, label, about, confirm, className = "btn-secondary" }) {
   const [state, run, pending] = useActionState(action, {});
   return (
     <form
@@ -309,7 +309,7 @@ export function ReviewForms({ recordType, id, verification, canDispute, about })
   return (
     <div className="mt-2 flex flex-wrap items-start gap-x-5 gap-y-2">
       {verification === "Institution-reported" && (
-        <RecordAction action={confirmRecord} hidden={hidden} label="Confirm" about={about} className="btn-gold" />
+        <RecordAction action={confirmRecord} hidden={hidden} label="Confirm" about={about} className="btn-primary" />
       )}
       {canDispute && (
         <Fold label="Dispute" about={about}>
@@ -379,7 +379,7 @@ export function ResolveForms({ dispute, today, about }) {
           action={resolveDispute}
           hidden={{ id: dispute.id, decision: "kept" }}
           submit="Keep record"
-          buttonClass="btn-plain"
+          buttonClass="btn-secondary"
         >
           {(fields) => (
             <TextBox

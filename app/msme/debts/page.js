@@ -25,7 +25,7 @@ export default function DebtsPage() {
               <section key={loan.id} className="panel overflow-hidden">
                 <div className="flex flex-wrap items-start justify-between gap-4 p-5">
                   <div>
-                    <h2 className="text-lg font-bold">
+                    <h2 className="text-lg font-bold tracking-tight">
                       <InstitutionName id={loan.institutionId} />
                     </h2>
                     <p className="mt-2 text-muted">
@@ -34,7 +34,7 @@ export default function DebtsPage() {
                   </div>
                   <p className="sm:text-right">
                     <span className="block text-sm text-muted">Left to pay</span>
-                    <strong className="text-2xl">{pesoWhole(outstandingDebt(installments).total)}</strong>
+                    <strong className="text-2xl tabular-nums">{pesoWhole(outstandingDebt(installments).total)}</strong>
                   </p>
                 </div>
                 <div className="relative overflow-x-auto border-t border-grey" tabIndex={0} role="region" aria-label={`${loan.purpose} installments`}>

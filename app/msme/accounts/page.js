@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useMyBusiness } from "@/components/demo-state";
 import { RecordsTable } from "@/components/records-table";
-import { Badge, InstitutionName, PageTitle } from "@/components/ui";
+import { Badge, InstitutionName, PageTitle, SectionHeader } from "@/components/ui";
 import { formatDate, pesoWhole } from "@/lib/format";
 import { consentStatus, outstandingDebt } from "@/lib/records";
 import { AS_OF, consents, DEMO_MSME, institutions } from "@/lib/sample-data";
@@ -38,13 +38,13 @@ export default function AccountsPage() {
             <span className="mt-3 block text-sm text-muted">{institutions[institutionId].type}</span>
             <span className="block text-sm text-muted">Consent ends {formatDate(expires)}</span>
             <span className="mt-2 block text-sm">
-              Left to pay: <strong>{pesoWhole(outstandingDebt(from(institutionId)).total)}</strong>
+              Left to pay: <strong className="tabular-nums">{pesoWhole(outstandingDebt(from(institutionId)).total)}</strong>
             </span>
           </button>
         ))}
       </div>
       <section className="panel overflow-hidden">
-        <h2 className="p-4 text-lg font-bold">Records with {institutions[selected].name}</h2>
+        <SectionHeader title={`Records with ${institutions[selected].name}`} className="p-4" />
         <RecordsTable key={selected} records={from(selected)} />
       </section>
     </>

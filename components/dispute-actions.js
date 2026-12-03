@@ -24,7 +24,7 @@ function ModalButton({ label, hint, title, children }) {
       <dialog
         ref={dialog}
         aria-labelledby={titleId}
-        className="pop-up m-auto w-[min(34rem,calc(100%-2rem))] rounded-lg p-6 text-left text-base whitespace-normal text-navy backdrop:bg-navy/60"
+        className="pop-up m-auto w-[min(34rem,calc(100%-2rem))] rounded-lg p-6 text-left text-base whitespace-normal text-navy shadow-raised backdrop:bg-navy/60"
       >
         <h2 id={titleId} className="mb-4 text-xl font-bold">
           {title}
@@ -87,7 +87,7 @@ function DisputeDetails({ record, close }) {
           </div>
         )}
       </dl>
-      <button type="button" onClick={close} className="btn-plain mt-6">
+      <button type="button" onClick={close} className="btn-ghost mt-6">
         Close
       </button>
     </>
@@ -136,10 +136,10 @@ export function MsmeDisputeAction({ record }) {
             </label>
             <p className="mt-2 text-sm text-muted">{lender} will see this and review its record.</p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <button type="submit" className="btn-gold">
+              <button type="submit" className="btn-primary">
                 Send dispute
               </button>
-              <button type="button" onClick={close} className="btn-plain">
+              <button type="button" onClick={close} className="btn-ghost">
                 Cancel
               </button>
             </div>
@@ -196,10 +196,10 @@ export function InstitutionReviewAction({ record }) {
               <textarea name="note" maxLength={500} rows={3} className="field font-normal" />
             </label>
             <div className="mt-6 flex flex-wrap gap-3">
-              <button type="submit" className="btn-gold">
+              <button type="submit" className="btn-primary">
                 Save decision
               </button>
-              <button type="button" onClick={close} className="btn-plain">
+              <button type="button" onClick={close} className="btn-ghost">
                 Cancel
               </button>
             </div>

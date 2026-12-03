@@ -3,7 +3,7 @@ import { LoanList } from "@/components/loan-list";
 import { NoAccess } from "@/components/no-access";
 import { InstallmentForm, LoanForm, RecordForm } from "@/components/record-forms";
 import { RecordsTable } from "@/components/records-table";
-import { PageTitle } from "@/components/ui";
+import { PageTitle, SectionHeader } from "@/components/ui";
 import { getSubmissions, todayInManila } from "@/lib/account-data";
 import { requireRole } from "@/lib/session";
 
@@ -20,11 +20,11 @@ export default async function SubmitRecords({ params }) {
       <PageTitle title={`Submit records for ${business.name}`}>
         The business can confirm or dispute what you submit. Records that match its own are verified automatically.
       </PageTitle>
-      <section className="panel mb-5 p-6">
-        <h2 className="mb-5 text-xl font-bold">Add a transaction</h2>
+      <section className="panel mb-5 p-5">
+        <SectionHeader title="Add a transaction" className="mb-5" />
         <RecordForm action={submitRecord} today={today} businessId={business.id} loans={business.loans} />
       </section>
-      <details className="panel mb-5 p-6">
+      <details className="panel mb-5 p-5">
         <summary className="cursor-pointer text-xl font-bold">Add a loan</summary>
         <div className="mt-5">
           <LoanForm action={submitLoan} today={today} businessId={business.id} />
@@ -38,7 +38,7 @@ export default async function SubmitRecords({ params }) {
         }
       />
       <section className="panel overflow-hidden">
-        <h2 className="p-4 text-lg font-bold">Transactions you submitted</h2>
+        <SectionHeader title="Transactions you submitted" className="p-4" />
         {business.records.length === 0 ? (
           <p className="px-4 pb-8 text-muted">You haven&apos;t submitted any transactions yet.</p>
         ) : (
