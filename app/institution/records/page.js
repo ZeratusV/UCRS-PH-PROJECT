@@ -2,18 +2,18 @@
 
 import { useState } from "react";
 import { useDemo } from "@/components/demo-state";
-import { InstitutionReviewAction } from "@/components/dispute-actions";
-import { Badge, FilterCards, PageTitle } from "@/components/ui";
+import { InstitutionReviewAction, SubmissionReview } from "@/components/dispute-actions";
+import { Badge, FilterCards, PageTitle, SectionHeader } from "@/components/ui";
 import { formatDate, peso } from "@/lib/format";
-import { DEMO_INSTITUTION } from "@/lib/sample-data";
 
 export default function RecordReviewPage() {
-  const { msmes, records } = useDemo();
+  const { msmes, records, submissions, me } = useDemo();
   const [filter, setFilter] = useState("All");
 
   const own = records.filter(
-    (r) => r.institutionId === DEMO_INSTITUTION && r.kind === "repayment" && r.payment !== "Upcoming",
+    (r) => r.institutionId === me.institutionId && r.kind === "repayment" && r.payment !== "Upcoming",
   );
+  const submitted = submissions.filter((s) => s.verifier === me.institutionId);
   const shown = own.filter((r) => filter === "All" || r.verification === filter);
 
   return (
@@ -21,6 +21,16 @@ export default function RecordReviewPage() {
       <PageTitle title="Record review">
         Loan payments you reported. If an MSME disputes one, correct it or keep it and explain why.
       </PageTitle>
+      {submitted.length > 0 && (
+        <section className="panel mb-5 p-5">
+          <SectionHeader title="Submitted for verification" />
+          <ul className="divide-y divide-grey/60">
+            {submitted.map((submission) => (
+              <SubmissionReview key={submission.id} submission={submission} />
+            ))}
+          </ul>
+        </section>
+      )}
       <FilterCards
         label="Filter by record status"
         value={filter}

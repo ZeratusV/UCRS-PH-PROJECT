@@ -10,7 +10,7 @@ import { endSession, requireAccount, requireRole, startSession, tooManyAttempts,
 
 // Anyone can call these directly, so each one checks its own input, login and role.
 
-const NOT_READY = "Accounts aren't available yet. You can still explore the sample accounts.";
+const NOT_READY = "Accounts are unavailable right now. You can still explore the sample accounts.";
 const TOO_MANY = "Too many attempts. Wait 15 minutes, then try again.";
 
 const formId = (form) => cleanId(form.get("id"));
@@ -114,7 +114,7 @@ export async function approveAccess(form) {
   const account = await requireRole("msme");
   await query(
     `UPDATE ph_ucrs.consents
-     SET status = 'granted', granted_at = now(), expires_at = now() + interval '2 years'
+     SET status = 'granted', granted_at = now(), expires_at = now() + interval '18 months'
      WHERE msme_id = $1 AND institution_id = $2 AND status = 'requested'`,
     [account.id, formId(form)],
   );

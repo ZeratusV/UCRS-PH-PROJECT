@@ -9,10 +9,7 @@ const isLeft = (loan) => loan.installments.filter(isUnpaid).reduce((total, item)
 export function ScoreCard({ score }) {
   return (
     <section className="rounded-lg bg-navy p-6 text-white print:border print:border-navy print:bg-white print:text-navy">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-semibold">Financial Reliability Score</h2>
-        <Badge>Draft</Badge>
-      </div>
+      <h2 className="font-semibold">Financial Reliability Score</h2>
       {score.value === null ? (
         <>
           <p className="mt-3 text-2xl font-bold">No score yet</p>
@@ -37,7 +34,7 @@ export function ScoreCard({ score }) {
           {score.limitedHistory && <p className="mt-3 font-semibold">Limited credit history</p>}
         </>
       )}
-      <p className="mt-3 text-sm">The project group hasn&apos;t approved the points and rules yet. Don&apos;t use this score for real lending decisions.</p>
+      <p className="mt-3 text-sm">This is a student prototype. Don&apos;t use this score for real lending decisions.</p>
     </section>
   );
 }
@@ -71,24 +68,38 @@ export function ScoreBreakdown({ score, showTips = false }) {
           "Factors that can't be measured are left out, and the rest are scaled to 100."
         }
       />
-      <ul className="mt-4 grid gap-x-8 gap-y-5 md:grid-cols-2 print:grid-cols-4">
-        {score.factors.map((factor, i) => (
-          <li key={factor.key} className="min-w-0 break-inside-avoid" style={{ "--i": i }}>
-            <div className="flex items-baseline justify-between gap-3">
-              <h3 className="font-semibold">{factor.label}</h3>
-              <p className="font-semibold whitespace-nowrap tabular-nums">
-                {factor.points === null ? "Not measured" : `${factor.points}/${factor.max}`}
+      <div className="mt-4 space-y-6">
+        {score.groups.map((group) => (
+          <div key={group.key} className="break-inside-avoid">
+            <div className="flex items-baseline justify-between gap-3 border-b border-grey pb-1">
+              <h3 className="text-base font-bold tracking-tight">{group.label}</h3>
+              <p className="font-bold whitespace-nowrap tabular-nums">
+                {group.points === null ? "Not measured" : `${group.points}/${group.max}`}
               </p>
             </div>
-            {factor.points !== null && (
-              <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-grey" aria-hidden="true">
-                <div className="grow-x h-full bg-periwinkle" style={{ width: `${(factor.points / factor.max) * 100}%` }} />
-              </div>
-            )}
-            <p className="mt-2 text-sm break-words text-muted">{factor.explanation}</p>
-          </li>
+            <ul className="mt-3 grid gap-x-8 gap-y-5 md:grid-cols-2 print:grid-cols-2">
+              {score.factors
+                .filter((f) => f.group === group.key)
+                .map((factor) => (
+                  <li key={factor.key} className="min-w-0 break-inside-avoid" style={{ "--i": score.factors.indexOf(factor) }}>
+                    <div className="flex items-baseline justify-between gap-3">
+                      <h4 className="font-semibold">{factor.label}</h4>
+                      <p className="font-semibold whitespace-nowrap tabular-nums">
+                        {factor.points === null ? "Not measured" : `${factor.points}/${factor.max}`}
+                      </p>
+                    </div>
+                    {factor.points !== null && (
+                      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-grey" aria-hidden="true">
+                        <div className="grow-x h-full bg-periwinkle" style={{ width: `${(factor.points / factor.max) * 100}%` }} />
+                      </div>
+                    )}
+                    <p className="mt-2 text-sm break-words text-muted">{factor.explanation}</p>
+                  </li>
+                ))}
+            </ul>
+          </div>
         ))}
-      </ul>
+      </div>
       {showTips && (
         <div className="mt-6 border-t border-grey pt-5">
           <h3 className="font-bold">Ways to improve</h3>

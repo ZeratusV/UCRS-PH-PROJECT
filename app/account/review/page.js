@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ChangeHistory, describeRecord, Dispute } from "@/components/disputes";
 import { ReviewForms } from "@/components/record-forms";
+import { CicDisputeNote } from "@/components/cic-dispute-note";
 import { Badge, PageTitle, SectionHeader } from "@/components/ui";
 import { getChangesForMsme, getDisputesForMsme, getLoans, getRecords } from "@/lib/account-data";
 import { recordsToReview } from "@/lib/profile";
@@ -119,6 +120,7 @@ export default async function AccountReview({ searchParams }) {
           </div>
         </details>
       )}
+      <CicDisputeNote />
     </>
   );
 }

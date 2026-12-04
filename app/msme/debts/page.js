@@ -1,6 +1,7 @@
 "use client";
 
 import { useMyBusiness } from "@/components/demo-state";
+import { CicDisputeNote } from "@/components/cic-dispute-note";
 import { MsmeDisputeAction } from "@/components/dispute-actions";
 import { Badge, InstitutionName, PageTitle } from "@/components/ui";
 import { formatDate, peso, pesoWhole } from "@/lib/format";
@@ -70,6 +71,7 @@ export default function DebtsPage() {
             );
           })}
       </div>
+      <CicDisputeNote />
     </>
   );
 }

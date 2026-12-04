@@ -108,6 +108,14 @@ export function RecordsTable({ records, limit, deleteAction }) {
                 </td>
                 <td>
                   <Badge>{record.verification}</Badge>
+                  {record.verifier && record.verification === "Being verified" && (
+                    <span className="mt-1 block text-xs text-muted">By {institutions[record.verifier].name}</span>
+                  )}
+                  {record.review?.reason && (
+                    <span className="mt-1 block max-w-48 text-xs break-words text-muted">
+                      Self-reported. {institutions[record.review.by].name}: {record.review.reason}
+                    </span>
+                  )}
                 </td>
               </tr>
             ))}

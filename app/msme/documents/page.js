@@ -8,7 +8,7 @@ import { formatDate } from "@/lib/format";
 const MAX_BYTES = 4 * 1024 * 1024;
 
 export default function DocumentsPage() {
-  const { documents, addDocument } = useDemo();
+  const { documents, addDocument, me } = useDemo();
   const [error, setError] = useState("");
 
   // Only the file name is kept. The file itself is never read or uploaded.
@@ -28,9 +28,7 @@ export default function DocumentsPage() {
 
   return (
     <>
-      <PageTitle title="Documents">
-        Only file names are listed. Nothing is uploaded yet.
-      </PageTitle>
+      <PageTitle title="Documents" />
       <section className="panel mb-6 p-5">
         <label className="block font-semibold">
           Add a receipt or document
@@ -52,7 +50,7 @@ export default function DocumentsPage() {
       <section className="panel p-5">
         <SectionHeader title="Your documents" />
         <ul className="mt-2 divide-y divide-grey/60">
-          {documents.map(({ name, added }, i) => (
+          {documents.filter((d) => d.msmeId === me.msmeId).map(({ name, added }, i) => (
             <li key={documents.length - i} className="flex flex-wrap justify-between gap-2 py-3">
               <span className="min-w-0 break-all">{name}</span>
               <span className="text-sm text-muted">Added {formatDate(added)}</span>

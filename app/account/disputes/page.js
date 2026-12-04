@@ -1,3 +1,4 @@
+import { CicDisputeNote } from "@/components/cic-dispute-note";
 import { Dispute } from "@/components/disputes";
 import { ResolveForms } from "@/components/record-forms";
 import { PageTitle } from "@/components/ui";
@@ -40,6 +41,7 @@ export default async function AccountDisputes() {
           </ul>
         )}
       </section>
+      <CicDisputeNote />
     </>
   );
 }

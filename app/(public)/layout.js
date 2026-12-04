@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { PublicMenu } from "@/components/public-menu";
+import { PublicSampleBadge } from "@/components/public-sample-badge";
 import { Disclaimer, Logo } from "@/components/ui";
 
 const links = [
@@ -16,9 +17,12 @@ export default function PublicLayout({ children }) {
       <header className="site-header sticky top-0 z-40 border-b border-grey bg-canvas/85 backdrop-blur-md print:static">
         <div className="relative mx-auto flex max-w-[79rem] items-center justify-between gap-3 px-4 py-2.5 sm:px-8">
           <div className="flex items-center gap-10">
-            <Link href="/" aria-label="PH-UCRS home">
-              <Logo className="text-navy" />
-            </Link>
+            <div className="flex items-center gap-3">
+              <Link href="/" aria-label="PH-UCRS home">
+                <Logo className="text-navy" />
+              </Link>
+              <PublicSampleBadge />
+            </div>
             <nav aria-label="Main" className="hidden gap-7 lg:flex">
               {links.map(([href, label]) => (
                 <Link key={href} href={href} className={navLink}>

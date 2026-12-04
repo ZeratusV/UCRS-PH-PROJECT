@@ -1,23 +1,51 @@
 import Link from "next/link";
 import { LoginForm } from "@/components/account-forms";
+import { SampleLink } from "@/components/sample-link";
 import { PageTitle } from "@/components/ui";
 
 export const metadata = { title: "Log in" };
 
-const samples = [
+// Each group is a pair of sample accounts that work with each other.
+const groups = [
   {
-    href: "/msme",
-    name: "Dela Cruz General Merchandise",
-    role: "MSME",
-    text: "See the score, cash flow and debts, then dispute a missed payment.",
-    action: "Continue as the MSME",
+    title: "Missed payment",
+    scenario: "dispute",
+    samples: [
+      {
+        href: "/msme",
+        name: "Dela Cruz General Merchandise",
+        role: "MSME",
+        text: "See the score, cash flow and debts, then dispute a missed payment.",
+        action: "Continue as the MSME",
+      },
+      {
+        href: "/institution",
+        name: "JuanHand",
+        role: "Institution",
+        text: "See businesses that gave consent, then review disputes.",
+        action: "Continue as the institution",
+      },
+    ],
   },
   {
-    href: "/institution",
-    name: "JuanHand",
-    role: "Institution",
-    text: "See businesses that gave consent, then review disputes.",
-    action: "Continue as the institution",
+    title: "Cash-based business",
+    scenario: "cash",
+    samples: [
+      {
+        href: "/msme",
+        name: "Aling Rosa's Carinderia",
+        role: "MSME",
+        text: "One month of cash records, waiting to be verified.",
+        action: "Continue as the MSME",
+      },
+      {
+        href: "/institution",
+        name: "Dalisay Rural Bank",
+        role: "Institution",
+        text: "Two connected businesses. Verify the submitted cash records.",
+        action: "Continue as the institution",
+      },
+    ],
   },
 ];
 
@@ -36,23 +64,37 @@ export default function LoginPage() {
       </div>
 
       <section id="sample-accounts" aria-labelledby="sample-title" className="scroll-mt-24 border-t border-grey pt-10 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-16">
-        <h2 id="sample-title" className="text-2xl font-bold tracking-tight sm:text-3xl">
+        <h2 id="sample-title" className="mb-6 text-2xl font-bold tracking-tight sm:text-3xl">
           Sample accounts
         </h2>
-        <p className="mt-1 mb-6 text-muted">
-          Made-up records. Changes aren&apos;t saved.
-        </p>
-        <div className="grid gap-4">
-          {samples.map(({ href, name, role, text, action }) => (
-            <section key={href} className="panel flex flex-col items-start p-6">
-              <p className="text-sm font-semibold text-periwinkle">{role}</p>
-              <h3 className="mt-1 text-xl font-bold">{name}</h3>
-              <p className="mt-2 mb-5 text-muted">{text}</p>
-              <Link href={href} className="btn-secondary">
-                {action}
+        <div className="space-y-8">
+          {groups.map(({ title, scenario, samples }) => (
+            <div key={scenario}>
+              <h3 className="mb-3 text-sm font-semibold text-muted">{title}</h3>
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
+                {samples.map(({ href, name, role, text, action }) => (
+                  <section key={name} className="panel flex flex-col items-start p-6">
+                    <p className="text-sm font-semibold text-periwinkle">{role}</p>
+                    <h4 className="mt-1 text-xl font-bold">{name}</h4>
+                    <p className="mt-2 mb-5 flex-1 text-muted">{text}</p>
+                    <SampleLink scenario={scenario} href={href} className="btn-secondary">
+                      {action}
+                    </SampleLink>
+                  </section>
+                ))}
+              </div>
+            </div>
+          ))}
+          <div>
+            <h3 className="mb-3 text-sm font-semibold text-muted">Regulator</h3>
+            <section className="panel flex flex-col items-start p-6">
+              <p className="text-sm font-semibold text-periwinkle">Regulator view</p>
+              <p className="mt-2 mb-5 text-muted">Anonymized credit statistics across MSMEs.</p>
+              <Link href="/regulator" className="btn-secondary">
+                Open the regulator view
               </Link>
             </section>
-          ))}
+          </div>
         </div>
       </section>
     </div>

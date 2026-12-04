@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/app-shell";
+import { SampleShell } from "@/components/sample-shell";
 
 export const metadata = { title: "MSME" };
 
@@ -8,16 +8,13 @@ const nav = [
   { href: "/msme/debts", label: "Debts and loans" },
   { href: "/msme/accounts", label: "Connected accounts" },
   { href: "/msme/documents", label: "Documents" },
+  { href: "/msme/profile", label: "Profile" },
 ];
 
 export default function MsmeLayout({ children }) {
   return (
-    <AppShell
-      nav={nav}
-      user={{ name: "Juan Dela Cruz", detail: "juan.dc@example.com" }}
-      switchTo={{ href: "/institution", label: "Switch to institution" }}
-    >
+    <SampleShell side="msme" nav={nav}>
       {children}
-    </AppShell>
+    </SampleShell>
   );
 }

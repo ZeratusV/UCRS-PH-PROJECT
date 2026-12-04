@@ -48,7 +48,7 @@ export default async function PrivacyPage() {
         </div>
       </nav>
       <div className="max-w-[70ch]">
-        <PageTitle title="Data Privacy Notice">How PH-UCRS handles your information. Last updated November 30, 2026.</PageTitle>
+        <PageTitle title="Data Privacy Notice">How PH-UCRS handles your information. Last updated December 4, 2026.</PageTitle>
         <div className="space-y-10 leading-relaxed">
           <Section title="Who runs this site">
             <p>
@@ -101,9 +101,9 @@ export default async function PrivacyPage() {
               advertising.
             </p>
             <p>
-              The site also uses an MSME&apos;s records to calculate a draft Financial Reliability Score, its breakdown and a data
+              The site also uses an MSME&apos;s records to calculate a Financial Reliability Score, its breakdown and a data
               reliability rating. It calculates them each time they&apos;re shown and doesn&apos;t save the results. The score
-              hasn&apos;t been approved or tested for lending. Don&apos;t use it to make real credit decisions. MSMEs can see how it
+              hasn&apos;t been tested for lending. Don&apos;t use it to make real credit decisions. MSMEs can see how it
               was calculated and dispute institutions&apos; records.
             </p>
           </Section>
@@ -112,7 +112,7 @@ export default async function PrivacyPage() {
             <ul className="list-disc space-y-2 pl-5">
               <li>
                 An institution can see an MSME&apos;s profile and submit records for it only while the MSME&apos;s approval is
-                active. Approval lasts two years, and the MSME can cancel it at any time.
+                active. Approval lasts 18 months, and the MSME can cancel it at any time.
               </li>
               <li>
                 <strong>An approved institution can see the MSME&apos;s full profile.</strong> This includes its business

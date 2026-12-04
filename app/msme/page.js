@@ -5,9 +5,9 @@ import { CashFlowChart } from "@/components/cash-flow-chart";
 import { useMyBusiness } from "@/components/demo-state";
 import { RecordsTable } from "@/components/records-table";
 import { Badge, CountUp, InstitutionName, PageTitle, SectionHeader, StatCard } from "@/components/ui";
-import { formatDate, pesoWhole } from "@/lib/format";
+import { formatDate, formatMonth, pesoWhole } from "@/lib/format";
 import { consentStatus, monthlyCashFlow, outstandingDebt } from "@/lib/records";
-import { activities, AS_OF, consents, DEMO_MSME, institutions } from "@/lib/sample-data";
+import { activities, AS_OF, consents, institutions } from "@/lib/sample-data";
 
 const disputeTitles = {
   open: (name) => `You disputed a ${name} record`,
@@ -15,7 +15,20 @@ const disputeTitles = {
   kept: (name) => `${name} kept a record`,
 };
 
-function ScoreCard({ msme }) {
+function ScoreCard({ msme, months }) {
+  if (!msme.score) {
+    return (
+      <section className="rounded-lg bg-navy p-6 text-white" aria-labelledby="score-title">
+        <h2 id="score-title" className="font-semibold">
+          Financial Reliability Score
+        </h2>
+        <p className="mt-3 text-2xl font-bold">Not enough records</p>
+        <p className="mt-3 text-sm text-white/85">
+          A score needs records from at least 3 months. You have {months}.
+        </p>
+      </section>
+    );
+  }
   const { value, grade, label } = msme.score;
   return (
     <section className="rounded-lg bg-navy p-6 text-white" aria-labelledby="score-title">
@@ -40,13 +53,14 @@ function ScoreCard({ msme }) {
         />
       </div>
       <p className="mt-3 text-sm text-white/85">
-        {msme.previousScore ? `Up from ${msme.previousScore} after a record was corrected.` : "Sample score."}
+        {msme.previousScore ? `Up from ${msme.previousScore} after a record was corrected.` : null}
       </p>
     </section>
   );
 }
 
 function Change({ now, before }) {
+  if (!before) return null;
   const percent = Math.round(((now - before) / before) * 100);
   return (
     <p className="text-sm text-muted">
@@ -59,7 +73,10 @@ function Change({ now, before }) {
 export default function MsmeDashboard() {
   const { msme, records } = useMyBusiness();
   const months = monthlyCashFlow(records);
-  const [lastMonth, thisMonth] = months.slice(-2);
+  const thisMonth = months.at(-1);
+  const lastMonth = months.at(-2);
+  // The latest month with records is not always the current one.
+  const when = thisMonth.month === AS_OF.slice(0, 7) ? "this month" : `in ${formatMonth(thisMonth.month)}`;
   const debt = outstandingDebt(records);
 
   const disputeUpdates = records
@@ -72,14 +89,14 @@ export default function MsmeDashboard() {
 
   return (
     <>
-      <PageTitle title="Good day, Juan">As of {formatDate(AS_OF)}</PageTitle>
+      <PageTitle title={`Good day, ${msme.owner.split(" ")[0]}`}>As of {formatDate(AS_OF)}</PageTitle>
 
       <div className="rise-in grid gap-5 md:grid-cols-2 xl:grid-cols-[1.4fr_1fr_1fr]">
         <div className="md:col-span-2 xl:col-span-1">
-          <ScoreCard msme={msme} />
+          <ScoreCard msme={msme} months={months.length} />
         </div>
-        <StatCard label="Net cash flow this month" value={pesoWhole(thisMonth.net)}>
-          <Change now={thisMonth.net} before={lastMonth.net} />
+        <StatCard label={`Net cash flow ${when}`} value={pesoWhole(thisMonth.net)}>
+          <Change now={thisMonth.net} before={lastMonth?.net} />
         </StatCard>
         <StatCard
           label="Total outstanding debt"
@@ -101,15 +118,15 @@ export default function MsmeDashboard() {
             <div className="mt-4 grid gap-8 lg:grid-cols-[12rem_minmax(0,1fr)]">
               <dl className="grid grid-cols-1 gap-4 self-start rounded-md bg-canvas p-4 sm:grid-cols-3 lg:grid-cols-1">
                 {[
-                  ["Income this month", "income"],
-                  ["Expenses this month", "expenses"],
+                  [`Income ${when}`, "income"],
+                  [`Expenses ${when}`, "expenses"],
                   ["Net cash flow", "net"],
                 ].map(([label, key]) => (
                   <div key={key}>
                     <dt className="text-sm text-muted">{label}</dt>
                     <dd>
                       <span className="text-xl font-bold tabular-nums">{pesoWhole(thisMonth[key])}</span>
-                      <Change now={thisMonth[key]} before={lastMonth[key]} />
+                      <Change now={thisMonth[key]} before={lastMonth?.[key]} />
                     </dd>
                   </div>
                 ))}
@@ -156,7 +173,7 @@ export default function MsmeDashboard() {
             />
             <ul className="mt-3 divide-y divide-grey/60">
               {consents
-                .filter((c) => c.msmeId === DEMO_MSME)
+                .filter((c) => c.msmeId === msme.id)
                 .map((c) => (
                   <li key={c.institutionId} className="flex items-center justify-between gap-2 py-3 text-sm">
                     <InstitutionName id={c.institutionId} />
@@ -172,7 +189,7 @@ export default function MsmeDashboard() {
           <section className="panel-muted p-5">
             <SectionHeader title="Recent activity" />
             <ul className="mt-4 space-y-4 border-l-2 border-grey pl-4 text-sm">
-              {[...disputeUpdates, ...activities].map((item) => (
+              {[...disputeUpdates, ...activities[msme.id]].map((item) => (
                 <li key={item.date + item.title}>
                   <p className="font-semibold">{item.title}</p>
                   <p className="text-muted">{item.detail}</p>

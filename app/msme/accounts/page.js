@@ -1,17 +1,17 @@
 "use client";
 
 import { useState } from "react";
-import { useMyBusiness } from "@/components/demo-state";
+import { useDemo, useMyBusiness } from "@/components/demo-state";
 import { RecordsTable } from "@/components/records-table";
 import { Badge, InstitutionName, PageTitle, SectionHeader } from "@/components/ui";
 import { formatDate, pesoWhole } from "@/lib/format";
 import { consentStatus, outstandingDebt } from "@/lib/records";
-import { AS_OF, consents, DEMO_MSME, institutions } from "@/lib/sample-data";
-
-const myConsents = consents.filter((c) => c.msmeId === DEMO_MSME);
+import { AS_OF, consents, institutions } from "@/lib/sample-data";
 
 export default function AccountsPage() {
   const { records } = useMyBusiness();
+  const { me } = useDemo();
+  const myConsents = consents.filter((c) => c.msmeId === me.msmeId);
   const [selected, setSelected] = useState(myConsents[0].institutionId);
   const from = (id) => records.filter((r) => r.institutionId === id);
 

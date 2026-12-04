@@ -149,7 +149,7 @@ async function InstitutionDashboard({ account }) {
   return (
     <>
       <PageTitle title={businesses.length === 0 ? `Welcome, ${account.name}` : "Businesses"}>
-        Request access with a business&apos;s registration or permit number. If it approves, access lasts up to two years.
+        Request access with a business&apos;s registration or permit number. If it approves, access lasts up to 18 months.
       </PageTitle>
       {openDisputes.length > 0 && (
         <Notice

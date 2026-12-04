@@ -9,6 +9,7 @@ import {
   ScorePreview,
 } from "@/components/landing-visuals";
 import { RevealOnScroll } from "@/components/reveal-on-scroll";
+import { SampleLink } from "@/components/sample-link";
 
 const features = [
   {
@@ -21,7 +22,7 @@ const features = [
   },
   {
     title: "See how the score is calculated",
-    text: "A draft score from 0 to 100, with a breakdown of what raised or lowered it.",
+    text: "A score from 0 to 100, with a breakdown of what raised or lowered it.",
     label: "Sample Financial Reliability Score",
     visual: <ScorePreview />,
     className: "lg:col-span-2",
@@ -29,7 +30,7 @@ const features = [
   },
   {
     title: "See which institutions have access",
-    text: "Access lasts two years unless you cancel it sooner.",
+    text: "Access lasts 18 months unless you cancel it sooner.",
     label: "Sample list of institutions and consent end dates",
     visual: <ConsentPreview />,
     className: "lg:col-span-2",
@@ -44,7 +45,7 @@ const features = [
   },
   {
     title: "Keep track of business documents",
-    text: "File uploads aren't available yet.",
+    text: "A list of receipts and registration papers.",
     label: "Sample list of documents",
     visual: <DocumentsPreview />,
     className: "lg:col-span-2",
@@ -71,8 +72,8 @@ const steps = [
 ];
 
 const facts = [
-  ["2 years", "How long each consent lasts"],
-  ["0 to 100", "The draft score range, with grades from A to D"],
+  ["18 months", "How long each consent lasts"],
+  ["0 to 100", "The score range, with grades from A to D"],
   ["4 statuses", "Self-reported, institution-reported, disputed or verified"],
 ];
 
@@ -203,18 +204,15 @@ export default function HomePage() {
           <h2 id="samples-title" className="reveal text-3xl leading-tight tracking-tight sm:text-4xl">
             Try the sample accounts
           </h2>
-          <p className="reveal mt-3 text-muted">
-            Made-up records. Changes aren&apos;t saved.
-          </p>
           <div className="mt-8 grid gap-4 md:grid-cols-2">
             {samples.map(({ href, role, name, text, action, button }) => (
               <article key={href} className="panel reveal flex flex-col items-start p-6 lg:p-8">
                 <p className="text-sm font-semibold text-periwinkle">{role}</p>
                 <h3 className="mt-1 text-2xl tracking-tight">{name}</h3>
                 <p className="mt-2 mb-6 flex-1 text-muted">{text}</p>
-                <Link href={href} className={button}>
+                <SampleLink scenario="dispute" href={href} className={button}>
                   {action}
-                </Link>
+                </SampleLink>
               </article>
             ))}
           </div>

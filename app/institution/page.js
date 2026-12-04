@@ -6,17 +6,18 @@ import { useDemo } from "@/components/demo-state";
 import { Badge, Callout, FilterCards, PageTitle } from "@/components/ui";
 import { formatDate, pesoWhole } from "@/lib/format";
 import { consentStatus, outstandingDebt } from "@/lib/records";
-import { AS_OF, consents, DEMO_INSTITUTION } from "@/lib/sample-data";
+import { hasExternalRecords } from "@/lib/external-sample";
+import { AS_OF, consents } from "@/lib/sample-data";
 
 export default function InstitutionDashboard() {
-  const { msmes, records } = useDemo();
+  const { msmes, records, me } = useDemo();
   const [filter, setFilter] = useState("All");
   const [search, setSearch] = useState("");
 
   const rows = consents
-    .filter((c) => c.institutionId === DEMO_INSTITUTION)
+    .filter((c) => c.institutionId === me.institutionId)
     .map(({ msmeId, expires }) => {
-      const own = records.filter((r) => r.msmeId === msmeId && r.institutionId === DEMO_INSTITUTION);
+      const own = records.filter((r) => r.msmeId === msmeId && r.institutionId === me.institutionId);
       return {
         ...msmes.find((m) => m.id === msmeId),
         expires,
@@ -84,13 +85,24 @@ export default function InstitutionDashboard() {
             <tbody>
               {shown.map((row) => (
                 <tr key={row.id}>
-                  <td className="font-semibold">{row.name}</td>
+                  <td>
+                    <span className="font-semibold">{row.name}</span>
+                    {hasExternalRecords(row.id) && (
+                      <div>
+                        <Link href={`/institution/report/${row.id}`} className="text-link inline-flex min-h-9 items-center">
+                          Credit report
+                        </Link>
+                      </div>
+                    )}
+                  </td>
                   <td>
                     <Badge>{row.status}</Badge>
                   </td>
                   <td className="whitespace-nowrap">
                     {row.status === "Expired" ? (
                       <span className="text-muted">Not available</span>
+                    ) : !row.score ? (
+                      <span className="text-muted">Needs 3 months of records</span>
                     ) : (
                       <>
                         <strong>{row.score.value}</strong> ({row.score.grade}, {row.score.label})

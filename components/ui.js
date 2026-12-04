@@ -44,13 +44,16 @@ const badgeStyles = {
   "Institution-reported": "border-transparent bg-periwinkle/15 text-navy",
   "Self-reported": "border-grey bg-mist text-navy",
   Disputed: "border-red/30 bg-red/10 text-red",
+  "Unable to verify": "border-red/30 bg-white text-red",
+  "Past due": "border-red/30 bg-red/10 text-red",
+  "Being verified": "border-gold bg-gold/25 text-navy",
+  "Disputed with CIC": "border-gold bg-gold/25 text-navy",
   Missed: "border-red/30 bg-red/10 text-red",
   Active: "border-periwinkle/50 bg-white text-periwinkle",
   "Expiring soon": "border-gold bg-gold/25 text-navy",
   "Waiting for approval": "border-gold bg-gold/25 text-navy",
   "Paid late": "border-gold bg-gold/25 text-navy",
   Open: "border-gold bg-gold/25 text-navy",
-  Draft: "border-gold bg-gold text-navy",
 };
 
 export function Badge({ children }) {

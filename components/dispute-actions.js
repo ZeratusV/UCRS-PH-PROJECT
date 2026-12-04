@@ -1,7 +1,7 @@
 "use client";
 
 import { useId, useRef } from "react";
-import { formatDate, peso } from "@/lib/format";
+import { formatDate, formatMonth, peso } from "@/lib/format";
 import { canDispute } from "@/lib/records";
 import { institutions } from "@/lib/sample-data";
 import { useDemo } from "./demo-state";
@@ -209,6 +209,122 @@ export function InstitutionReviewAction({ record }) {
         )
       }
     </ModalButton>
+  );
+}
+
+const total = (records, kind) => records.filter((r) => r.kind === kind).reduce((sum, r) => sum + r.amount, 0);
+
+// One month of an MSME's own records, which the institution checks together.
+export function SubmissionReview({ submission }) {
+  const { records, msmes, reviewSubmission } = useDemo();
+  const own = records.filter((r) => r.submissionId === submission.id).sort((a, b) => a.date.localeCompare(b.date));
+  const msme = msmes.find((m) => m.id === submission.msmeId);
+  const pending = submission.status === "Being verified";
+  const about = `${msme.name}, ${formatMonth(submission.period)}`;
+
+  return (
+    <li className="py-5">
+      <div className="flex flex-wrap items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h3 className="text-lg font-bold">{msme.name}</h3>
+          <p className="text-muted">
+            {formatMonth(submission.period)}: {submission.file}
+          </p>
+          <p className="text-sm text-muted">Submitted {formatDate(submission.submitted)}</p>
+        </div>
+        <Badge>{submission.status}</Badge>
+      </div>
+      <p className="mt-3">
+        Self-reported sales <strong className="tabular-nums">{peso(total(own, "income"))}</strong>, expenses{" "}
+        <strong className="tabular-nums">{peso(total(own, "expense"))}</strong>.
+      </p>
+      <details className="mt-2">
+        <summary aria-label={`Records in ${about}`} className="text-link cursor-pointer py-2.5">
+          {own.length} records
+        </summary>
+        <div className="relative overflow-x-auto" tabIndex={0} role="region" aria-label={`Records in ${about}`}>
+          <table className="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>Description</th>
+                <th className="text-right">Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {own.map((r) => (
+                <tr key={r.id}>
+                  <td className="whitespace-nowrap">{formatDate(r.date)}</td>
+                  <td>{r.description}</td>
+                  <td className="text-right tabular-nums">
+                    {r.kind === "income" ? "+" : "−"}
+                    {peso(r.amount)}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </details>
+      {pending ? (
+        <div className="mt-2 flex flex-wrap gap-x-5">
+          <ModalButton label="Mark as verified" hint={about} title="Mark these records as verified">
+            {(close) => (
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  reviewSubmission(submission.id, "verified", "");
+                  close();
+                }}
+              >
+                <p>
+                  You checked the {own.length} records from {msme.name} against the sales book and receipts. They will show as verified.
+                </p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <button type="submit" className="btn-primary">
+                    Mark as verified
+                  </button>
+                  <button type="button" onClick={close} className="btn-ghost">
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            )}
+          </ModalButton>
+          <ModalButton label="Unable to verify" hint={about} title="Unable to verify these records">
+            {(close) => (
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  const reason = new FormData(event.currentTarget).get("reason");
+                  if (!reason.trim()) return;
+                  reviewSubmission(submission.id, "unable", reason);
+                  close();
+                }}
+              >
+                <label className="font-semibold">
+                  Why can&apos;t you verify them?
+                  <textarea name="reason" required maxLength={500} rows={4} className="field font-normal" onInput={rejectBlank} />
+                </label>
+                <p className="mt-2 text-sm text-muted">The business will see this. Its records stay as it reported them.</p>
+                <div className="mt-6 flex flex-wrap gap-3">
+                  <button type="submit" className="btn-primary">
+                    Save
+                  </button>
+                  <button type="button" onClick={close} className="btn-ghost">
+                    Cancel
+                  </button>
+                </div>
+              </form>
+            )}
+          </ModalButton>
+        </div>
+      ) : (
+        <p className="mt-2 text-sm text-muted">
+          {submission.status === "Verified" ? `Verified ${formatDate(submission.reviewed)}.` : `Unable to verify, ${formatDate(submission.reviewed)}: ${submission.reason}`}
+        </p>
+      )}
+    </li>
   );
 }
 

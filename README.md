@@ -19,7 +19,7 @@ The group's concept paper notes that the Magna Carta for MSMEs requires banks to
 2. **MSMEs keep records.** Business owners track their income, expenses and debts.
 3. **Both sides' records come together.** One profile and a Financial Reliability Score help lenders understand the business, even if it has little borrowing history.
 
-Each consent is meant to last two years. Records are labeled **Self-reported**, **Institution-reported**, **Disputed** or **Verified**.
+Each consent lasts 18 months. Records are labeled **Self-reported**, **Institution-reported**, **Disputed** or **Verified**.
 
 ## How it relates to existing programs
 
@@ -41,8 +41,8 @@ This table summarizes the group's concept paper.
 - Delete your own records if they haven't been matched
 - Match your records with those from connected institutions
 - Confirm or dispute records from institutions, then follow decisions and change history
-- See your full profile, draft score, score breakdown and ways to improve. Businesses without loans can also get a score
-- Approve or decline institutions' access requests. Approval lasts two years and can be cancelled at any time
+- See your full profile, score, score breakdown and ways to improve. Businesses without loans can also get a score
+- Approve or decline institutions' access requests. Approval lasts 18 months and can be cancelled at any time
 - See which institutions viewed your profile
 - Delete your account and its data
 
@@ -63,12 +63,20 @@ This table summarizes the group's concept paper.
 - See records and consent end dates for each connected institution
 - Dispute a missed payment and read the institution's decision
 - Keep a list of document names (files are not uploaded)
+- See a **Profile** page with a simulated DTI registration and simulated CIC credit accounts, and mark a CIC account as disputed or resolved by CIC
+- With the cash-based MSME (Aling Rosa's Carinderia): see one month of self-reported cash records marked **Being verified**, and the bank's reason if it can't verify them
 
 **With the sample institution account**
 
 - See connected businesses and their consent status
 - See each business's sample score until its consent expires
+- Open a sample credit report with simulated DTI and CIC sections
 - Review a dispute, then correct the record or keep it and explain why
+- With the rural bank (Dalisay Rural Bank, two connected businesses): mark a month of submitted cash records as **Verified** or **Unable to verify** with a reason. The MSME's records stay as it reported them
+
+**Regulator view** (`/regulator`)
+
+- See fictional totals for about 1,200 MSMEs: score distribution, results by industry and size, lending by month, and open and resolved disputes. Groups under 10 show no figures. It uses no registered or sample business data
 
 ### Try the dispute process
 
@@ -79,15 +87,34 @@ This table summarizes the group's concept paper.
 
 Use one browser tab and the site's own links. Reloading the page resets changes in the sample accounts.
 
+### Try the cash-based scenario
+
+1. Choose **Log in**, then **Continue as the MSME** under *Cash-based business*. The records show **Being verified**.
+2. Choose **Switch to institution**, then **Record review**.
+3. Choose **Unable to verify** and enter a reason, or **Mark as verified**.
+4. Choose **Switch to MSME**, then **Transaction history**. The records keep what the MSME reported, with the new status and the bank's reason.
+
+## Simulated features
+
+These exist only in the sample accounts and use made-up data. Registered accounts never show them, and PH-UCRS isn't connected to DTI, CIC or CRDPh.
+
+- DTI registration records (`lib/external-sample.js`)
+- CIC credit accounts and inquiries. They don't change the PH-UCRS score
+- The regulator view's totals
+- The cash records, the sample file and the rural bank's review
+
+Information held by CIC is disputed with CIC. PH-UCRS links to https://www.creditinfo.gov.ph/dispute/ and doesn't send or track those disputes. Disputes about records in PH-UCRS are handled in PH-UCRS.
+
 ## Current limits
 
 - **No outside connections:** the site doesn't connect to any bank, e-wallet or lender.
 - **Sample accounts:** changes aren't saved. Only registered accounts use the database.
-- **Draft scores:** the group hasn't approved the points and rules for registered accounts, and the score hasn't been tested for lending. Sample account scores are fixed examples.
+- **Untested scores:** the score hasn't been tested for lending. Sample account scores are fixed examples.
 - **Basic accounts:** details, email addresses and institutions aren't verified. Forgotten passwords can't be reset.
 - **Limited loan details:** installments are monthly, with the same amount each time. They can only be paid in full or missed. A dispute can't change a loan's due dates or installment amounts, or remove a record.
 - **Limited sample disputes:** in the sample accounts, only the missed payment can be disputed.
-- **Not built yet:** proof uploads, CSV uploads, the mock API, the admin and regulator pages, and the full set of sample data.
+- **Not built yet:** proof uploads, CSV uploads, the mock API, the admin page, a regulator page for real data, real cash-record verification for registered accounts, and the full set of sample data.
+- **Score inputs:** credit limits, credit types and credit applications aren't collected, so "amount owed" uses the share of loans still unpaid, and "types of credit" uses the kinds of lender.
 
 ## How records and scores work
 
@@ -102,20 +129,26 @@ Use one browser tab and the site's own links. Reloading the page resets changes 
 
 Only the institution that submitted a record can correct it. A correction marks the record as **Verified** and updates the score. If the institution keeps the record, it must explain why, and the record stays **Disputed**. Opening a dispute doesn't change the score. The history shows the old and new values, who made the change and when.
 
-**Draft score**
+**Score**
 
-| Factor | Points |
-| --- | ---: |
-| Repayment of loans | 20 |
-| Late payments | 10 |
-| Missed payments | 15 |
-| Monthly cash flow | 15 |
-| Total outstanding debt | 15 |
-| Business activity | 10 |
-| Steady sales | 10 |
-| Matching records | 5 |
+The group's five criteria are based on the ones the CIC website lists. They are not CIC's formula.
 
-Grades are **A** (80 to 100), **B** (65 to 79), **C** (50 to 64) and **D** (below 50). A score needs records from at least 3 completed months and uses up to the last 12. Factors that can't be measured are left out, and the rest are scaled to 100. The three repayment factors use only installments reported by institutions. Loans the MSME reports still count as debt. If no paid or missed installments have been reported in the last 12 months, the score shows **Limited credit history**. The points and rules are in `lib/score.js`.
+| Criterion | Factor | Points |
+| --- | --- | ---: |
+| Payment history (35) | Repayment of loans | 15 |
+| | Late payments | 8 |
+| | Missed payments | 12 |
+| Amount owed (20) | Total outstanding debt, compared with income | 12 |
+| | Share of loans still unpaid | 8 |
+| Length of credit history (10) | Age of the oldest loan | 10 |
+| Types of credit (5) | Kinds of lenders | 5 |
+| New credit (5) | Loans opened in the last 12 months | 5 |
+| Business cash flow (25) | Monthly cash flow | 10 |
+| | Business activity | 5 |
+| | Steady sales | 5 |
+| | Matching records | 5 |
+
+Grades are **A** (80 to 100), **B** (65 to 79), **C** (50 to 64) and **D** (below 50). A score needs records from at least 3 completed months and uses up to the last 12. Factors that can't be measured are left out, and the rest are scaled to 100. The three payment history factors use only installments reported by institutions. Loans the MSME reports still count toward the amount owed, length of credit history, types of credit and new credit. If no paid or missed installments have been reported in the last 12 months, the score shows **Limited credit history**. The points and rules are in `lib/score.js`.
 
 ## Built with
 
@@ -163,14 +196,15 @@ On Vercel, connect Supabase to the project and check that `POSTGRES_URL` is set 
 | `app/actions.js` | Registration, login, consent and account deletion actions |
 | `app/record-actions.js` | Record, loan, payment and dispute actions |
 | `components/` | Shared parts of the site, such as tables, charts and pop-ups |
-| `lib/sample-data.js` | The fictional businesses, records and scores |
+| `lib/sample-data.js` | The fictional businesses, records and scores, and the two pairs of sample accounts |
+| `lib/external-sample.js` | The simulated DTI and CIC records and the regulator totals |
 | `lib/records.js` | Cash flow rules, plus the sample accounts' dispute, debt and consent rules |
 | `lib/account-rules.js` | Registration, record and password rules |
 | `lib/account-data.js` | Loads records and checks consent |
 | `lib/loan-rules.js` | Loan, payment and correction rules |
 | `lib/matching.js` | Rules for matching both sides' records |
 | `lib/reconcile.js` | Saves matches, disputes and change history |
-| `lib/score.js` | Draft score points and rules |
+| `lib/score.js` | Score points and rules |
 | `lib/profile.js` | Combines records into one financial profile |
 | `lib/db.js` | Database connection |
 | `supabase/schema.sql` | Private database tables |

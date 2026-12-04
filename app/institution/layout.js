@@ -1,4 +1,4 @@
-import { AppShell } from "@/components/app-shell";
+import { SampleShell } from "@/components/sample-shell";
 
 export const metadata = { title: "Institution" };
 
@@ -9,12 +9,8 @@ const nav = [
 
 export default function InstitutionLayout({ children }) {
   return (
-    <AppShell
-      nav={nav}
-      user={{ name: "JuanHand", detail: "Digital lender" }}
-      switchTo={{ href: "/msme", label: "Switch to MSME" }}
-    >
+    <SampleShell side="institution" nav={nav}>
       {children}
-    </AppShell>
+    </SampleShell>
   );
 }
