@@ -1,4 +1,4 @@
-import { DeleteAccountForm } from "@/components/account-forms";
+import { DeleteAccountForm, DisclosureSettings } from "@/components/account-forms";
 import { Details, PageTitle, SectionHeader } from "@/components/ui";
 import { idTypes, industries, institutionTypes, sizes } from "@/lib/options";
 import { requireAccount } from "@/lib/session";
@@ -30,15 +30,24 @@ export default async function AccountSettings() {
         <SectionHeader title="Account details" className="mb-4" />
         <Details items={[...details, ["Email", account.email]]} />
       </section>
+      {account.role === "msme" && (
+        <section className="panel mb-5 p-5">
+          <SectionHeader
+            title="Information you share"
+            description="Institutions you approve can see only this. Removing something stops access to it right away. Adding something applies to approvals from now on."
+            className="mb-4"
+          />
+          <DisclosureSettings shared={account.disclosure} />
+        </section>
+      )}
       <section className="panel p-5">
-        <SectionHeader title="Delete your account" />
-        <p className="mt-2 mb-5 text-muted">
-          You can&apos;t undo this.
-          {account.role === "institution"
-            ? " Records you submitted will stay with each business under your institution's name, and your open disputes will be closed. Businesses will still see when you viewed their profiles."
-            : " This includes records institutions submitted about your business."}
+        <SectionHeader title="Delete or withdraw account" />
+        <p className="mt-2 mb-5 max-w-[70ch] text-muted">
+          {account.role === "msme"
+            ? "This deletes your account and its records. To stop one institution from seeing your information, cancel its access on the Access page."
+            : "This deletes your account. You'll see what happens before you confirm."}
         </p>
-        <DeleteAccountForm />
+        <DeleteAccountForm role={account.role} />
       </section>
     </>
   );

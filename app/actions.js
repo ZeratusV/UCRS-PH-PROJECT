@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { cleanIdNumber, hashPassword, isIdNumber, readLogin, readRegistration, typed, verifyPassword } from "@/lib/account-rules";
+import { readDisclosure } from "@/lib/disclosure";
 import { cleanId } from "@/lib/loan-rules";
 import { hasDatabase, query, registrationIsOpen, transaction } from "@/lib/db";
 import { endSession, requireAccount, requireRole, startSession, tooManyAttempts, visitorAddress } from "@/lib/session";
@@ -36,9 +37,9 @@ export async function register(_previous, form) {
       if (values.role === "msme") {
         duplicate = "That registration or permit number already has an account.";
         await run(
-          `INSERT INTO ph_ucrs.msmes (user_id, business_name, owner_name, industry, id_type, id_number, size, years_operating)
-           VALUES ($1, $2, $3, $4, $5, $6, $7, $8)`,
-          [id, values.businessName, values.ownerName, values.industry, values.idType, values.idNumber, values.size, values.yearsOperating],
+          `INSERT INTO ph_ucrs.msmes (user_id, business_name, owner_name, industry, id_type, id_number, size, years_operating, disclosure)
+           VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)`,
+          [id, values.businessName, values.ownerName, values.industry, values.idType, values.idNumber, values.size, values.yearsOperating, values.disclosure],
         );
       } else {
         await run("INSERT INTO ph_ucrs.institutions (user_id, name, type, registration_no) VALUES ($1, $2, $3, $4)", [
@@ -114,7 +115,8 @@ export async function approveAccess(form) {
   const account = await requireRole("msme");
   await query(
     `UPDATE ph_ucrs.consents
-     SET status = 'granted', granted_at = now(), expires_at = now() + interval '18 months'
+     SET status = 'granted', granted_at = now(), expires_at = now() + interval '18 months',
+         shared = (SELECT disclosure FROM ph_ucrs.msmes WHERE user_id = $1)
      WHERE msme_id = $1 AND institution_id = $2 AND status = 'requested'`,
     [account.id, formId(form)],
   );
@@ -137,6 +139,21 @@ export async function cancelAccess(form) {
     [account.id, formId(form)],
   );
   revalidatePath("/account", "layout");
+}
+
+// Choosing less takes effect at once, even for institutions already approved. Choosing more applies to approvals from now on.
+export async function saveDisclosure(_previous, form) {
+  const account = await requireRole("msme");
+  const shared = readDisclosure(form);
+  await transaction(async (run) => {
+    await run("UPDATE ph_ucrs.msmes SET disclosure = $2 WHERE user_id = $1", [account.id, shared]);
+    await run(
+      "UPDATE ph_ucrs.consents SET shared = ARRAY(SELECT kind FROM unnest(shared) AS kind WHERE kind = ANY($2)) WHERE msme_id = $1",
+      [account.id, shared],
+    );
+  });
+  revalidatePath("/account", "layout");
+  return { saved: randomUUID() };
 }
 
 export async function deleteAccount(_previous, form) {

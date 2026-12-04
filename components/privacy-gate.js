@@ -6,8 +6,10 @@ import { useEffect, useRef } from "react";
 // Change this when the privacy notice changes, so everyone is asked to agree again.
 const VERSION = "2026-12-04-consent";
 const KEY = "ph-ucrs-privacy-agreed";
+// Tells the window that follows the notice, such as the one for choosing what to share, that it can open.
+export const PRIVACY_AGREED = "ph-ucrs:privacy-agreed";
 
-function hasAgreed() {
+export function hasAgreed() {
   try {
     return localStorage.getItem(KEY) === VERSION;
   } catch {
@@ -42,6 +44,7 @@ export function PrivacyGate() {
       // If the browser can't save this, it lasts until the page reloads.
     }
     dialog.current.close();
+    window.dispatchEvent(new Event(PRIVACY_AGREED));
   }
 
   return (

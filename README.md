@@ -42,9 +42,10 @@ This table summarizes the group's concept paper.
 - Match your records with those from connected institutions
 - Confirm or dispute records from institutions, then follow decisions and change history
 - See your full profile, score, score breakdown and ways to improve. Businesses without loans can also get a score
+- Choose what you share with institutions: income, expenses, loan receipts and debt repayment. Debt repayment is always shared, and you can change your choices in Settings
 - Approve or decline institutions' access requests. Approval lasts 18 months and can be cancelled at any time
 - See which institutions viewed your profile
-- Delete your account and its data
+- Delete your account and its data, which is separate from cancelling one institution's access
 
 **With your own institution account**
 
@@ -175,6 +176,8 @@ To use registration, copy `.env.example` to `.env.local`. Set `POSTGRES_URL` to 
 ### Set up the database
 
 The site runs [`supabase/schema.sql`](supabase/schema.sql) automatically the first time it uses an empty database. You can also open **SQL Editor** in Supabase, paste in the whole file and choose **Run**. It's safe to run again because it doesn't change or delete saved data.
+
+Information sharing added two columns, `msmes.disclosure` and `consents.shared`. A site that already has the tables gets them the next time it starts, because the site runs the file again when they are missing. You can also paste the last block of the file (the two `ALTER TABLE` commands) into **SQL Editor**. Existing accounts and approvals start with debt repayment only.
 
 The tables are in a private area called `ph_ucrs`, with row-level security turned on. Don't add `ph_ucrs` to Supabase's **Exposed schemas**. The site doesn't use Supabase's Data API, so you can turn it off.
 

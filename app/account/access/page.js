@@ -1,8 +1,10 @@
 import { approveAccess, cancelAccess, declineAccess } from "@/app/actions";
 import { ItemAction } from "@/components/account-forms";
+import Link from "next/link";
 import { Badge, PageTitle, SectionHeader } from "@/components/ui";
 import { getConsentsForMsme, getProfileViews } from "@/lib/account-data";
 import { formatTime } from "@/lib/format";
+import { sharedNames } from "@/lib/disclosure";
 import { consentLabels, institutionTypes } from "@/lib/options";
 import { requireRole } from "@/lib/session";
 
@@ -20,7 +22,11 @@ function Institution({ consent, children }) {
           <Badge>Not verified</Badge>
           {consent.status !== "requested" && <Badge>{consentLabels[consent.status]}</Badge>}
         </div>
-        {consent.status === "granted" && <p className="mt-1 text-sm text-muted">Access ends {formatTime(consent.expiresAt)}</p>}
+        {consent.status === "granted" && (
+          <p className="mt-1 text-sm text-muted">
+            Sees: {sharedNames(consent.shared).join(", ")}. Access ends {formatTime(consent.expiresAt)}
+          </p>
+        )}
       </div>
       {children}
     </li>
@@ -32,13 +38,21 @@ export default async function AccountAccess() {
   const [consents, views] = await Promise.all([getConsentsForMsme(account.id), getProfileViews(account.id)]);
   const requests = consents.filter((c) => c.status === "requested");
   const others = consents.filter((c) => c.status !== "requested");
+  const sharing = sharedNames(account.disclosure).join(", ");
 
   return (
     <>
       <PageTitle title="Access">
-        Choose which institutions can see your full profile and submit records about your business. They&apos;ll also see
-        records from your other lenders. Approved access lasts 18 months, and you can cancel it at any time.
+        Choose which institutions can see your information and submit records about your business. Approved access lasts 18
+        months, and you can cancel it at any time.
       </PageTitle>
+      <p className="mb-5">
+        <span className="font-semibold">Information you share: </span>
+        {sharing}.{" "}
+        <Link href="/account/settings" className="text-link">
+          Change
+        </Link>
+      </p>
 
       <section className="panel mb-5 p-5">
         <SectionHeader title="Access requests" />
@@ -59,7 +73,7 @@ export default async function AccountAccess() {
                     label="Approve"
                     about={c.name}
                     className="btn-primary"
-                    confirm={`Let ${c.name} see your full profile, including records from your other lenders, and submit records about your business for 18 months? This institution has not been verified.`}
+                    confirm={`Let ${c.name} see this information for 18 months: ${sharing}? It will see it from all your lenders, and can submit records about your business. This institution has not been verified.`}
                   />
                   <ItemAction action={declineAccess} id={c.id} label="Decline" about={c.name} />
                 </div>

@@ -202,3 +202,15 @@ CREATE UNIQUE INDEX IF NOT EXISTS transactions_reference
 -- Each record can have only one open dispute.
 CREATE UNIQUE INDEX IF NOT EXISTS disputes_one_open
   ON ph_ucrs.disputes (record_type, record_id) WHERE status = 'open';
+
+-- Added with information sharing. Sites that already have these tables get the new columns the next time the site
+-- starts, or you can paste this block into Supabase's SQL Editor. It only adds columns, so it's safe to run again.
+-- msmes.disclosure is what an MSME agrees to share. Debt repayment is always in it.
+-- consents.shared is copied from it when the MSME approves a request, and only ever gets smaller after that.
+-- Institutions with active consent see only what shared lists. Existing rows start with debt repayment only.
+ALTER TABLE ph_ucrs.msmes
+  ADD COLUMN IF NOT EXISTS disclosure text[] NOT NULL DEFAULT '{repayments}'
+  CHECK (disclosure <@ ARRAY['income', 'expenses', 'loans', 'repayments'] AND 'repayments' = ANY (disclosure));
+ALTER TABLE ph_ucrs.consents
+  ADD COLUMN IF NOT EXISTS shared text[] NOT NULL DEFAULT '{repayments}'
+  CHECK (shared <@ ARRAY['income', 'expenses', 'loans', 'repayments'] AND 'repayments' = ANY (shared));

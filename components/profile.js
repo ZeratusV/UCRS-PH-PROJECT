@@ -171,8 +171,8 @@ export function LoanTable({ loans }) {
             {loan.referenceNo && <span className="block text-muted">{loan.referenceNo}</span>}
             {loan.purpose && <span className="block text-muted">{loan.purpose}</span>}
           </div>,
-          formatDate(loan.dateReleased),
-          peso(loan.principal),
+          loan.dateReleased ? formatDate(loan.dateReleased) : "Not shared",
+          loan.principal === null ? "Not shared" : peso(loan.principal),
           peso(isLeft(loan)),
           loan.source === "self" ? "The business" : "Lender",
           <Badge key="status">{loan.verification}</Badge>,

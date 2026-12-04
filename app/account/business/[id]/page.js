@@ -5,6 +5,7 @@ import { LoanTable, RepaymentHistory, ScoreBreakdown, Sources, SummaryCards } fr
 import { RecordsTable } from "@/components/records-table";
 import { Details, PageTitle, SectionHeader } from "@/components/ui";
 import { viewBusiness } from "@/lib/account-data";
+import { sharedNames } from "@/lib/disclosure";
 import { formatTime } from "@/lib/format";
 import { idTypes, industries, sizes } from "@/lib/options";
 import { monthlyCashFlow } from "@/lib/records";
@@ -19,7 +20,9 @@ export default async function BusinessProfile({ params }) {
 
   if (!business) return <NoAccess />;
 
-  const months = monthlyCashFlow(business.records);
+  // A cash flow chart needs both income and expenses.
+  const months = business.shared.includes("income") && business.shared.includes("expenses") ? monthlyCashFlow(business.records) : [];
+  const sharesRecords = business.shared.includes("income") || business.shared.includes("expenses");
   return (
     <>
       <PageTitle title={business.name}>
@@ -44,6 +47,7 @@ export default async function BusinessProfile({ params }) {
             ["Industry", industries[business.industry]],
             ["Size", sizes[business.size]],
             ["Years in business", business.yearsOperating],
+            ["Shared with you", sharedNames(business.shared).join(", ")],
           ]}
         />
       </section>
@@ -62,7 +66,7 @@ export default async function BusinessProfile({ params }) {
       <section className="panel overflow-hidden">
         <SectionHeader title="Income and expenses" className="p-4" />
         {business.records.length === 0 ? (
-          <p className="px-4 pb-8 text-muted">No records have been added.</p>
+          <p className="px-4 pb-8 text-muted">{sharesRecords ? "No records have been added." : "Not shared by the business."}</p>
         ) : (
           <RecordsTable records={business.records} />
         )}
