@@ -77,6 +77,15 @@ const facts = [
   ["4 statuses", "Self-reported, institution-reported, disputed or verified"],
 ];
 
+const tips = [
+  ["Pay on time", "Keep track of payment deadlines and settle your loans on schedule."],
+  ["Record your income", "Keep track of money your business earns, including cash sales."],
+  ["Track your expenses", "Record business expenses so you can see where your money goes."],
+  ["Keep your loan records", "Save loan agreements, payment receipts and other documents about your debts."],
+  ["Check your credit records", "Review your records and report any information that is wrong."],
+  ["Manage your borrowing", "Think about whether your business can repay before taking another loan."],
+];
+
 const samples = [
   {
     href: "/msme",
@@ -196,6 +205,41 @@ export default function HomePage() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section id="credit-tips" className="scroll-mt-20" aria-labelledby="credit-tips-title">
+        <div className="frame grid gap-12 px-4 py-16 sm:px-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 lg:py-24">
+          <div>
+            <h2 id="credit-tips-title" className="reveal text-3xl leading-tight tracking-tight sm:text-4xl">
+              Build a good credit record
+            </h2>
+            <p className="reveal mt-6 max-w-[52ch] text-muted">
+              Your credit record helps lenders understand how your business handles loans and repayments. Keeping
+              accurate records and paying on time can help show that your business can manage credit.
+            </p>
+            <p className="panel-muted reveal mt-8 p-4 text-sm">
+              These tips don&apos;t guarantee a good score or loan approval. Each lender makes its own decision.
+            </p>
+          </div>
+          <div>
+            <ol className="grid gap-4 sm:grid-cols-2">
+              {tips.map(([title, text], index) => (
+                <li key={title} className="panel reveal flex gap-4 p-5">
+                  <span
+                    className="grid size-9 shrink-0 place-items-center rounded-full bg-gold font-semibold text-navy tabular-nums"
+                    aria-hidden="true"
+                  >
+                    {index + 1}
+                  </span>
+                  <div>
+                    <h4 className="font-semibold">{title}</h4>
+                    <p className="mt-1 text-muted">{text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+          </div>
         </div>
       </section>
 
