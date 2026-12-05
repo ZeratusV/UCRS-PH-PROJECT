@@ -77,9 +77,8 @@ const facts = [
   ["4 statuses", "Self-reported, institution-reported, disputed or verified"],
 ];
 
-// The five factors and the 300 to 850 range come from the Kredit Hero article linked in the section, not from the PH-UCRS score.
-const SCORE_SOURCE =
-  "https://kredithero.com/learn/sme-tips/understanding-the-credit-scoring-system-in-the-philippines-tips-and-strategies-for-smes/";
+// The five factors and the 300 to 850 range come from Kredit Hero's article on credit scoring in the Philippines
+// (kredithero.com/learn/sme-tips), not from the PH-UCRS score.
 
 const factors = [
   ["Payment history", "Your record of paying loans and other debts. Late or missed payments can lower your score."],
@@ -223,16 +222,10 @@ export default function HomePage() {
                 several factors in their credit history.
               </p>
               <p>
-                Kredit Hero describes a typical range of 300 to 850, where a higher score means better creditworthiness.
+                One common scale runs from 300 to 850, where a higher score means better creditworthiness.
                 The PH-UCRS score is separate and uses its own scale of 0 to 100.
               </p>
             </div>
-            <p className="reveal mt-6 text-sm text-muted">
-              Source:{" "}
-              <a href={SCORE_SOURCE} target="_blank" rel="noopener noreferrer" className="font-semibold text-periwinkle underline-offset-4 hover:underline">
-                Kredit Hero, Understanding the Credit Scoring System in the Philippines
-              </a>
-            </p>
           </div>
           <div>
             <ol className="grid gap-4 sm:grid-cols-2">

@@ -16,7 +16,7 @@ test.describe("public pages and the privacy window", () => {
     }
   });
 
-  test("the credit score section is on the landing page only, cites its source, and the nav reaches it on desktop and phone", async ({ session }) => {
+  test("the credit score section is on the landing page only, and the nav reaches it on desktop and phone", async ({ session }) => {
     const heading = (page) => page.getByRole("heading", { name: "Understanding your credit score" });
     const page = await session();
     await page.goto("/");
@@ -30,10 +30,7 @@ test.describe("public pages and the privacy window", () => {
     await expect(page.getByText(/Pay on time|Record your income|Build a good credit record/)).toHaveCount(0);
     await expect(section).toContainText("300 to 850");
     await expect(section).toContainText("0 to 100");
-    const source = section.getByRole("link", { name: /Kredit Hero/ });
-    await expect(source).toHaveAttribute("target", "_blank");
-    const response = await page.request.get(await source.getAttribute("href"));
-    expect(response.status(), "source article").toBeLessThan(400);
+    await expect(section.getByRole("link")).toHaveCount(0);
     // The sections around it are still there.
     for (const name of ["Explore PH-UCRS", "Key rules", "How PH-UCRS works", "Try the sample accounts"]) {
       await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
