@@ -5,7 +5,7 @@ import { formatDate, pesoWhole } from "@/lib/format";
 import { useDemo } from "./demo-state";
 import { Badge, Details, SectionHeader } from "./ui";
 
-// Fictional DTI and CIC records. They are only used on the sample accounts, and PH-UCRS is not connected to either.
+// Fictional DTI and CIC records. They are only used on the sample accounts, and CreditReady is not connected to either.
 
 export function DtiPanel({ record }) {
   return (

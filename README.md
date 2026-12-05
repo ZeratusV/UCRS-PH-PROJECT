@@ -1,6 +1,8 @@
-# PH-UCRS
+# CreditReady
 
-PH-UCRS stands for **Philippine Universal Credit Record System**. It is a student prototype by **Czarina Castor and group** that explores how lenders could get a fuller picture of a small business's finances.
+CreditReady helps Philippine MSMEs understand their credit standing, review the factors that affect their creditworthiness, and find ways to become more ready for financing. It is a student prototype by **Czarina Castor and group**.
+
+CreditReady was first built as **PH-UCRS (Philippine Universal Credit Record System)**. The group renamed it in December 2026 after feedback from their professors. Older project documents still use the old name.
 
 **Website:** https://ucrs-ph.vercel.app
 
@@ -15,9 +17,11 @@ The group's concept paper notes that the Magna Carta for MSMEs requires banks to
 
 ## The idea
 
-1. **Institutions share data.** Banks, e-wallets and lenders share records only for businesses that gave consent.
-2. **MSMEs keep records.** Business owners track their income, expenses and debts.
-3. **Both sides' records come together.** One profile and a Financial Reliability Score help lenders understand the business, even if it has little borrowing history.
+1. **Understand your credit standing.** MSMEs see their Financial Reliability Score and the records behind it.
+2. **Find areas to improve.** The score breakdown shows which factors raised or lowered the score, with suggestions on what to work on.
+3. **Prepare for financing.** Business owners can correct wrong records and see their financial position before they approach a lender.
+
+Banks, e-wallets and lenders can add records only for businesses that gave consent. CreditReady is not a lender, a credit bureau or a government registry, and it doesn't approve loans or issue official credit reports.
 
 Each consent lasts 18 months. Records are labeled **Self-reported**, **Institution-reported**, **Disputed** or **Verified**.
 
@@ -25,7 +29,7 @@ Each consent lasts 18 months. Records are labeled **Self-reported**, **Instituti
 
 This table summarizes the group's concept paper.
 
-| Program | Gap described in the paper | What PH-UCRS could add |
+| Program | Gap described in the paper | What CreditReady could add |
 | --- | --- | --- |
 | Credit Information Corporation (CIC) | Focuses on credit and borrowing records, so businesses with little borrowing history may have limited information | Business transactions, income and expenses, shared with permission |
 | BSP Credit Risk Database (CRDPh) | Uses anonymized data, so it doesn't show an individual borrower's history | Individual MSME profiles with cash flow information |
@@ -97,14 +101,14 @@ Use one browser tab and the site's own links. Reloading the page resets changes 
 
 ## Simulated features
 
-These exist only in the sample accounts and use made-up data. Registered accounts never show them, and PH-UCRS isn't connected to DTI, CIC or CRDPh.
+These exist only in the sample accounts and use made-up data. Registered accounts never show them, and CreditReady isn't connected to DTI, CIC or CRDPh.
 
 - DTI registration records (`lib/external-sample.js`)
-- CIC credit accounts and inquiries. They don't change the PH-UCRS score
+- CIC credit accounts and inquiries. They don't change the CreditReady score
 - The regulator view's totals
 - The cash records, the sample file and the rural bank's review
 
-Information held by CIC is disputed with CIC. PH-UCRS links to https://www.creditinfo.gov.ph/dispute/ and doesn't send or track those disputes. Disputes about records in PH-UCRS are handled in PH-UCRS.
+Information held by CIC is disputed with CIC. CreditReady links to https://www.creditinfo.gov.ph/dispute/ and doesn't send or track those disputes. Disputes about records in CreditReady are handled in CreditReady.
 
 ## Current limits
 

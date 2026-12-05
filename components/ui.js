@@ -9,7 +9,7 @@ export function Logo({ className = "text-white" }) {
         <rect x="13" y="9" width="20" height="24" rx="3" fill="#fff" stroke="#5a64bf" strokeWidth="1.5" />
         <path d="m18 21 4 4 7-8" fill="none" stroke="#971c1c" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
-      <span className="text-xl font-bold tracking-tight whitespace-nowrap">PH-UCRS</span>
+      <span className="text-xl font-bold tracking-tight whitespace-nowrap">CreditReady</span>
     </span>
   );
 }
@@ -30,8 +30,8 @@ export function Disclaimer({ className = "" }) {
     <div className={`space-y-1 text-sm ${className}`}>
       <p>
         <strong>Student prototype.</strong> Not affiliated with any institution shown. Sample accounts use
-        real institution names, but their businesses, people, records, scores and disputes are fictional. This is not a
-        government website.
+        real institution names, but their businesses, people, records, scores and disputes are fictional. CreditReady is not
+        a lender, a credit bureau or a government website, and its scores are not official credit reports.
       </p>
       <p>A project by Czarina Castor and group.</p>
     </div>

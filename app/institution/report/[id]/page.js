@@ -38,7 +38,7 @@ export default function SampleReport() {
         Prepared for {institutions[me.institutionId].name} on {formatDate(AS_OF)}.
       </PageTitle>
       <section className="panel mb-5 p-5">
-        <SectionHeader title="PH-UCRS summary" className="mb-4" />
+        <SectionHeader title="CreditReady summary" className="mb-4" />
         <Details
           items={[
             ["Financial Reliability Score", msme.score ? `${msme.score.value} (${msme.score.grade}, ${msme.score.label})` : "Not enough records"],

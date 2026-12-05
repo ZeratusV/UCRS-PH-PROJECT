@@ -17,7 +17,7 @@ export default async function RegisterPage({ searchParams }) {
 
   return (
     <div className="mx-auto max-w-xl px-4 py-12 sm:px-8">
-      <PageTitle title="Create your PH-UCRS account" />
+      <PageTitle title="Create your CreditReady account" />
       {registrationIsOpen() ? (
         <>
           <nav aria-label="Account type" className="mb-5 grid grid-cols-2 gap-3">

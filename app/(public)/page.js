@@ -21,8 +21,8 @@ const features = [
     surface: "bg-canvas",
   },
   {
-    title: "See how the score is calculated",
-    text: "A score from 0 to 100, with a breakdown of what raised or lowered it.",
+    title: "See what affects your score",
+    text: "A score from 0 to 100, with what raised or lowered it and what to work on next.",
     label: "Sample Financial Reliability Score",
     visual: <ScorePreview />,
     className: "lg:col-span-2",
@@ -55,19 +55,19 @@ const features = [
 
 const steps = [
   {
-    title: "Institutions share data",
-    text: "Banks, e-wallets and lenders share records only for businesses that gave consent.",
-    icon: "M4 10 16 4l12 6M6 13v10m7-10v10m6-10v10m7-10v10M4 27h24",
-  },
-  {
-    title: "MSMEs keep records",
-    text: "Business owners track their income, expenses and debts.",
+    title: "Add your records",
+    text: "Record your income, expenses and loans. Lenders you give consent to can add their records too.",
     icon: "M8 4h16v24H8zM12 10h8m-8 5h8m-8 5h5",
   },
   {
-    title: "Score and report",
-    text: "Records from both sides come together to help lenders understand the business.",
+    title: "See where you stand",
+    text: "Check your score and which factors raised or lowered it.",
     icon: "M5 27h22M8 23v-6m8 6V11m8 12V5",
+  },
+  {
+    title: "Prepare for financing",
+    text: "Work on the weak areas and correct wrong records before you apply for a loan.",
+    icon: "M4 10 16 4l12 6M6 13v10m7-10v10m6-10v10m7-10v10M4 27h24",
   },
 ];
 
@@ -78,7 +78,7 @@ const facts = [
 ];
 
 // The five factors and the 300 to 850 range come from Kredit Hero's article on credit scoring in the Philippines
-// (kredithero.com/learn/sme-tips), not from the PH-UCRS score.
+// (kredithero.com/learn/sme-tips), not from the CreditReady score.
 
 const factors = [
   ["Payment history", "Your record of paying loans and other debts. Late or missed payments can lower your score."],
@@ -115,9 +115,9 @@ export default function HomePage() {
         <div className="frame">
           <div className="grid lg:min-h-[40rem] lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
             <div className="hero-in flex flex-col justify-center px-4 pt-14 pb-8 sm:px-8 lg:py-20 lg:pr-6 lg:pl-16">
-              <h1 className="text-4xl leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">Credit records for Philippine MSMEs</h1>
+              <h1 className="text-4xl leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">Credit readiness for Philippine MSMEs</h1>
               <p className="mt-6 max-w-[42ch] text-lg text-muted sm:text-xl">
-                Bring income, expenses and debts together, so lenders see the whole business.
+                See your credit score, what is raising or lowering it, and where to improve before you apply for a loan.
               </p>
               <div className="mt-8 flex flex-col gap-3 sm:flex-row">
                 <Link href="/register" className="btn-primary">
@@ -135,7 +135,7 @@ export default function HomePage() {
 
       <section id="features" className="scroll-mt-20 bg-mist">
         <div className="frame px-4 py-16 sm:px-8 lg:py-24">
-          <h2 className="reveal text-3xl leading-tight tracking-tight sm:text-4xl">Explore PH-UCRS</h2>
+          <h2 className="reveal text-3xl leading-tight tracking-tight sm:text-4xl">What you can do in CreditReady</h2>
           <div className="mt-10 grid gap-4 lg:grid-cols-6">
             {features.map(({ title, text, label, visual, className, surface }) => (
               <article key={title} className={`panel reveal flex min-w-0 flex-col overflow-hidden ${className}`}>
@@ -186,7 +186,7 @@ export default function HomePage() {
 
       <section id="how-it-works" className="on-dark scroll-mt-20 bg-navy text-white">
         <div className="mx-auto max-w-[79rem] px-4 py-16 sm:px-8 lg:py-24">
-          <h2 className="reveal text-3xl leading-tight tracking-tight sm:text-4xl">How PH-UCRS works</h2>
+          <h2 className="reveal text-3xl leading-tight tracking-tight sm:text-4xl">How CreditReady works</h2>
           <ol className="mt-12 grid gap-10 md:grid-cols-3 md:gap-0 md:divide-x md:divide-white/25">
             {steps.map(({ title, text, icon }) => (
               <li key={title} className="reveal md:px-8 md:first:pl-0">
@@ -223,7 +223,8 @@ export default function HomePage() {
               </p>
               <p>
                 One common scale runs from 300 to 850, where a higher score means better creditworthiness.
-                The PH-UCRS score is separate and uses its own scale of 0 to 100.
+                The CreditReady score is separate. It uses its own scale of 0 to 100 and shows which of your records raised or
+                lowered it.
               </p>
             </div>
           </div>

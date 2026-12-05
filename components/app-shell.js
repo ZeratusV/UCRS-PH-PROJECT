@@ -45,12 +45,12 @@ export function AppShell({ nav, user, switchTo, children }) {
       <aside className="on-dark print:hidden bg-navy text-white lg:fixed lg:inset-y-0 lg:left-0 lg:flex lg:w-56 lg:flex-col lg:overflow-y-auto">
         <div className="flex items-center justify-between gap-3 px-4 pt-3 pb-2 lg:block lg:p-5">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
-            <Link href="/" aria-label="PH-UCRS home" className="inline-block">
+            <Link href="/" aria-label="CreditReady home" className="inline-block">
               <Logo />
             </Link>
             {switchTo && <SampleBadge />}
           </div>
-          <p className="mt-3 hidden text-sm text-white/75 lg:block">Philippine Universal Credit Record System</p>
+          <p className="mt-3 hidden text-sm text-white/75 lg:block">Credit readiness for Philippine MSMEs</p>
           <div className="lg:hidden">{accountAction}</div>
         </div>
         {/* One row that scrolls sideways on smaller screens, so the page content starts near the top. */}

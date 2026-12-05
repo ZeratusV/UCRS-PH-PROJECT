@@ -7,8 +7,9 @@ import "./globals.css";
 const libreFranklin = Libre_Franklin({ subsets: ["latin", "latin-ext"], variable: "--font-libre-franklin" });
 
 export const metadata = {
-  title: { default: "PH-UCRS", template: "%s | PH-UCRS" },
-  description: "Philippine Universal Credit Record System, a student prototype by Czarina Castor and group.",
+  title: { default: "CreditReady", template: "%s | CreditReady" },
+  description:
+    "CreditReady helps Philippine MSMEs understand their credit standing and prepare for financing. A student prototype by Czarina Castor and group.",
 };
 
 export default function RootLayout({ children }) {

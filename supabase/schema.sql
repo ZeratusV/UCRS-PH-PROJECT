@@ -1,4 +1,4 @@
--- PH-UCRS database tables for Supabase. Names follow PLAN.md.
+-- CreditReady (formerly PH-UCRS) database tables for Supabase. Names follow PLAN.md.
 --
 -- The site runs this file the first time it uses an empty database.
 -- You can also paste all of it into Supabase's SQL Editor and choose Run.

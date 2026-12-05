@@ -48,11 +48,11 @@ export default async function PrivacyPage() {
         </div>
       </nav>
       <div className="max-w-[70ch]">
-        <PageTitle title="Data Privacy Notice">How PH-UCRS handles your information. Last updated December 4, 2026.</PageTitle>
+        <PageTitle title="Data Privacy Notice">How CreditReady handles your information. Last updated December 4, 2026.</PageTitle>
         <div className="space-y-10 leading-relaxed">
           <Section title="Who runs this site">
             <p>
-              PH-UCRS is a student prototype by Czarina Castor and group. It is not a real credit service or a government
+              CreditReady is a student prototype by Czarina Castor and group. It is not a real credit service or a government
               website, and it doesn&apos;t give or approve loans. This notice explains how the site handles personal
               information under the Data Privacy Act of 2012 (Republic Act No. 10173).
             </p>

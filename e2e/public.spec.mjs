@@ -4,7 +4,7 @@ test.describe("public pages and the privacy window", () => {
   test("the landing page loads, and every internal link and section anchor works", async ({ session }) => {
     const page = await session();
     await page.goto("/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Credit records for Philippine MSMEs");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Credit readiness for Philippine MSMEs");
     const hrefs = await page.locator("a[href]").evaluateAll((links) => [...new Set(links.map((a) => a.getAttribute("href")))]);
     const pages = hrefs.filter((href) => href.startsWith("/") && !href.startsWith("//")).map((href) => href.split("#")[0] || "/");
     for (const href of new Set(pages)) {
@@ -27,12 +27,12 @@ test.describe("public pages and the privacy window", () => {
       await expect(cards.nth(i).getByRole("heading")).toHaveText(name);
     }
     // The earlier tips are gone, not shown alongside.
-    await expect(page.getByText(/Pay on time|Record your income|Build a good credit record/)).toHaveCount(0);
+    await expect(page.getByText(/Pay on time|Keep your loan records|Build a good credit record/)).toHaveCount(0);
     await expect(section).toContainText("300 to 850");
     await expect(section).toContainText("0 to 100");
     await expect(section.getByRole("link")).toHaveCount(0);
     // The sections around it are still there.
-    for (const name of ["Explore PH-UCRS", "Key rules", "How PH-UCRS works", "Try the sample accounts"]) {
+    for (const name of ["What you can do in CreditReady", "Key rules", "How CreditReady works", "Try the sample accounts"]) {
       await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
     }
     await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Credit scores" }).click();
@@ -47,6 +47,17 @@ test.describe("public pages and the privacy window", () => {
     for (const path of ["/msme", "/institution", "/regulator"]) {
       await page.goto(path);
       await expect(heading(page), path).toHaveCount(0);
+    }
+  });
+
+  test("every page is branded CreditReady and the old PH-UCRS name is gone", async ({ session }) => {
+    const page = await session();
+    for (const path of ["/", "/login", "/register", "/privacy", "/regulator", "/msme", "/msme/profile", "/institution"]) {
+      await page.goto(path);
+      await expect(page, path).toHaveTitle(/CreditReady/);
+      await expect(page.getByRole("link", { name: "CreditReady home" }).first(), path).toBeVisible();
+      const text = await page.locator("body").innerText();
+      expect(text, path).not.toMatch(/PH-?UCRS|Universal Credit Record/i);
     }
   });
 

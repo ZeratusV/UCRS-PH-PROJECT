@@ -31,7 +31,7 @@ export function DemoProvider({ children }) {
         ...reviewSubmission(s, id, outcome, reason, AS_OF),
         notice: outcome === "verified" ? "Records marked as verified." : "Records marked as unable to verify. The MSME can read your reason.",
       })),
-    // The user reports what happens with CIC. PH-UCRS doesn't send or track these disputes.
+    // The user reports what happens with CIC. CreditReady doesn't send or track these disputes.
     markCicDispute: (id, status) => setState((s) => ({ ...s, cicDisputes: { ...s.cicDisputes, [id]: status } })),
     addDocument: (name) =>
       setState((s) => ({

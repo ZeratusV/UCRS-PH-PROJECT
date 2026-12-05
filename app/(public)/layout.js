@@ -19,7 +19,7 @@ export default function PublicLayout({ children }) {
         <div className="relative mx-auto flex max-w-[79rem] items-center justify-between gap-3 px-4 py-2.5 sm:px-8">
           <div className="flex items-center gap-10">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              <Link href="/" aria-label="PH-UCRS home">
+              <Link href="/" aria-label="CreditReady home">
                 <Logo className="text-navy" />
               </Link>
               <PublicSampleBadge />
@@ -48,7 +48,7 @@ export default function PublicLayout({ children }) {
         <div className="mx-auto grid max-w-[79rem] gap-8 px-4 py-12 sm:px-8 md:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
           <div>
             <Logo />
-            <p className="mt-3 mb-4 text-white/75">Philippine Universal Credit Record System</p>
+            <p className="mt-3 mb-4 text-white/75">Credit readiness for Philippine MSMEs</p>
             <Disclaimer className="max-w-[72ch] text-white/85" />
           </div>
           <nav aria-label="Footer" className="md:justify-self-end">

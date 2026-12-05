@@ -63,7 +63,7 @@ export function PrivacyGate() {
       </h2>
       <form onSubmit={agree} className="space-y-4 p-6">
         <p>
-          PH-UCRS is a student prototype. This notice explains how it handles personal information under the Data Privacy
+          CreditReady is a student prototype. This notice explains how it handles personal information under the Data Privacy
           Act of 2012 (Republic Act No. 10173).
         </p>
         <ul className="list-disc space-y-2 pl-5">
