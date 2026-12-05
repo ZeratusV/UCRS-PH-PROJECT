@@ -218,9 +218,6 @@ export default function HomePage() {
               Your credit record helps lenders understand how your business handles loans and repayments. Keeping
               accurate records and paying on time can help show that your business can manage credit.
             </p>
-            <p className="panel-muted reveal mt-8 p-4 text-sm">
-              These tips don&apos;t guarantee a good score or loan approval. Each lender makes its own decision.
-            </p>
           </div>
           <div>
             <ol className="grid gap-4 sm:grid-cols-2">

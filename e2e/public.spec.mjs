@@ -22,7 +22,6 @@ test.describe("public pages and the privacy window", () => {
     await page.goto("/");
     const section = page.locator("#credit-tips");
     await expect(section.getByRole("listitem")).toHaveCount(6);
-    await expect(section).toContainText("don't guarantee a good score or loan approval");
     // The sections around it are still there.
     for (const name of ["Explore PH-UCRS", "Key rules", "How PH-UCRS works", "Try the sample accounts"]) {
       await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
