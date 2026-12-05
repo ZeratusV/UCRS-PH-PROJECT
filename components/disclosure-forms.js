@@ -68,7 +68,7 @@ export function DisclosureWindow({ fields = {} }) {
       <p>
         <span className="font-semibold">Information you share: </span>
         {sharedNames(value).join(", ")}.{" "}
-        <button type="button" onClick={() => dialog.current.showModal()} className="text-link">
+        <button type="button" onClick={() => dialog.current.showModal()} className="text-link inline-flex min-h-11 items-center">
           Change
         </button>
       </p>
@@ -76,7 +76,8 @@ export function DisclosureWindow({ fields = {} }) {
         ref={dialog}
         aria-labelledby="disclosure-title"
         onCancel={(event) => event.preventDefault()}
-        className="pop-up m-auto max-h-[calc(100dvh-2rem)] w-[min(40rem,calc(100%-2rem))] overflow-y-auto rounded-lg text-navy backdrop:bg-navy"
+        // No fade, because it opens just as the privacy window closes. A fade would show the page through it.
+        className="m-auto max-h-[calc(100dvh-2rem)] w-[min(40rem,calc(100%-2rem))] overflow-y-auto rounded-lg text-navy backdrop:bg-navy"
       >
         <h2 id="disclosure-title" tabIndex={-1} className="bg-navy px-6 py-5 text-2xl font-bold text-white outline-none">
           Information you share

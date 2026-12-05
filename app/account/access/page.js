@@ -49,7 +49,7 @@ export default async function AccountAccess() {
       <p className="mb-5">
         <span className="font-semibold">Information you share: </span>
         {sharing}.{" "}
-        <Link href="/account/settings" className="text-link">
+        <Link href="/account/settings" className="text-link inline-flex min-h-11 items-center">
           Change
         </Link>
       </p>

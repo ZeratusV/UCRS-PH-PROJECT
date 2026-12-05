@@ -155,7 +155,7 @@ export function RegisterForm({ role }) {
       />
       {role === "msme" && <DisclosureWindow fields={fields} />}
       <div className="flex items-start gap-3">
-        <input id="agree" name="agree" type="checkbox" required className="mt-1 size-5 shrink-0 accent-periwinkle" />
+        <input id="agree" name="agree" type="checkbox" required defaultChecked={fields.agree === "on"} className="mt-1 size-5 shrink-0 accent-periwinkle" />
         <label htmlFor="agree">
           I have read and agree to the{" "}
           <Link href="/privacy" target="_blank" className="text-link">
