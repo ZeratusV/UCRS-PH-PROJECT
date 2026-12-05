@@ -6,7 +6,7 @@ import { Disclaimer, Logo } from "@/components/ui";
 const links = [
   ["/#features", "Features"],
   ["/#how-it-works", "How it works"],
-  ["/#credit-tips", "Credit tips"],
+  ["/#credit-tips", "Credit scores"],
   ["/privacy", "Privacy notice"],
 ];
 

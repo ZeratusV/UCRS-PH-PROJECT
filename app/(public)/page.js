@@ -77,13 +77,16 @@ const facts = [
   ["4 statuses", "Self-reported, institution-reported, disputed or verified"],
 ];
 
-const tips = [
-  ["Pay on time", "Keep track of payment deadlines and settle your loans on schedule."],
-  ["Record your income", "Keep track of money your business earns, including cash sales."],
-  ["Track your expenses", "Record business expenses so you can see where your money goes."],
-  ["Keep your loan records", "Save loan agreements, payment receipts and other documents about your debts."],
-  ["Check your credit records", "Review your records and report any information that is wrong."],
-  ["Manage your borrowing", "Think about whether your business can repay before taking another loan."],
+// The five factors and the 300 to 850 range come from the Kredit Hero article linked in the section, not from the PH-UCRS score.
+const SCORE_SOURCE =
+  "https://kredithero.com/learn/sme-tips/understanding-the-credit-scoring-system-in-the-philippines-tips-and-strategies-for-smes/";
+
+const factors = [
+  ["Payment history", "Your record of paying loans and other debts. Late or missed payments can lower your score."],
+  ["Credit utilization", "How much of your available credit you are using. Keeping balances low compared with your credit limit can help."],
+  ["Length of credit history", "How long you have been using credit. A longer history shows lenders more of how you borrow and repay."],
+  ["Types of credit", "The kinds of credit you use, such as business loans, credit cards and credit lines."],
+  ["Recent credit inquiries", "How often lenders check your credit when you apply for financing. Many applications in a short time can count against you."],
 ];
 
 const samples = [
@@ -212,17 +215,29 @@ export default function HomePage() {
         <div className="frame grid gap-12 px-4 py-16 sm:px-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,3fr)] lg:gap-16 lg:py-24">
           <div>
             <h2 id="credit-tips-title" className="reveal text-3xl leading-tight tracking-tight sm:text-4xl">
-              Build a good credit record
+              Understanding your credit score
             </h2>
-            <p className="reveal mt-6 max-w-[52ch] text-muted">
-              Your credit record helps lenders understand how your business handles loans and repayments. Keeping
-              accurate records and paying on time can help show that your business can manage credit.
+            <div className="reveal mt-6 max-w-[52ch] space-y-4 text-muted">
+              <p>
+                A credit score helps lenders judge how a person or business handles credit and repays debt. It is based on
+                several factors in their credit history.
+              </p>
+              <p>
+                Kredit Hero describes a typical range of 300 to 850, where a higher score means better creditworthiness.
+                The PH-UCRS score is separate and uses its own scale of 0 to 100.
+              </p>
+            </div>
+            <p className="reveal mt-6 text-sm text-muted">
+              Source:{" "}
+              <a href={SCORE_SOURCE} target="_blank" rel="noopener noreferrer" className="font-semibold text-periwinkle underline-offset-4 hover:underline">
+                Kredit Hero, Understanding the Credit Scoring System in the Philippines
+              </a>
             </p>
           </div>
           <div>
             <ol className="grid gap-4 sm:grid-cols-2">
-              {tips.map(([title, text], index) => (
-                <li key={title} className="panel reveal flex gap-4 p-5">
+              {factors.map(([title, text], index) => (
+                <li key={title} className="panel reveal flex gap-4 p-5 sm:last:col-span-2">
                   <span
                     className="grid size-9 shrink-0 place-items-center rounded-full bg-gold font-semibold text-navy tabular-nums"
                     aria-hidden="true"
@@ -230,7 +245,7 @@ export default function HomePage() {
                     {index + 1}
                   </span>
                   <div>
-                    <h4 className="font-semibold">{title}</h4>
+                    <h3 className="font-semibold">{title}</h3>
                     <p className="mt-1 text-muted">{text}</p>
                   </div>
                 </li>

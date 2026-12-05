@@ -16,23 +16,35 @@ test.describe("public pages and the privacy window", () => {
     }
   });
 
-  test("the credit tips section is on the landing page only, and the nav reaches it on desktop and phone", async ({ session }) => {
-    const heading = (page) => page.getByRole("heading", { name: "Build a good credit record" });
+  test("the credit score section is on the landing page only, cites its source, and the nav reaches it on desktop and phone", async ({ session }) => {
+    const heading = (page) => page.getByRole("heading", { name: "Understanding your credit score" });
     const page = await session();
     await page.goto("/");
     const section = page.locator("#credit-tips");
-    await expect(section.getByRole("listitem")).toHaveCount(6);
+    const cards = section.getByRole("listitem");
+    await expect(cards).toHaveCount(5);
+    for (const [i, name] of ["Payment history", "Credit utilization", "Length of credit history", "Types of credit", "Recent credit inquiries"].entries()) {
+      await expect(cards.nth(i).getByRole("heading")).toHaveText(name);
+    }
+    // The earlier tips are gone, not shown alongside.
+    await expect(page.getByText(/Pay on time|Record your income|Build a good credit record/)).toHaveCount(0);
+    await expect(section).toContainText("300 to 850");
+    await expect(section).toContainText("0 to 100");
+    const source = section.getByRole("link", { name: /Kredit Hero/ });
+    await expect(source).toHaveAttribute("target", "_blank");
+    const response = await page.request.get(await source.getAttribute("href"));
+    expect(response.status(), "source article").toBeLessThan(400);
     // The sections around it are still there.
     for (const name of ["Explore PH-UCRS", "Key rules", "How PH-UCRS works", "Try the sample accounts"]) {
       await expect(page.getByRole("heading", { name, level: 2 })).toBeVisible();
     }
-    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Credit tips" }).click();
+    await page.getByRole("navigation", { name: "Main" }).getByRole("link", { name: "Credit scores" }).click();
     await expect(heading(page)).toBeInViewport();
 
     const phone = await session({ viewport: { width: 390, height: 800 } });
     await phone.goto("/");
     await phone.getByRole("button", { name: "Menu" }).click();
-    await phone.locator("#site-menu").getByRole("link", { name: "Credit tips" }).click();
+    await phone.locator("#site-menu").getByRole("link", { name: "Credit scores" }).click();
     await expect(heading(phone)).toBeInViewport();
 
     for (const path of ["/msme", "/institution", "/regulator"]) {
